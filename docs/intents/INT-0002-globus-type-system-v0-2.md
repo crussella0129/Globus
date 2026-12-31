@@ -6,7 +6,7 @@
 - **Work evidence:** [T-102–T-112 Sprint 1 build plan](../sprints/s1/sprint-plans/build-plan.md)
 - **Completion evidence:** none
 - **Code evidence:** none
-- **Test evidence:** none
+- **Test evidence:** [Sprint 1 test report](../sprints/s1/sprint-tests/test-report.md) — 20/20 structural checks + 41/41 suite at head `f6a06db`; two-round test critique clean
 - **Documentation evidence:** none
 
 ## Intent

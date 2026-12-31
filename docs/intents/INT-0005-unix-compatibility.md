@@ -2,7 +2,7 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0005
-- **State:** planned
+- **State:** active
 - **Work evidence:** [Sprint 2 build plan (T-201, T-202, T-204, T-207, T-210, T-211)](../sprints/s2/sprint-plans/build-plan.md)
 - **Completion evidence:** none
 - **Code evidence:** none
@@ -147,3 +147,5 @@ assumptions into the format's loader and canonicalizer.
   T-211); Work evidence attached. Remains expected to stay `active` after Sprint 2 per AC5.
   (During plan-critique remediation, Consequences also recorded `docs/README.md` as the
   standing policy home and exact-tested-platform reporting; state unchanged `planned`.)
+- 2026-12-31: `planned` → `active`; Sprint 2 Build phase began executing stage-1
+  cross-OS tasks; Work evidence retained. Intent remains expected to stay `active` after close per AC5.

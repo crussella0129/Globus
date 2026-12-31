@@ -2,7 +2,7 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0004
-- **State:** planned
+- **State:** active
 - **Work evidence:** [Sprint 2 build plan (T-201–T-211)](../sprints/s2/sprint-plans/build-plan.md)
 - **Completion evidence:** none
 - **Code evidence:** none
@@ -149,3 +149,4 @@ an aspiration to mention, but a committed rung the repository's lifecycle must r
   rejected by the 3-axiom allowlist; `CollectAxioms` helpers other than public
   `Lean.collectAxioms` are module-private, so audit executable uses public
   `Lean.collectAxioms` in `StateT Lean.Environment IO` (verified on 4.37.1). Also verified on a compiled `lean_exe` in WSL: `main` must call `Lean.initSearchPath (← Lean.findSysroot) [(← IO.appDir).parent.get! / "lib" / "lean"]` first (compiled executables do not initialize search paths like `lean_main` does, and deriving package `lib/lean` from `IO.appDir` makes direct non-`lake` invocation work without `LEAN_PATH`), and `importModules` uses default `loadExts := false` (see `docs/sprints/s2/sprint-research/compiled-audit-recipe.md`).
+- 2026-12-31: `planned` → `active`; Sprint 2 Build phase began executing T-201–T-211; Work evidence retained.

@@ -17,9 +17,7 @@ goal) rather than implied.
   frame** — but the frame is **not derivable** from the loci alone, because indefinite
   ranges or discontinuities need not be found by the accessible network of loci. Truth is
   relative to a declared frame; derivation does not recover it. ([SPEC §13.3](SPEC.md))
-- **Gödelian — numbering.** Every world is assigned a number: its **content identity**, the
-  SHA-256 digest of its canonical form, invariant under renaming, reordering, and
-  reformatting. ([SPEC §18.2](SPEC.md)) Extending this numbering into full self-reference —
+- **Gödelian — numbering.** Every world is assigned a number: its **content identity**, the SHA-256 digest of its canonical form, invariant under declaration order, comments, formatting, and CRLF/LF line-ending normalization (changing declaration content bytes, including a declared name, changes identity). ([SPEC §18.2](SPEC.md)) Extending this numbering into full self-reference —
   worlds that quantify over their own declarations, and the self-knowledge questions that
   follow — is an **open goal**, not a current claim.
 

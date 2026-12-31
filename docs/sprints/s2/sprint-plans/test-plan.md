@@ -1,3 +1,5 @@
+Finalized - DO NOT EDIT
+
 # Sprint 2 Test Plan
 
 Every EARS clause in `build-plan.md` (tasks T-201…T-211, tags `T-xxx/E-y`) maps to at least one named test below, and every test listed here cites the EARS clause(s) it verifies. Four execution channels are used (named explicitly so nothing is assumed to run where its dependencies do not exist):

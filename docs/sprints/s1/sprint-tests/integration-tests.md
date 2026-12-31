@@ -42,6 +42,11 @@ documentation-only change set.
 
 ## CI confirmation
 
-- **Head SHA:** `f6a06dba5d…`
-- **CI run:** hosted CI (`sprint-loops-ci.yml`) executes on push to `dev` — the push occurs at the Loop checkpoint; run URL/conclusion recorded here as an addendum when the checkpoint opens (Sprint 0 precedent). Local canonical-runner confirmations above are complete at the tested head.
-- **Local confirmations retained:** per-suite outputs above; full command transcripts in the Test phase session log.
+- **Head SHA:** `f6a06dba5d…` (spec/verification head; the hosted CI run executed at sprint head
+  `73bdd074dc1fc368f66d30876bdd6c6e90837d3f6af0aa09936f2e1580dcd1fd`, whose intervening commits are
+  Book records only — SPEC.md is identical)
+- **CI run:** [run 53043414861](https://github.com/crussella0129/Globus/actions/runs/53043414861) —
+  `completed` / **`success`** (checkout, `cargo fmt --check`,
+  `cargo clippy --all-targets -- -D warnings`, `cargo test --all` all green)
+- **Local confirmations retained:** per-suite outputs above; full command transcripts in the
+  Test phase session log.

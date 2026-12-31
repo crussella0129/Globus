@@ -22,8 +22,11 @@
 ## CI Confirmation
 
 - **Head SHA:** `f6a06dba5dbdd75a1bb2c872c934f84ac460dcf27bbd1e9d5183140281862525`
-- **CI run:** hosted CI (`.github/workflows/sprint-loops-ci.yml`) executes on push of `dev`, which occurs when the Loop checkpoint opens; URL/conclusion appended below at that point (Sprint 0 precedent for a spec sprint).
-- **Conclusion:** pending checkpoint push — local canonical-runner confirmations are complete at the tested head.
+- **CI run:** [run 53043414861](https://github.com/crussella0129/Globus/actions/runs/53043414861) —
+  completed / **success** — at sprint head
+  `73bdd074dc1fc368f66d30876bdd6c6e90837d3f6af0aa09936f2e1580dcd1fd` (Book records after the verified
+  `f6a06db`; SPEC.md identical; checkpoint PR [#2](https://github.com/crussella0129/Globus/pull/2)).
+- **Conclusion:** success.
 - **Confirmations (local canonical runner at tested head):** `cargo fmt --check` exit 0; `cargo clippy --all-targets -- -D warnings` exit 0; `cargo test --test spec_conformance` 2/2 green; `cargo test` 41/41 green across 8 suites.
 
 ## Failures

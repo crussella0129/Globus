@@ -796,3 +796,123 @@ IDs are never renumbered or reused.
   and externally citable).
 - **Sources:** Part I §12 (version-field anticipation); `duality-survey.md`
   D8–D9; Sprint 1 build plan (registry set GLN-012–GLN-019).
+
+## 20. Worked examples
+
+The sketches below are written in GLN v0.2 and are deliberately small; they are
+normative illustrations — every construct used here is defined in §§13–19 with
+the same spelling. The repository's `examples/` directory holds v0.1 files;
+these v0.2 sketches are inline, and INT-0003 is expected to turn them into
+executable test inputs.
+
+### 20.1 Earth — projection and binding
+
+`earth.glob` — the frame:
+
+    globus earth version=0.2
+
+    kind globe   combine=topological-join
+    kind ocean   combine=additive-measure
+    kind nation  combine=disjoint-union
+    kind city    combine=disjoint-union
+
+    aspect geography
+    aspect sovereignty
+
+    param proper-time
+
+    nest rule globe-holds-nation parent=globe child=nation
+    nest rule nation-holds-city  parent=nation child=city
+
+    host path=loci/eurasia.loc
+    host path=loci/pacific.loc
+
+    locus terraqueous-globe kind=globe aspect=geography integral=sphere(radius=6371km)
+
+`loci/eurasia.loc` — one atomic place:
+
+    frame earth
+    locus eurasia kind=nation aspect=sovereignty integral=coordinate-patch(lat=-10..81, lon=-10..180) dynamics change(border=@proper-time)
+
+`loci/pacific.loc`:
+
+    frame earth
+    locus pacific kind=ocean aspect=geography integral=basin(surface=ellipsoid, depth-max=10994m, measure=area) dynamics change(extent=@proper-time)
+
+Notes: `ocean` is `additive-measure`, so combining ocean basins sums the
+declared `measure=` payload — an operand without it would be GLN-015.
+`nation` is `disjoint-union`, so nations must be pairwise disjoint to combine.
+The loci bind to the frame by `frame earth` (§17.1); the sum of the loci is
+equivalent to the world as presented (§13.2), while the frame — kinds, laws,
+parameters — is not derivable from the loci alone (§13.3).
+
+### 20.2 Dungeon — composition with multi-parameter evolution
+
+`underdark.glob` — the frame:
+
+    globus underdark version=0.2
+
+    kind room   combine=topological-join
+    kind shrine combine=disjoint-union
+
+    aspect play
+    aspect hazard
+
+    param proper-time
+    param torch-fuel
+    param flood-level
+
+    edgekind door
+    edgekind descent
+
+    nest rule shrine-in-room parent=room child=shrine
+
+    host path=rooms/great-hall.loc
+    host path=rooms/flooded-gallery.loc
+    host path=rooms/shrine.loc
+
+    edge door from=great-hall to=shrine
+
+`rooms/great-hall.loc`:
+
+    frame underdark
+    locus great-hall kind=room aspect=play integral=hall(vaulted=ceiling, w=40ft, d=60ft, h=20ft) dynamics change(water-level=@flood-level)
+
+`rooms/flooded-gallery.loc`:
+
+    frame underdark
+    locus flooded-gallery kind=room aspect=hazard integral=gallery(length=120ft, water-depth=variable) dynamics change(water-level=@flood-level) appears(at=@proper-time)
+
+`rooms/shrine.loc`:
+
+    frame underdark
+    locus moradin-shrine kind=shrine aspect=play integral=alcove(niche=statue) dynamics disappears(at=@torch-fuel) change(glow=@torch-fuel)
+
+Notes: three declared evolution parameters, all referenced with `@` markers
+(§16.2), several of them conjunctively on one locus (`appears` over time and
+`change` over flood level). The `edge door` in the globus resolves against the
+composed universe (§13.4) — its endpoints are loci hosted from other files.
+Host pinning (`host … id=sha256:…`, §17.1) is available but omitted here for
+readability; a pinned world is replay-stable by identity (§18.2).
+
+### 20.3 Notes on the sketches
+
+- Both sketches separate frame (`.glob`) from places (`.loc`) exactly as §13
+  requires; neither uses any construct outside §§13–19.
+- Combination laws appear in both (`topological-join`, `additive-measure`,
+  `disjoint-union`); `sequence` is defined but not illustrated — an ordered
+  traversal is its intended use.
+- The v0.1 files in `examples/` remain valid v0.1 files and are untouched
+  pending INT-0003.
+
+### Design notes
+- **Rationale:** the README's two scenarios are re-expressed in v0.2 so the
+  duality, combination laws, binding, and multi-parameter guards are shown
+  together and remain checkable by inspection until INT-0003 makes them
+  executable.
+- **Alternatives:** new files under `examples/` (rejected for this sprint —
+  the v0.1 suite scans that directory; spec-only scope); a single example
+  (rejected — the duality needs both a projection-flavored and a
+  composition-flavored case).
+- **Sources:** README worked scenarios (Earth, DnD); `duality-survey.md` §8;
+  Sprint 1 build plan T-109.

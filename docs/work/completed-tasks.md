@@ -159,4 +159,4 @@
 - **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md)
 - **Completed:** 2026-12-31T23:46:26Z
 - **Files modified:** lean/Globus/Combine.lean, lean/GlobusTest.lean, lean/Globus.lean, lean/lakefile.toml
-- **Commit:** PENDING
+- **Commit:** `9bd331d788e3145288583a9d48a31d4df0297e696cc30037154d8b8ff01857c5`

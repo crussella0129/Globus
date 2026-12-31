@@ -2,8 +2,8 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0002
-- **State:** proposed
-- **Work evidence:** none
+- **State:** planned
+- **Work evidence:** [T-102–T-112 Sprint 1 build plan](../sprints/s1/sprint-plans/build-plan.md)
 - **Completion evidence:** none
 - **Code evidence:** none
 - **Test evidence:** none
@@ -121,3 +121,4 @@ INT-0003 implements once the definition is stable.
 ## Transition history
 
 - 2026-12-31: created as `proposed` (Sprint 1 research phase).
+- 2026-12-31: `proposed` → `planned`; Sprint 1 adopts the intent; work evidence attached (T-102–T-112 build plan).

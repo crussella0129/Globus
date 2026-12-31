@@ -12,6 +12,16 @@ name: sprint-loops-ci
 # branch-name shallow fetch, and shorthand SHA fetch (all succeeded).
 # Amendment recorded per build-plan T-009 reconciliation clause
 # (test-critique C-005 provenance requirement).
+#
+# Amended 2026-12-31 (second follow-up — root cause found): THIS REPOSITORY
+# IS A SHA-256 OBJECT DATABASE (git rev-parse --show-object-format => sha256;
+# 64-hex OIDs). actions/checkout@v4 negotiates SHA-1 only and fails against
+# it ("mismatched algorithms: client sha1; server sha256"; reproduces locally
+# for every fetch shape except full `git clone`). Replacement: manual
+# clone-based checkout at the event SHA — the one empirically proven shape.
+# If a future actions/checkout release supports SHA-256 repos natively, the
+# action may be restored here (deleting generated files stays opt-out;
+# amending is permitted and recorded above).
 
 on:
   push:
@@ -23,9 +33,15 @@ jobs:
   rust:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      # Manual checkout: actions/checkout@v4 cannot negotiate this repo's
+      # SHA-256 object format (see amendment notes above). Full clone +
+      # force-checkout of the event SHA is the proven-working shape.
+      - name: Checkout (manual git, SHA-256 object DB workaround)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" .
+          git checkout -q --force "$GITHUB_SHA"
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test --all

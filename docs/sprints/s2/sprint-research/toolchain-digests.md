@@ -50,6 +50,25 @@ pinned official archive directly, verifies its SHA-256, extracts with system too
 `<extract>/bin` on `PATH` (or `$GITHUB_PATH`), and runs `lake`/`lean` directly without elan
 proxies (set `ELAN` unused / call real toolchain binaries directly).
 
+## `.zip` digests (selected for CI — verified in Plan)
+
+CI uses the `.zip` archives because Python 3 stdlib `zipfile` extraction works on all three OSes without `zstd` or `unzip` binaries (neither of which is installed in this machine's WSL Ubuntu):
+
+| Archive | SHA-256 |
+|---|---|
+| `lean-4.37.1-linux.zip` | `989267d989e6fa830df3106dc5fccddc97abf63e3ad9e19e697f47df62e5094c` |
+| `lean-4.37.1-darwin.zip` (x86_64) | `eca187bcedcdd372d6c675cda394c6005b36194c7bcc3e4ecd5799b308e7f156` |
+| `lean-4.37.1-darwin_aarch64.zip` (Apple Silicon arm64) | `9a8b6e4ada5a92736a48dbb841fe7ce8a87a716adaa1b55cf84734e6c73f409d` |
+| `lean-4.37.1-linux_aarch64.zip` (reference only, not in CI matrix) | `8cb24d17a0aeab2d3d81b2113e31775e5130a5b0da61afd6f1f1675371ca2f21` |
+
+Archive selection in CI must use `uname -s` **and** `uname -m` (`Linux`/`x86_64` → `linux.zip`; `Darwin`/`arm64` → `darwin_aarch64.zip`; `Darwin`/`x86_64` → `darwin.zip`), because `macos-latest` can be an arm64 runner while `darwin.zip` without suffix is x86_64. Top-level directory inside the zip is derived from the archive entries rather than hardcoded.
+
+Also verified in WSL Plan phase with direct toolchain `bin` on `PATH` (no elan proxies ahead):
+- `lake build` and `lake exe <name>` work for `[[lean_exe]]` targets in `lakefile.toml` (C objects compiled and ELF linked, exit 0).
+- `lake env leanchecker` with no arguments fails on default module-name casing (`Could not find any oleans for: Lcprobe`); `lake env leanchecker <Mod1> <Mod2> ...` with explicit module names exits 0. Plan passes the explicit list of all `Globus*` library modules.
+
+Verified end-to-end in WSL during Plan: downloaded `lean-4.37.1-linux.zip`, asserted `sha256` matched `989267d9…`, extracted via `zipfile` restoring `(info.external_attr >> 16) & 0o777` permissions, and ran `lean --version` and `lake --version` successfully from the extracted `bin/` directory. On Windows Git Bash prefer `python` (real Python 3.13) over `python3` (`WindowsApps` Store alias stub on this host).
+
 ## Local toolchain locations used on this machine
 
 - Windows: `%USERPROFILE%\.elan\toolchains\leanprover--lean4---v4.37.1` (installed via

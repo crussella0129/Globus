@@ -2,8 +2,8 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0004
-- **State:** proposed
-- **Work evidence:** none
+- **State:** planned
+- **Work evidence:** [Sprint 2 build plan (T-201–T-211)](../sprints/s2/sprint-plans/build-plan.md)
 - **Completion evidence:** none
 - **Code evidence:** none
 - **Test evidence:** none
@@ -41,9 +41,10 @@ the Lean definitions.
    toolchain (`lean/lean-toolchain` = `leanprover/lean4:v4.37.1`), installed from official
    release archives verified against pinned SHA-256 digests. CI runs the proof build
    green on `ubuntu-latest` and `macos-latest` (per INT-0005), including the bundled
-   independent kernel checker (`leanchecker`) and an axiom-cleanliness audit that fails
-   on `sorryAx` or `Lean.ofReduceBool` (`native_decide`); allowed axioms are only
-   `propext`, `Classical.choice`, `Quot.sound`. CI uses direct archive download +
+   independent kernel checker (`leanchecker`) and an axiom-cleanliness audit whose allowlist is only
+   `propext`, `Classical.choice`, and `Quot.sound` (rejecting `sorryAx` and any
+   `native_decide` axiom — in Lean `v4.37.1`, `native_decide` introduces
+   per-declaration `_native.native_decide` axioms outside that allowlist). CI uses direct archive download +
    extraction, not an unpinned `elan` master unpack path (see Consequences).
 2. Core definitions are formalized in pure Lean over bundled `Init`/`Std` (no Mathlib
    dependency): declarations and strata (`GlnSort` per §14.1); atomic loci; combination
@@ -140,3 +141,11 @@ an aspiration to mention, but a committed rung the repository's lifecycle must r
   explicit counterexample obligations for naive `(sort, name)` sorting and renaming,
   surfaced by SPEC §18.1/§18.2 contradictions; sharpened AC4/AC5 with automated traceability
   completeness check and a concrete Lean↔Rust conformance harness on shared fixtures.
+- 2026-12-31: `proposed` → `planned`; Sprint 2 Plan phase adopts INT-0004 for full
+  realization (T-201–T-211 build plan); Work evidence attached.
+- 2026-12-31: plan-phase precision update (state unchanged, `planned`): AC1 phrasing
+  records verified Lean 4.37.1 fact that `native_decide` uses per-declaration
+  `_native.native_decide` axioms (rather than one fixed native-decide axiom constant), all
+  rejected by the 3-axiom allowlist; `CollectAxioms` helpers other than public
+  `Lean.collectAxioms` are module-private, so audit executable uses public
+  `Lean.collectAxioms` in `StateT Lean.Environment IO` (verified on 4.37.1). Also verified on a compiled `lean_exe` in WSL: `main` must call `Lean.initSearchPath (← Lean.findSysroot) [(← IO.appDir).parent.get! / "lib" / "lean"]` first (compiled executables do not initialize search paths like `lean_main` does, and deriving package `lib/lean` from `IO.appDir` makes direct non-`lake` invocation work without `LEAN_PATH`), and `importModules` uses default `loadExts := false` (see `docs/sprints/s2/sprint-research/compiled-audit-recipe.md`).

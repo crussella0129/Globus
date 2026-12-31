@@ -2,8 +2,8 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0005
-- **State:** proposed
-- **Work evidence:** none
+- **State:** planned
+- **Work evidence:** [Sprint 2 build plan (T-201, T-202, T-204, T-207, T-210, T-211)](../sprints/s2/sprint-plans/build-plan.md)
 - **Completion evidence:** none
 - **Code evidence:** none
 - **Test evidence:** none
@@ -131,9 +131,19 @@ assumptions into the format's loader and canonicalizer.
   sprint's Unix gate.
 - Case-collision and reserved-name checks may constrain fixture naming choices
   slightly; accepted for cross-OS determinism.
+- The standing Unix test-plan policy (commitment 5 / AC5) lives in `docs/README.md`
+  (the Book README read before drafting future plans), and README / sprint test
+  reports state the exact platforms exercised (Windows native, WSL2 Ubuntu ext4
+  local verification, CI `ubuntu-latest` and `macos-latest`) and explicitly do
+  not imply CI coverage on BSD or other untested Unix platforms.
 
 ## Transition history
 
 - 2026-12-31: created as `proposed` (Sprint 2 research; owner direction to make
   WSL verification alongside Windows a priority and to record universal / near-universal
   Unix compatibility as a durable intent for project longevity).
+- 2026-12-31: `proposed` → `planned`; Sprint 2 Plan phase adopts stage-1 cross-OS
+  substrate and WSL/Windows dual verification tasks (T-201, T-202, T-204, T-207, T-210,
+  T-211); Work evidence attached. Remains expected to stay `active` after Sprint 2 per AC5.
+  (During plan-critique remediation, Consequences also recorded `docs/README.md` as the
+  standing policy home and exact-tested-platform reporting; state unchanged `planned`.)

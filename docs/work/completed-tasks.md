@@ -188,3 +188,10 @@
 - **Completed:** 2026-12-31T23:57:45Z
 - **Files modified:** tests/lean_conformance.rs, tests/fixtures/lean/valid-full.glob, tests/fixtures/lean/gln001-parent-nonlocus.glob, tests/fixtures/lean/gln001-boundary-nonvoid.glob, tests/fixtures/lean/gln001-nestrule-kind.glob, tests/fixtures/lean/gln002-no-identity.glob, tests/fixtures/lean/gln003-missing-kind.glob, tests/fixtures/lean/gln004-nesting-pair.glob, tests/fixtures/lean/gln005-self-parent.glob, tests/fixtures/lean/gln007-undeclared-edge-kind.glob, tests/fixtures/lean/gln008-undeclared-aspect.glob, tests/fixtures/lean/gln011-duplicate-name.glob, lean/GlobusAudit.lean
 - **Commit:** `f7f952173f1e5dd9b49dc61f80fe24b2c755935118032da01faa5a1d58645385`
+
+## T-208 (sprint 2)
+- **Description:** Add docs/lean-traceability.md mapping all 9 README claim rows and GLN-001..019 to Lean theorems or labeled open items, SUMMARY nav link, and tests/lean_traceability.rs completeness/source checks
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md)
+- **Completed:** 2026-12-31T23:59:08Z
+- **Files modified:** docs/lean-traceability.md, docs/SUMMARY.md, tests/lean_traceability.rs
+- **Commit:** PENDING

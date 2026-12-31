@@ -1,6 +1,5 @@
 # Agent Tasks (Persistent Backlog)
 
-- [ ] T-002 (sprint 0) [intent: INT-0001]: Scaffold Cargo workspace and implement GLN parser producing ordered AST with spans — touches: Cargo.toml, src/lib.rs, src/gln/mod.rs, src/gln/ast.rs, src/gln/parse.rs
 - [ ] T-003 (sprint 0) [intent: INT-0001]: Implement symbol table enforcing closed-world existence, identity uniqueness, and stratification — touches: src/validate/mod.rs, src/validate/symbols.rs, src/validate/rules.rs
 - [ ] T-004 (sprint 0) [intent: INT-0001]: Implement nesting-rule and edge-topology validation — touches: src/validate/nesting.rs, src/validate/edges.rs
 - [ ] T-005 (sprint 0) [intent: INT-0001]: Add golden example examples/earth.glob (spherical integral nesting taxonomy) — touches: examples/earth.glob

@@ -152,4 +152,4 @@
 - **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md), [INT-0005](../intents/INT-0005-unix-compatibility.md)
 - **Completed:** 2026-12-31T23:45:09Z
 - **Files modified:** SPEC.md, README.md, tests/spec_v02_canonical.rs
-- **Commit:** PENDING
+- **Commit:** `16fc5bcb14e97f67b5d6c178dea95f40481f4751c8873450843047bcc510ed95`

@@ -1,10 +1,11 @@
 # Sprint 1 — Unit Test Results (structural checks over SPEC.md)
 
-- **Head SHA tested:** `a7683d52766cb510a5f5c1c2a1e9d3206b64a70a396bb2feaec7569f99966228`
-- **Canonical runner:** `cargo test` (same command set as `.github/workflows/sprint-loops-ci.yml`); the structural checks are whitespace-normalized `Contains` assertions over `SPEC.md` run in PowerShell (commands recorded below).
-- **Executed:** 2026-12-31T21:31:44Z (structural sweep 21:31–21:33Z; suite re-run at same head).
-- **Result:** 20/20 named checks green; zero content changes required during verification (one needle correction in the check implementation — wrapped-prose normalization — no spec defect).
-- **Method note:** prose is line-wrapped, so each check normalizes `\s+` → single space before matching; check needs are the exact phrases from `test-plan.md` §Unit Tests.
+- **Head SHA tested:** `f6a06dba5dbdd75a1bb2c872c934f84ac460dcf27bbd1e9d5183140281862525` (includes the test-critique defect fixes C-001/C-002/C-004; earlier sweep at `a7683d52…` covered the pre-fix spec)
+- **Canonical runner:** `cargo test` (same command set as `.github/workflows/sprint-loops-ci.yml`); structural checks are whitespace-normalized assertions over `SPEC.md` run in PowerShell — exact needles in the Assertion Inventory below.
+- **Executed:** 2026-12-31T21:40:49Z (full 20-check sweep; suite re-run at same head).
+- **Result:** **20/20 named checks green**; suite 41/41; zero failures.
+- **Check-implementation corrections during verification (no spec defect):** two checks failed on the first unnormalized sweep for needle artifacts — `chk_status_header` and `chk_duality_clause` matched across line wraps (fixed by normalizing `\s+` → space), and `chk_strata`'s needle was paraphrased ('sort names are reserved' → actual text 'names are reserved'). All three were check-side corrections; none required a spec change.
+- **Defect fixes from the test critique (SPEC.md, commit `f6a06db`):** C-001 dungeon edge endpoint `to=shrine` → `to=moradin-shrine`; C-002 measure-key definition (§15.2 "Measure keys", §18.1 exception clause, §21 C4 wording); C-004 §21 C8 rule ID (GLN-001) + `§14.4.4` → `§14.4 item 4` normalization (three sites).
 
 ## Cross-cutting structural checks
 
@@ -31,7 +32,7 @@
 
 | Check | Proves | Result |
 |-------|--------|--------|
-| chk_combination_laws | Atomic loci; closed law set (`disjoint-union`, `additive-measure`, `topological-join`, `sequence`); GLN-015; order-independence | PASS |
+| chk_combination_laws | Atomic loci; closed law set (`disjoint-union`, `additive-measure`, `topological-join`, `sequence`); operation semantics incl. the `measure=` key definition; GLN-015; order-independence | PASS |
 
 ## T-105 — §16 evolution parameters
 
@@ -56,7 +57,7 @@
 | Check | Proves | Result |
 |-------|--------|--------|
 | chk_versioning | `version=0.2` declaration; absence ⇒ v0.1; GLN-012; compatibility statement; refuse-don't-ignore rule | PASS |
-| chk_registry | Exactly 8 unique registry rows GLN-012…GLN-019 in §19.3; GLN-001…GLN-011 unchanged in Part I | PASS (rows: GLN-012,013,014,015,016,017,018,019) |
+| chk_registry | Exactly 8 unique registry rows GLN-012…GLN-019 in §19.3 (IDs enumerated: GLN-012, GLN-013, GLN-014, GLN-015, GLN-016, GLN-017, GLN-018, GLN-019); GLN-001…GLN-011 unchanged in Part I | PASS |
 
 ## T-109 — §20 worked examples
 
@@ -64,12 +65,13 @@
 |-------|--------|--------|
 | chk_examples | Earth + dungeon sketches in glob/loc separation; self-contained; `examples/` stay v0.1 pending INT-0003 | PASS |
 | chk_examples_multi_parameter | ≥3 declared parameters; `@flood-level`/`@torch-fuel` guards; combination-law demonstration (`combine=additive-measure`) | PASS |
+| chk_example_resolution | Every identifier reference in the §20 sketches resolves to a declaration of the right sort (23 declared names; 33 references; kind= → kind, aspect= → aspect, from/to= → locus, nest parent/child= → kind, frame → globus, @-refs → param) — added per test-critique C-001 | PASS |
 
 ## T-110 — §21 conformance checklist
 
 | Check | Proves | Result |
 |-------|--------|--------|
-| chk_conformance_checklist | 9 checklist rows C1–C9 covering versioning, placement, binding, laws, parameters, identity, crossref, determinism, v0.1 preservation | PASS (9 rows) |
+| chk_conformance_checklist | 9 checklist rows C1–C9 covering versioning, placement, binding, laws, parameters, identity, crossref, determinism, v0.1 preservation; each row carries section + rule reference | PASS (9 rows) |
 
 ## T-111 — §22 appendix
 
@@ -81,17 +83,29 @@
 
 | Check | Proves | Result |
 |-------|--------|--------|
-| chk_design_notes | Every chapter §13–§22 carries exactly one `Design notes` block with Rationale/Alternatives/Sources | PASS (10 chapters, 10 blocks, R/A/S = 1/1/1 each) |
-| chk_cross_refs | All cited §refs resolve (33 unique refs); 32 subsections 13.1–20.3 present; GLN refs ⊆ GLN-001…019 | PASS |
-| chk_part1_frozen | `git diff f665e62..HEAD -- SPEC.md` shows exactly 2 hunks: header region (title+status) and Part II insertion; §1–§12 body untouched | PASS (`@@ -1,8 +1,14 @@`, `@@ -242,3 +248,738 @@`) |
+| chk_design_notes | Every chapter §13–§22 carries exactly one `Design notes` block with Rationale/Alternatives/Sources — verified **per chapter** (10/10 chapters; each notes=1 R=1 A=1 S=1) | PASS |
+| chk_cross_refs | All 49 unique cited §-references resolve (Part I §1–§12 and Part II §13–§22 families; 32/32 subsections §13.1–§20.3 present); GLN refs ⊆ GLN-001…GLN-019 | PASS |
+| chk_part1_frozen | `git diff f665e62..HEAD -- SPEC.md` shows exactly 2 hunks: header region (title+status) and the Part II insertion; §1–§12 body untouched | PASS (`@@ -1,8 +1,14 @@`, `@@ -242,3 +248,746 @@`) |
 
-Commands (representative, run at the tested head from the project root):
+## Assertion Inventory (exact needles per check; whitespace-normalized: `\s+` → single space)
 
-```powershell
-$spec = (Get-Content SPEC.md -Raw) -replace '\s+',' '
-$spec.Contains('Part I (§1–§12) is the realized v0.1 profile (INT-0001)')   # chk_status_header needle
-(Select-String -Path SPEC.md -Pattern '^\| GLN-01[2-9] \|').Count           # chk_registry: expect 8
-(Select-String -Path SPEC.md -Pattern '^\| C[1-9] \|').Count                # chk_conformance_checklist: expect 9
-(Select-String -Path SPEC.md -Pattern '^### Design notes').Count            # expect 10
-git diff f665e62 HEAD -- SPEC.md | Select-String '^@@'                      # expect 2 permitted hunks
-```
+- **chk_status_header:** `GLN v0.2 definition (INT-0002)` · `durable home` · `Part I (§1–§12) is the realized v0.1 profile (INT-0001)` · `Part II (§13–§22) defines v0.2`
+- **chk_two_file_kinds:** `` `.glob` — a **Globus** `` · `` `.loc` — a **Locus** `` · `valid **only under exactly one globus**`
+- **chk_duality_clause:** `indefinite ranges or discontinuities` · `not derivable` · `when presented with it`
+- **chk_part2_structure:** the ten §13–§22 chapter headings (titles as listed in the schema tree of the build plan)
+- **chk_strata:** `type of type, then by the aspect they describe` · `names are reserved` · `GLN-019` · `strict refinement`
+- **chk_combination_laws:** `` `disjoint-union` `` · `` `additive-measure` `` · `` `topological-join` `` · `` `sequence` `` · `GLN-015` · `order-independent` · `` measure=` is the single payload key ``
+- **chk_evolution_params:** `zero, one, or many` · `conventional` · `GLN-016` · `conjunctive` · `deferred`
+- **chk_composition:** `GLN-013` · `GLN-014` · `GLN-017` · `**Anchor.**` · `acyclic` · `self-reference`
+- **chk_determinism:** `canonical form` · `SHA-256` · `GLN-018` · `deterministic generator` · `under replay` · `stable`
+- **chk_versioning:** `version=0.2` · `GLN-012` · `remain valid` · `MUST NOT silently ignore`
+- **chk_registry:** rows `^\| GLN-01[2-9] \|` — count = 8 and 8 unique
+- **chk_examples:** `### 20.1` · `### 20.2` · `globus earth version=0.2` · `globus underdark version=0.2` · `frame earth` · `frame underdark` · `pending INT-0003`
+- **chk_examples_multi_parameter:** `param torch-fuel` · `param flood-level` · `@flood-level` · `@torch-fuel` · `combine=additive-measure`
+- **chk_example_resolution:** resolver over §20's indented sketch lines — declares globus/kind/aspect/param/locus/edgekind names; resolves frame/edge-kind/edge-endpoint/nest-rule/kind=/aspect=/@-references
+- **chk_conformance_checklist:** rows `^\| C[1-9] \|` — count = 9
+- **chk_prior_art:** `Coq emits` · `Urbit distributes` · `GPX` · `localization string` · `` Keep `.glob` and `.loc` `` · `` `.globus` / `.loci` `` · `` `.glb` `` · `` `.gln` ``
+- **chk_design_notes:** per-chapter counter over §13–§22 (each requires notes=1, Rationale=1, Alternatives=1, Sources=1)
+- **chk_cross_refs:** extraction of `§[0-9][0-9.]*` (49 unique) + subsection existence `^### <n> ` for the 32 subsections 13.1–20.3
+- **chk_part1_frozen:** `git diff f665e62 HEAD -- SPEC.md | grep ^@@` — exactly the two permitted hunks
+- **chk_v01_pin / chk_suite_regression:** `cargo test --test spec_conformance`; `cargo fmt --check`; `cargo clippy --all-targets -- -D warnings`; `cargo test`

@@ -1,7 +1,7 @@
 # Sprint 1 — End-to-End Test Results
 
 - **Status:** not-yet-possible
-- **Head SHA at Test phase:** `a7683d52766cb510a5f5c1c2a1e9d3206b64a70a396bb2feaec7569f99966228`
+- **Head SHA at Test phase:** `f6a06dba5dbdd75a1bb2c872c934f84ac460dcf27bbd1e9d5183140281862525` (post test-critique fixes)
 
 ## Rationale
 

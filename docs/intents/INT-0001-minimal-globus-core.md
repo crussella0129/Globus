@@ -2,8 +2,8 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0001
-- **State:** proposed
-- **Work evidence:** none
+- **State:** planned
+- **Work evidence:** [T-001–T-009 Sprint 0 build plan](../sprints/s0/sprint-plans/build-plan.md)
 - **Completion evidence:** none
 - **Code evidence:** none
 - **Test evidence:** none
@@ -58,7 +58,10 @@ nesting are proven patterns, which supports a small bespoke core rather than
 adopting a heavyweight ontology stack whose open-world semantics conflict with
 the "declared ⇒ exists" closed-world rule. Rust is the default language per
 project owner preference; the toolchain is verified present (rustc/cargo
-1.99.1).
+1.99.1). The serialization decision is recorded here as stable intent: v0.1
+uses a small hand-written line/block grammar (GLN — Globus Notation) parsed by
+a pure-std Rust implementation, and SPEC.md is the durable home of the full
+format documentation required by AC2.
 
 ## Alternatives
 
@@ -70,6 +73,10 @@ project owner preference; the toolchain is verified present (rustc/cargo
   sprint's budget and blocks nothing downstream if the core spec lands first.
 - Big-bang catalog of all README type categories at once: rejected — scope
   creep risk on a system whose ambition is explicitly expansive.
+- External serialization formats (TOML/YAML/JSON via parser crates): rejected
+  for v0.1 — they would drag third-party dependencies into a project whose
+  deliverable is the format's own semantics; revisit only if GLN expressiveness
+  proves insufficient.
 
 ## Consequences
 
@@ -85,3 +92,5 @@ project owner preference; the toolchain is verified present (rustc/cargo
 ## Transition history
 
 - 2026-12-30: created as `proposed`.
+- 2026-12-30: `proposed` → `planned`; Sprint 0 adopts the intent; work evidence attached to the Sprint 0 build plan (T-001–T-009).
+- 2026-12-30: revised Rationale and Alternatives (plan-phase critique C-004): recorded the stdlib-only GLN grammar decision and designated SPEC.md as the durable AC2 home; no state change.

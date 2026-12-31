@@ -576,3 +576,77 @@ itself are validated (§21).
   Spivak); README ("all of which happen according to the parameter of
   '(proper) time'"); owner reframing recorded in the Sprint 1 research report
   §5.
+
+## 17. Composition and cross-Globus references
+
+### 17.1 Hosting and binding
+
+A `.glob` **hosts** its loci — inline (the Part I form) or by referencing
+`.loc` files:
+
+    host path=<path> [id=<content-id>]
+
+- `path=` names a `.loc` file relative to the hosting `.glob`'s directory
+  (a raw token; no whitespace). A hosted file is read as part of the
+  composition.
+- `id=` is optional; when present, the hosted file's content identity (§18.2)
+  MUST match — a mismatch is GLN-018.
+
+A `.loc` declares its frame on its first line:
+
+    frame <globus-name>
+
+**Binding.** A `.loc` is valid only under exactly one globus (§13.1): the
+globus whose identity matches its `frame` declaration. Violations:
+
+- **GLN-013** — binding violation: the frame declaration is missing, names no
+  globus in the composition, or does not match the hosting globus's identity
+  (a `.loc` validated without a resolvable hosting globus is this same rule).
+- **GLN-014** — duplicate entity identity across composed files: a name declared
+  more than once across the globus and its hosted loci.
+
+### 17.2 Cross-Globus references
+
+    crossref <globus> via=<locus>
+
+A **cross-Globus reference** declares that the world refers to another
+Globus — the README's "reference spaces to other Globus Files (via a definite
+locus contained within a higher order Globus)". It is legal only in a `.glob`
+(§14.4.4) and requires:
+
+- **Anchor.** `via=` MUST name a locus declared in the referring globus — the
+  *definite locus* through which the reference is made.
+- **No self-reference.** A globus MUST NOT reference itself.
+- **Acyclicity.** The globus-reference graph MUST be acyclic.
+
+All three structural violations are **GLN-017** ("crossref structure").
+
+### 17.3 Resolution deferred
+
+v0.2 specifies cross-Globus *structure* and validates it; resolving or loading
+the referenced globus — mapping the target's type space into the anchor
+locus's context — is deferred to the implementation (INT-0003). A v0.2
+validator MUST validate the three structural conditions above, and MUST NOT
+silently resolve, import, or reject the target as if unresolved.
+
+### 17.4 Composition and the closed world
+
+The declared universe of a world is: the globus's type space ∪ inline loci ∪
+bound loci (§13.4). Unresolved references anywhere in that composition are
+GLN-001 (§6) unless a more specific v0.2 rule applies (GLN-013–GLN-019).
+
+### Design notes
+- **Rationale:** composition becomes file-level — a glob hosts, a loc binds by
+  identity — which is the fractal seam v0.1 could not represent inside one
+  file (duality-survey §8). `crossref` is promoted from v0.1's
+  reserved-and-rejected slot to a structured, checkable declaration, preserving
+  the README's anchor mechanism.
+- **Alternatives:** cross-file resolution in v0.2 (rejected — loading
+  semantics deserve implementation experience; INT-0003 owns them); binding
+  by content hash only, no paths (rejected for v0.2 — hashing is defined
+  (§18.2) and `id=` pinning is offered, but paths keep files usable without
+  tooling); allowing crossrefs from `.loc` files (rejected — references belong
+  to the frame's type space).
+- **Sources:** `duality-survey.md` D7; README ("reference spaces to other
+  Globus Files (via a definite locus contained within a higher order
+  Globus)"); v0.1 §9 (reserved slot).

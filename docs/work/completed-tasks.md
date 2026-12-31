@@ -90,3 +90,10 @@
 - **Completed:** 2026-12-31T21:27:43Z
 - **Files modified:** SPEC.md
 - **Commit:** `9c4a1dc1801beea02262308912870392d58c9ae1d97620605f376c7e2502b9f2`
+
+## T-106 (sprint 1)
+- **Description:** §17 composition and cross-Globus references (hosting/binding GLN-013/014; crossref structure GLN-017; resolution deferred)
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:28:03Z
+- **Files modified:** SPEC.md
+- **Commit:** PENDING

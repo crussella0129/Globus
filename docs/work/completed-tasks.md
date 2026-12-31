@@ -1,1 +1,8 @@
 # Completed Tasks Log (Append-Only)
+
+## T-001 (sprint 0)
+- **Description:** Author SPEC.md v0.1 defining GLN grammar, semantics, and rule-ID registry
+- **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
+- **Completed:** 2026-12-31T03:42:45Z
+- **Files modified:** SPEC.md
+- **Commit:** PENDING

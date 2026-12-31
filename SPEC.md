@@ -349,3 +349,81 @@ defined.
   document).
 - **Sources:** `docs/sprints/s1/sprint-research/duality-survey.md` §§1, 4, 7,
   D1–D2; README at `f665e62`.
+
+## 14. Type strata
+
+### 14.1 Sorts — the built-in strata
+
+Every declaration in GLN has a **sort**: the built-in class of thing it is.
+Sorts are not declared; they are the notation's fixed vocabulary, and their
+names are reserved. The v0.2 sorts are:
+
+| Sort | Declaration form | Introduces |
+|------|------------------|-----------|
+| `globus` | `globus <name> [version=<v>]` | the frame itself (exactly one identity per `.glob`) |
+| `kind` | `kind <name> [combine=<law>]` | a class of loci (§14.2, §15.2) |
+| `aspect` | `aspect <name>` | a descriptive dimension (§14.3) |
+| `parameter` | `param <name>` | an evolution parameter (§16) |
+| `void` | `void <name>` | an empty type (§3.4 lineage) |
+| `rule` | `nest rule …`, `edgekind …`, `edge …` | structural rules (§3.5, §3.6 lineage) |
+| `locus` | `locus <name> …` | an integration (§3.3 lineage) |
+| `host` | `host path=<path> [id=…]` | composition (§17) |
+| `crossref` | `crossref <globus> via=<locus>` | higher-order reference (§17) |
+
+### 14.2 Kinds
+
+A **kind** is a declared class of loci — the first classification of every
+locus declaration, and the stratum that carries a **combination law**
+(§15.2) stating how loci of the kind compose. Every locus carries exactly one
+kind; multiple classification is not legal.
+
+### 14.3 Aspects
+
+An **aspect** is a declared descriptive dimension of the globus (geography,
+play, physics, …). Aspects are optional per locus: zero or one aspect is legal,
+and an aspect reference, when present, must resolve to a declared aspect.
+
+### 14.4 Classification and disjointness rules
+
+Restating the README's core claim precisely — types are *defined first by their
+type of type, then by the aspect they describe* — v0.2 states:
+
+1. **Classification.** Every locus is classified under exactly one declared
+   kind (GLN-003 lineage, unchanged).
+2. **Aspect resolution.** An aspect field, when present, references a declared
+   aspect (GLN-008 lineage, unchanged).
+3. **Disjointness.** The strata are disjoint: every declared name belongs to
+   exactly one sort, and one name cannot serve two strata — for example, being
+   both a kind and an aspect. The v0.1 flat-namespace rule (GLN-011 lineage) is
+   preserved per composition, and declaring a kind, aspect, parameter, or void
+   whose name equals a reserved sort name is also GLN-011.
+4. **Placement.** Each declaration form is legal only in its file kind: the
+   type-space declarations (`kind`, `aspect`, `param`, `void`, `nest rule`,
+   `edgekind`, `edge`, `host`, `crossref`) belong to the `.glob`; a `.loc`
+   carries its locus declaration plus an optional `frame`. Placement
+   violations are GLN-019.
+5. **Closed world per stratum.** Every stratum's references resolve against the
+   composition (§13.4); nothing undeclared exists (§6).
+
+### 14.5 Strict refinement
+
+v0.2 is a strict refinement of v0.1: every v0.1 declaration form remains valid
+for v0.2 files, with the same spelling and the same meanings — no form is
+invalidated. v0.2 adds optional fields (`version=`, `combine=`), the `frame`
+and `host` declarations, and the `.loc` file kind. v0.1 files remain governed
+by Part I (§19).
+
+### Design notes
+- **Rationale:** the README's "type of type, then aspect" was two strata in
+  v0.1 (kind, aspect) with no name for the built-in layer; v0.2 adds the
+  *sort* stratum so classification is well-founded (a kind is itself classified
+  — by its sort — rather than being a "type of type of a type"), and it states
+  disjointness via the flat-namespace property v0.1 already enforced.
+- **Alternatives:** full dependent-type universes (rejected — INT-0001
+  alternatives; the small stratified lattice is sufficient, duality-survey D3);
+  separate namespaces per stratum (rejected — it would break the v0.1
+  uniqueness property and buys nothing at this scale).
+- **Sources:** `duality-survey.md` D3; INT-0001 research (stratified
+  dependent-type universes; context-indexed part-of relations); README
+  ("defined first by their type of type, and then by what aspect of the Globus
+  they describe").

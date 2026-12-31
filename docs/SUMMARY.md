@@ -9,4 +9,5 @@
 - [INT-0002 Globus type system v0.2](intents/INT-0002-globus-type-system-v0-2.md)
 - [INT-0003 GLN v0.2 implementation](intents/INT-0003-gln-v0-2-implementation.md)
 - [INT-0004 Lean proof essential](intents/INT-0004-lean-proof-essential.md)
+- [INT-0005 Unix compatibility](intents/INT-0005-unix-compatibility.md)
 - [Sprint 2](sprints/s2/sprint-meta.md)

@@ -37,22 +37,43 @@ the Lean definitions.
 
 ## Acceptance criteria
 
-1. A Lean 4 development lives in-repo (e.g. `lean/`) and builds in host CI with a pinned
-   toolchain; CI is green including the proof build.
-2. Core definitions are formalized: declarations and strata; atomic loci; combination laws
-   as structures with their stated laws; the containment relation; canonical form; content
-   identity.
-3. Key propositions carry machine-checked proofs, including at least: commutativity of the
-   commutative laws and a counterexample proof of `sequence` non-commutativity; acyclicity
-   of the containment relation under GLN-005 enforcement; canonical-form invariance
-   (order/format/comment insensitivity); and soundness statements for the closed-world and
-   stratification checks.
-4. Traceability: every README claims-register row and every GLN rule ID maps to a
-   machine-checked artifact or an explicitly labeled open item — the mapping itself is
-   recorded and kept current (the claims register is the checklist).
-5. The verification ladder (README) reports rung 4 per item, and the reference validator's
-   core decisions are demonstrated consistent with the Lean definitions (verified checker,
-   extraction, or a conformance harness).
+1. A Lean 4 development lives in-repo (`lean/`) and builds in host CI with a pinned
+   toolchain (`lean/lean-toolchain` = `leanprover/lean4:v4.37.1`), installed from official
+   release archives verified against pinned SHA-256 digests. CI runs the proof build
+   green on `ubuntu-latest` and `macos-latest` (per INT-0005), including the bundled
+   independent kernel checker (`leanchecker`) and an axiom-cleanliness audit that fails
+   on `sorryAx` or `Lean.ofReduceBool` (`native_decide`); allowed axioms are only
+   `propext`, `Classical.choice`, `Quot.sound`. CI uses direct archive download +
+   extraction, not an unpinned `elan` master unpack path (see Consequences).
+2. Core definitions are formalized in pure Lean over bundled `Init`/`Std` (no Mathlib
+   dependency): declarations and strata (`GlnSort` per §14.1); atomic loci; combination
+   laws with their legality conditions; the containment relation; canonical form using a
+   computable total-order sort and a total canonical sort key with byte tie-break;
+   pure Lean 4 SHA-256 (FIPS 180-4, verified against published test vectors at runtime)
+   and content identity `sha256:<lowercase-hex>`.
+3. Key propositions carry machine-checked proofs, including at least: commutativity of
+   the commutative laws (`disjoint-union` legality and region, `additive-measure`
+   measure/key result, `topological-join` region and link relation) and a counterexample
+   proof of `sequence` non-commutativity; acyclicity of the containment relation under
+   GLN-005 enforcement (soundness of the executable bounded-walk checker for `¬ TransGen`
+   cycles on the closed declared set); canonical-form invariance (order/format/comment
+   insensitivity and LF/CRLF line-ending normalization) under the total canonical sort
+   key — paired with machine-checked counterexample proofs showing that (a) sorting only
+   by `(sort, name)` without a total tie-break is not permutation-invariant when
+   declarations share or lack names (`host`, `edge`), and (b) content identity is not
+   invariant under renaming a declared identifier; and soundness statements for the
+   closed-world and stratification checks (plus evolution-parameter reference and
+   conjunctive-guard soundness/order-invariance for §16).
+4. Traceability: every README claims-register row and every GLN rule ID (`GLN-001`…`GLN-019`)
+   maps to a machine-checked artifact (exact Lean theorem/definition name) or an explicitly
+   labeled open item — the mapping itself is recorded in the repository, checked by an
+   automated test for completeness, and kept current (the claims register is the checklist).
+5. The verification ladder (README) reports rung 4 per claims-register item, and the
+   reference validator's core decisions are demonstrated consistent with the Lean
+   definitions via a conformance harness: a Lean executable running the Lean checkers on
+   shared `.glob` fixtures and a Rust test comparing its accept/reject and core rule-ID
+   verdicts against `globus validate` (`src/validate`), executed in CI and in local
+   Windows + WSL verification.
 
 ## Rationale
 
@@ -91,9 +112,31 @@ an aspiration to mention, but a committed rung the repository's lifecycle must r
   realized over multiple sprints, not one.
 - Claims-register maintenance becomes load-bearing: new claims must arrive labeled
   (definition / rule / theorem / conjecture / open).
+- Zero-Mathlib choice (Sprint 2 research): core lemmas come from Lean's bundled `Init`/`Std`
+  and small local proofs (e.g., a computable insertion sort with permutation/pairwise
+  proofs, predicate-based `Region α := α → Prop` sets since `Set` is Mathlib-only). Builds
+  need no multi-GB Mathlib cache and take seconds, matching INT-0001's stdlib-only
+  supply-chain rationale; the cost is writing local list/sort lemmas and not having
+  Mathlib's `Finset`/order libraries out of the box. Small specialized definitions
+  (canonical sort key, `Region`) are owned in-repo where INT-0003 can mirror them.
+- Toolchain install in CI uses official `lean-4.37.1-<os>` archives verified against
+  pinned SHA-256 digests (GitHub release asset digests) and extracted with standard
+  archive tools. `leanprover/lean-action` and default elan 4.5.0 unpacking are not used
+  in CI: `lean-action`'s `install_elan.sh` bootstraps elan from `master` and routes
+  toolchain unpacking through elan, and elan 4.5.0's Linux `.tar.zst` unpack produced
+  zero-filled leading blocks (`libleanshared.so`, `libleanshared_1.so` invalid ELF headers)
+  under WSL2 in Sprint 2 research. Direct archive + digest verification avoids that
+  failure mode deterministically and avoids `actions/checkout` (SHA-256 git repo).
 
 ## Transition history
 
 - 2026-12-31: created as `proposed` (owner direction: full Lean proof is essential to the
   system; promotes the README verification ladder's rung 4 from a generic open goal to a
   committed rung tracked by this chapter).
+- 2026-12-31: revised during Sprint 2 research (state unchanged, `proposed`): pinned
+  `leanprover/lean4:v4.37.1`, zero-Mathlib over `Init`/`Std`; made AC1 specify pinned
+  SHA-256-verified archive CI install + `leanchecker` + axiom audit on Linux and macOS
+  (with INT-0005); sharpened AC3 canonical-form invariance to a total sort key and added
+  explicit counterexample obligations for naive `(sort, name)` sorting and renaming,
+  surfaced by SPEC §18.1/§18.2 contradictions; sharpened AC4/AC5 with automated traceability
+  completeness check and a concrete Lean↔Rust conformance harness on shared fixtures.

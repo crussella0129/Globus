@@ -730,3 +730,69 @@ declarations that make the denotation well-defined (§21).
   pure Rust, per the research report).
 - **Sources:** `duality-survey.md` §§9, D8–D9; Unison (content-addressed
   identity); deterministic lockstep practice; v0.1 §3.7 (diagnostic order).
+
+## 19. Versioning, compatibility, and the v0.2 rule registry
+
+### 19.1 Version declaration
+
+    globus <name> version=<v>
+
+The identity declaration (§3.1 lineage) gains an optional `version=` field. Its
+value is a v0.1-NUMBER token (`0.2` parses under Part I lexical rules):
+
+- **absent** — the file is a **v0.1 file**; Part I governs it, unchanged;
+- `version=0.2` — the file is a **v0.2 file**; Part II governs it;
+- any other or malformed value, a repeated `version=` field, or a version
+  field on any non-identity declaration — **GLN-012**.
+
+This implements Part I §12's anticipation that "the identity line will gain an
+optional version field in a later revision".
+
+### 19.2 Compatibility
+
+- v0.1 files remain valid, unchanged, and are read under Part I (§14.5).
+- v0.2 features apply only to v0.2 files — every Part II semantic is
+  version-gated.
+- Tooling MUST NOT silently ignore a version declaration it does not implement:
+  it must report the version and refuse the file, rather than applying its own
+  semantics to it. (The in-repo v0.1 validator refuses v0.2 files at parse
+  time — the version field is not Part I syntax — which is refusal, not silent
+  acceptance; INT-0003 implements the v0.2 reading.)
+
+### 19.3 The v0.2 rule registry
+
+| Rule ID | Meaning (v0.2 files) |
+|---------|----------------------|
+| GLN-012 | Invalid or conflicting version declaration (§19.1) |
+| GLN-013 | Binding violation: a `.loc`'s frame is missing, unknown, or mismatched (§17.1) |
+| GLN-014 | Duplicate entity identity across composed files (§17.1) |
+| GLN-015 | Combination-law violation (§15.2) |
+| GLN-016 | Unresolved evolution-parameter reference (§16.2) |
+| GLN-017 | crossref structure violation: anchor, self-reference, or acyclicity (§17.2) |
+| GLN-018 | Content-identity mismatch against a pinned `id=` (§18.2) |
+| GLN-019 | File-kind placement violation (§14.4.4) |
+
+Part I's registry (§10, GLN-001–GLN-011) is unchanged and remains normative for
+v0.1 files; it also continues to apply to v0.2 files wherever Part II does not
+define a more specific rule (§6 specificity order).
+
+### 19.4 Versioning policy onward
+
+Future revisions extend additively — new rules, new declaration kinds, new
+laws — or bump the major version on semantic change, per §12's policy. A
+revision that adds rules beyond GLN-019 allocates the next free IDs; existing
+IDs are never renumbered or reused.
+
+### Design notes
+- **Rationale:** §12 anticipated the version field; two file kinds and
+  version-gated semantics make it load-bearing now. A closed, uniquely
+  allocated registry keeps diagnostics citable and conformance checkable
+  (§21), and refusing unknown versions avoids the silent-wrong-answer mode the
+  closed-world ethos rejects.
+- **Alternatives:** full semantic versioning with minor gates (rejected — one
+  explicit version dimension suffices; `0.2` is the notation's second
+  definition); per-file-kind version fields (rejected — one identity, one
+  version); one flat renumbered registry (rejected — Part I's IDs are pinned
+  and externally citable).
+- **Sources:** Part I §12 (version-field anticipation); `duality-survey.md`
+  D8–D9; Sprint 1 build plan (registry set GLN-012–GLN-019).

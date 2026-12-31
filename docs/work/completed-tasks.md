@@ -104,3 +104,10 @@
 - **Completed:** 2026-12-31T21:28:22Z
 - **Files modified:** SPEC.md
 - **Commit:** `096d5e6ad726cd69afd806370a56f59cb8af021d4dacb6c421e276137159590e`
+
+## T-108 (sprint 1)
+- **Description:** §19 versioning, compatibility, and the v0.2 rule registry (version field GLN-012; GLN-012–GLN-019 registered; v0.1 compatibility statement)
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:28:40Z
+- **Files modified:** SPEC.md
+- **Commit:** PENDING

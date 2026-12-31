@@ -3,7 +3,6 @@
 (all sprint tasks consumed; see completed-tasks.md)
 
 - [ ] T-101 (backlog) [intent: INT-0001]: Tighten CLI negative-path coverage — exercise the unreadable-file exit-2 branch with a regression test — touches: tests/cli.rs
-- [ ] T-108 (sprint 1) [intent: INT-0002]: §19 versioning, compatibility, and the v0.2 rule registry — touches: SPEC.md
 - [ ] T-109 (sprint 1) [intent: INT-0002]: §20 worked examples (Earth, dungeon, multi-parameter world) — touches: SPEC.md
 - [ ] T-110 (sprint 1) [intent: INT-0002]: §21 conformance checklist (INT-0003 test oracle) — touches: SPEC.md
 - [ ] T-111 (sprint 1) [intent: INT-0002]: §22 appendix — extension prior art — touches: SPEC.md

@@ -174,3 +174,10 @@
 - **Completed:** 2026-12-31T23:51:57Z
 - **Files modified:** lean/Globus/Checks.lean, lean/Globus.lean, lean/GlobusTest.lean
 - **Commit:** `3cd8fa48bc6f224ad5d61af70185cac3d9f13ebda32ad8020d9e6c0f7688c910`
+
+## T-206 (sprint 2)
+- **Description:** Add v0.1 GLN byte parser with eolNormalize + parseAndCanonicalId_crlf_eq_lf theorem, globus-lean CLI (--identity supported), globus-lean-audit executable with initSearchPath and self-test, all 3 exes in defaultTargets, harness self-tests
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md)
+- **Completed:** 2026-12-31T23:54:53Z
+- **Files modified:** lean/Globus/Parse.lean, lean/Globus/Checks.lean, lean/GlobusCli.lean, lean/GlobusAudit.lean, lean/lakefile.toml, lean/Globus.lean, lean/GlobusTest.lean
+- **Commit:** PENDING

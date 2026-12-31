@@ -241,11 +241,27 @@ def testParamAndGuardRuntime : List (String × Bool) :=
     ("guards-conjunction-fails-if-one-fails", !allGuards [g1, gBad] env)
   ]
 
+def testAxiomAllowlistPredicate : List (String × Bool) :=
+  [
+    ("rejects-sorryAx", !axiomListAllowed #[``sorryAx]),
+    ("rejects-native-ax", !axiomListAllowed #[Lean.Name.mkStr2 "_native" "native_decide"]),
+    ("accepts-standard-three", axiomListAllowed #[``propext, ``Classical.choice, ``Quot.sound]),
+    ("rejects-sorry-plus-allowed", !axiomListAllowed #[``propext, ``sorryAx])
+  ]
+
+def testHarnessFailsOnFalse : List (String × Bool) :=
+  [
+    ("failuresOf-empty-on-all-true", failuresOf [("a", true), ("b", true)] == []),
+    ("failuresOf-nonempty-on-false", failuresOf [("a", true), ("bad-one", false)] == ["bad-one"])
+  ]
+
 def checksChecks : List (String × Bool) :=
   tag "testCycleWitnessesRejected" testCycleWitnessesRejected ++
   tag "testTarskiFrameNonUnique" testTarskiFrameNonUnique ++
   tag "testClosedWorldAndStratificationRuntime" testClosedWorldAndStratificationRuntime ++
-  tag "testParamAndGuardRuntime" testParamAndGuardRuntime
+  tag "testParamAndGuardRuntime" testParamAndGuardRuntime ++
+  tag "testAxiomAllowlistPredicate" testAxiomAllowlistPredicate ++
+  tag "testHarnessFailsOnFalse" testHarnessFailsOnFalse
 
 end GlobusTest
 

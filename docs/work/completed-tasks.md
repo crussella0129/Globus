@@ -19,4 +19,4 @@
 - **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
 - **Completed:** 2026-12-31T04:26:24Z
 - **Files modified:** src/validate/mod.rs, src/validate/symbols.rs, src/validate/rules.rs, src/lib.rs, src/gln/ast.rs
-- **Commit:** PENDING
+- **Commit:** `a63772d471d7f3e7ac655835e9e1a79ee2d8c2a52f7548fa0b65a2fd92f0ca82`

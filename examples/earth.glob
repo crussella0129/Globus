@@ -1,0 +1,48 @@
+# Globus: earth — GLN v0.1 golden example.
+#
+# Mirrors the README's Planet-Earth scenario: nations, oceans and cities as
+# loci whose integrals are described mathematically (declared as data — v0.1
+# never solves or renders them, SPEC.md §3.3), fully nested via the taxonomy
+# rules below, with borders changing over proper time declared but not
+# evaluated (SPEC.md §7).
+#
+# Types classify first by type-of-type (kind), then by aspect (SPEC.md §3.2).
+
+globus earth
+
+# --- type-of-type stratum -------------------------------------------------
+kind globe
+kind ocean
+kind landmass
+kind nation
+kind city
+
+# --- descriptive aspects ---------------------------------------------------
+aspect geography
+aspect hydrology
+aspect sovereignty
+
+# --- boundary marker: declared empty type, referenced below ----------------
+void polar-veil
+
+# --- nesting rules: legal containment pairs on (parent kind, child kind) ---
+nest rule globe-holds-ocean parent=globe child=ocean
+nest rule globe-holds-landmass parent=globe child=landmass
+nest rule landmass-holds-nation parent=landmass child=nation
+nest rule nation-holds-city parent=nation child=city
+
+# --- the globe itself -------------------------------------------------------
+locus terraqueous-globe kind=globe aspect=geography integral=sphere(radius=6371km, oblateness=1-298.25)
+
+# --- oceans ------------------------------------------------------------------
+locus pacific kind=ocean aspect=hydrology parent=terraqueous-globe integral=basin(surface=ellipsoid, depth-max=10994m)
+locus artic-basin kind=ocean aspect=hydrology parent=terraqueous-globe boundary=polar-veil integral=basin(surface=ice-covered, depth-mean=1200m)
+
+# --- landmass taxonomy: globe > landmass > nation > city (depth 3) ----------
+locus eurasia kind=landmass aspect=geography parent=terraqueous-globe integral=coordinate-patch(lat=-10..81, lon=-10..180)
+
+locus france kind=nation aspect=sovereignty parent=eurasia integral=polygon(area=551695km2, vertices=historical-series)
+locus germany kind=nation aspect=sovereignty parent=eurasia integral=polygon(area=357588km2, vertices=historical-series)
+
+locus paris kind=city aspect=sovereignty parent=france integral=coordinate-patch(lat=48.8, lon=2.35) dynamics change(border=proper-time)
+locus berlin kind=city aspect=sovereignty parent=germany integral=coordinate-patch(lat=52.5, lon=13.4) dynamics change(border=proper-time)

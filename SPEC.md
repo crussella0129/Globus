@@ -460,9 +460,15 @@ closed set of laws is:
 | Law | Combining operands *a*, *b* | Legality condition |
 |-----|------------------------------|--------------------|
 | `disjoint-union` | region = *a* ∪ *b* | *a* and *b* are disjoint; overlap is GLN-015 |
-| `additive-measure` | region = *a* ∪ *b*; the kind's measure is the sum of the operands' measures | operands carry the kind's measure field; a missing field is GLN-015 |
+| `additive-measure` | region = *a* ∪ *b*; the combined measure is the sum of the operands' `measure=` values | each operand's integral payload carries a `measure=<name>` key; missing or mismatched keys are GLN-015 |
 | `topological-join` | region = *a* ∪ *b*; edges and boundary links of both operands apply to the combined region | — |
 | `sequence` | ordered concatenation *a* ⧺ *b* joined at a declared boundary | operands are ordered; non-commutative |
+
+**Measure keys.** Integral payloads are otherwise opaque raw text (§18.1);
+`measure=` is the single payload key v0.2 tools read. Combining under
+`additive-measure` sums the operands' values for one shared `<name>`; an
+operand whose payload lacks a `measure=` key, or whose key names a different
+quantity, is GLN-015.
 
 ### 15.3 Composition
 
@@ -612,7 +618,7 @@ globus whose identity matches its `frame` declaration. Violations:
 A **cross-Globus reference** declares that the world refers to another
 Globus — the README's "reference spaces to other Globus Files (via a definite
 locus contained within a higher order Globus)". It is legal only in a `.glob`
-(§14.4.4) and requires:
+(§14.4 item 4) and requires:
 
 - **Anchor.** `via=` MUST name a locus declared in the referring globus — the
   *definite locus* through which the reference is made.
@@ -669,7 +675,8 @@ comments, and formatting never affect semantics. For identity purposes a
 - comments are removed, whitespace is single-spaced, and line endings are
   normalized to `\n`;
 - descriptor payloads (`integral=`, `id=`, paths) are preserved verbatim as raw
-  text.
+  text — with one defined exception: the `measure=` key (§15.2) is the single
+  payload spelling tools read.
 
 Canonical form is a normalization of the parsed declaration tree — not a
 reformatting pass over the source — so two files carrying the same declarations
@@ -770,7 +777,7 @@ optional version field in a later revision".
 | GLN-016 | Unresolved evolution-parameter reference (§16.2) |
 | GLN-017 | crossref structure violation: anchor, self-reference, or acyclicity (§17.2) |
 | GLN-018 | Content-identity mismatch against a pinned `id=` (§18.2) |
-| GLN-019 | File-kind placement violation (§14.4.4) |
+| GLN-019 | File-kind placement violation (§14.4 item 4) |
 
 Part I's registry (§10, GLN-001–GLN-011) is unchanged and remains normative for
 v0.1 files; it also continues to apply to v0.2 files wherever Part II does not
@@ -840,7 +847,8 @@ executable test inputs.
     locus pacific kind=ocean aspect=geography integral=basin(surface=ellipsoid, depth-max=10994m, measure=area) dynamics change(extent=@proper-time)
 
 Notes: `ocean` is `additive-measure`, so combining ocean basins sums the
-declared `measure=` payload — an operand without it would be GLN-015.
+operands' `measure=` values for one shared quantity (§15.2) — an operand
+without the key, or with a different quantity name, would be GLN-015.
 `nation` is `disjoint-union`, so nations must be pairwise disjoint to combine.
 The loci bind to the frame by `frame earth` (§17.1); the sum of the loci is
 equivalent to the world as presented (§13.2), while the frame — kinds, laws,
@@ -871,7 +879,7 @@ parameters — is not derivable from the loci alone (§13.3).
     host path=rooms/flooded-gallery.loc
     host path=rooms/shrine.loc
 
-    edge door from=great-hall to=shrine
+    edge door from=great-hall to=moradin-shrine
 
 `rooms/great-hall.loc`:
 
@@ -926,13 +934,13 @@ each item names its normative source and its observable outcome.
 | # | Behavior (accept / reject) | Rule(s) | Source |
 |---|---------------------------|---------|--------|
 | C1 | **Versioning.** Accept `version=0.2` files as v0.2 and unversioned files as v0.1; reject malformed, repeated, or misplaced version fields. | GLN-012 | §19.1 |
-| C2 | **File-kind placement.** Accept type-space declarations only in `.glob`; accept `frame` plus exactly one locus in `.loc`; reject misplaced declarations. | GLN-019 | §14.4.4 |
+| C2 | **File-kind placement.** Accept type-space declarations only in `.glob`; accept `frame` plus exactly one locus in `.loc`; reject misplaced declarations. | GLN-019 | §14.4 item 4 |
 | C3 | **Binding.** Accept a `.loc` whose `frame` matches its hosting globus and resolve names across the composition; reject missing, unknown, or mismatched frames, and duplicate names across composed files. | GLN-013, GLN-014 | §17.1 |
-| C4 | **Combination laws.** Accept the closed law set and the `disjoint-union` default; reject law violations (overlap under `disjoint-union`; missing measure under `additive-measure`). | GLN-015 | §15.2–15.3 |
+| C4 | **Combination laws.** Accept the closed law set and the `disjoint-union` default; reject law violations (overlap under `disjoint-union`; missing or mismatched `measure=` keys under `additive-measure`). | GLN-015 | §15.2–15.3 |
 | C5 | **Evolution parameters.** Accept declared parameters plus the conventional `proper-time`, with conjunctive guards; reject unresolved `@`-references. | GLN-016 | §16.1–16.2 |
 | C6 | **Crossref structure.** Accept a crossref with a valid anchor and an acyclic reference graph; reject missing/invalid anchors, self-reference, and cycles. | GLN-017 | §17.2 |
 | C7 | **Content identity.** Compute canonical form and its SHA-256 identity; identical declarations in different orders yield identical identities; reject a pinned `id=` mismatch. | GLN-018 | §18.1–18.2 |
-| C8 | **Determinism.** Emit diagnostics in the stable order of §18.3 and resolve totally — no silent ambiguity resolution. | (resolution discipline) | §18.3 |
+| C8 | **Determinism.** Emit diagnostics in the stable order of §18.3 and resolve totally — no silent ambiguity resolution; anything unresolved is reported, never guessed. | GLN-001 (unresolved references, §6) | §18.3, §6 |
 | C9 | **v0.1 preserved.** Files without a version declaration validate exactly as under Part I — the Sprint 0 suite stays green. | GLN-001…GLN-011 | §19.2 |
 
 ### Design notes

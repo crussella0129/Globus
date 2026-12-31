@@ -1,3 +1,5 @@
+Finalized - DO NOT EDIT
+
 # Sprint 1 Test Plan
 
 Spec-only sprint (owner-ratified): the deliverable is a definition, so "tests" are

@@ -40,4 +40,4 @@
 - **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
 - **Completed:** 2026-12-31T04:28:50Z
 - **Files modified:** examples/dungeon.glob, tests/golden_examples.rs
-- **Commit:** PENDING
+- **Commit:** `e6a55777a382d6270cb174194bffa9a35dfb1c6b509b185f4be5528f7abe6f05`

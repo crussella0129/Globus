@@ -194,4 +194,4 @@
 - **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md)
 - **Completed:** 2026-12-31T23:59:08Z
 - **Files modified:** docs/lean-traceability.md, docs/SUMMARY.md, tests/lean_traceability.rs
-- **Commit:** PENDING
+- **Commit:** `87259c7c669665ebff704e72e6f640917afddfcd8aa552018fae31dbf0452c9f`

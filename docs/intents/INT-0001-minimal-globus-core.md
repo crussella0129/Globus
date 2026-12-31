@@ -6,7 +6,7 @@
 - **Work evidence:** [T-001–T-009 Sprint 0 build plan](../sprints/s0/sprint-plans/build-plan.md)
 - **Completion evidence:** none
 - **Code evidence:** none
-- **Test evidence:** none
+- **Test evidence:** [Sprint 0 test report](../sprints/s0/sprint-tests/test-report.md) — 41/41 green at head 7fada32; hosted-CI caveat recorded therein
 - **Documentation evidence:** none
 
 ## Intent

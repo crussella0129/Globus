@@ -166,4 +166,4 @@
 - **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md), [INT-0005](../intents/INT-0005-unix-compatibility.md)
 - **Completed:** 2026-12-31T23:48:03Z
 - **Files modified:** lean/Globus/Sort.lean, lean/Globus/Sha256.lean, lean/Globus/Canonical.lean, lean/Globus.lean, lean/GlobusTest.lean
-- **Commit:** PENDING
+- **Commit:** `873e1f5be8887029f8ad9034f272ed0d240f7b9622e9a6d78b56847d007cc4f4`

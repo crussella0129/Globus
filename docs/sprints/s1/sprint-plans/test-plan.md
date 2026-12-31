@@ -33,10 +33,10 @@ recorded in `sprint-tests/` at verification time; nothing in this plan modifies 
 - Stubs: none (static document checks).
 
 ### T-103 unit checks
-- `chk_strata`: §14 defines sorts → kinds → aspects in order, restates "type of type, then aspect", asserts the per-stratum rules (every locus classified under exactly one declared kind; aspects declared and optional; sort names reserved and non-redeclarable), and cites GLN-019 for placement violations.
+- `chk_strata`: §14 defines sorts → kinds → aspects in order, restates "type of type, then aspect", asserts the per-stratum rules (every locus classified under exactly one declared kind; aspects declared and optional; sort names reserved and non-redeclarable), cites GLN-019 for placement violations, and states the strict-refinement property (every v0.1 declaration form remains valid for v0.2 files — no form is invalidated).
 
 ### T-104 unit checks
-- `chk_combination_laws`: §15 defines atomic loci; requires a combination law; names the closed set (`disjoint-union`, `additive-measure`, `topological-join`, `sequence`); cites GLN-015 for conflicts; states commutativity/order-independence for commutative laws.
+- `chk_combination_laws`: §15 defines atomic loci; requires a combination law; names the closed set (`disjoint-union`, `additive-measure`, `topological-join`, `sequence`) and defines the operation semantics of each law; cites GLN-015 for conflicts; states commutativity/order-independence for commutative laws.
 
 ### T-105 unit checks
 - `chk_evolution_params`: §16 defines evolution parameters as declared types, zero-to-many; states `proper-time` as a conventional (non-reserved) name; cites GLN-016; defines conjunctive guards over the parameter tuple; and marks evaluation as deferred (behavior specified, execution out of scope).

@@ -22,20 +22,42 @@ fn test_ci_workflow_runs_cargo_test() {
     let wf = workflow_text();
 
     // Mandated command set (build-plan T-009 clause 1), regardless of
-    // provenance.
+    // provenance. Critique C-002 hardening: commands must appear on actual
+    // `- run:` step lines — a prose mention of a command must not pass the
+    // guard this test exists for.
+    let run_steps: Vec<String> = wf
+        .lines()
+        .map(str::trim_start)
+        .filter(|l| l.starts_with("- run:"))
+        .map(str::to_string)
+        .collect();
+    assert!(
+        !run_steps.is_empty(),
+        "workflow must define at least one run: step"
+    );
     for cmd in ["cargo fmt --check", "cargo clippy", "cargo test"] {
-        assert!(wf.contains(cmd), "workflow must run '{cmd}'");
+        assert!(
+            run_steps.iter().any(|step| step.contains(cmd)),
+            "workflow must execute '{cmd}' on a run: step, got steps: {run_steps:?}"
+        );
     }
 
-    // Push and pull-request events covering the work branch.
+    // Push and pull-request events covering the work branch. C-002: the
+    // branch must appear in a real `branches:` YAML entry, not merely as a
+    // substring somewhere in prose.
     assert!(wf.contains("push:"), "workflow must trigger on push");
     assert!(
         wf.contains("pull_request:"),
         "workflow must trigger on pull request"
     );
+    let branches_with_dev = wf
+        .lines()
+        .map(str::trim_start)
+        .filter(|l| l.starts_with("branches:"))
+        .any(|l| l.contains("dev"));
     assert!(
-        wf.contains("dev"),
-        "triggers must cover the 'dev' work branch"
+        branches_with_dev,
+        "a branches: list must include the 'dev' work branch"
     );
 }
 

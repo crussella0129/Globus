@@ -5,4 +5,4 @@
 - **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
 - **Completed:** 2026-12-31T03:42:45Z
 - **Files modified:** SPEC.md
-- **Commit:** PENDING
+- **Commit:** `df2a91f3f6d295d653eeb578b0ba5d2fc3cfafc7072bbaed4d3397fc876c51cd`

@@ -1,6 +1,5 @@
 # Agent Tasks (Persistent Backlog)
 
-- [ ] T-003 (sprint 0) [intent: INT-0001]: Implement symbol table enforcing closed-world existence, identity uniqueness, and stratification — touches: src/validate/mod.rs, src/validate/symbols.rs, src/validate/rules.rs
 - [ ] T-004 (sprint 0) [intent: INT-0001]: Implement nesting-rule and edge-topology validation — touches: src/validate/nesting.rs, src/validate/edges.rs
 - [ ] T-005 (sprint 0) [intent: INT-0001]: Add golden example examples/earth.glob (spherical integral nesting taxonomy) — touches: examples/earth.glob
 - [ ] T-006 (sprint 0) [intent: INT-0001]: Add golden example examples/dungeon.glob (room graph, typed edges, dynamics slots) — touches: examples/dungeon.glob

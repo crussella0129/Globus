@@ -5,8 +5,9 @@
 //! (SPEC.md §3.7).
 
 /// Source span of one declaration: 1-based line number and 0-based byte
-/// column range within that line (end exclusive).
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// column range within that line (end exclusive). Small value type: `Copy`
+/// so diagnostics can carry spans without cloning noise.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Span {
     pub line: usize,
     pub col_start: usize,
@@ -122,19 +123,19 @@ mod tests {
         let cases = vec![
             Decl::Identity {
                 name: "demo".into(),
-                span: span.clone(),
+                span,
             },
             Decl::Kind {
                 name: "room".into(),
-                span: span.clone(),
+                span,
             },
             Decl::Aspect {
                 name: "play".into(),
-                span: span.clone(),
+                span,
             },
             Decl::Void {
                 name: "threshold".into(),
-                span: span.clone(),
+                span,
             },
             Decl::Locus {
                 name: "hall".into(),
@@ -144,22 +145,22 @@ mod tests {
                 boundary: None,
                 integral: None,
                 dynamics: vec![],
-                span: span.clone(),
+                span,
             },
             Decl::NestRule {
                 name: "r1".into(),
                 parent_kind: "a".into(),
                 child_kind: "b".into(),
-                span: span.clone(),
+                span,
             },
             Decl::EdgeKind {
                 name: "door".into(),
-                span: span.clone(),
+                span,
             },
             Decl::CrossRef {
                 target: "other".into(),
                 via: "hall".into(),
-                span: span.clone(),
+                span,
             },
         ];
         for d in cases {

@@ -13,3 +13,10 @@
 - **Completed:** 2026-12-31T04:23:51Z
 - **Files modified:** Cargo.toml, Cargo.lock, src/lib.rs, src/gln/mod.rs, src/gln/ast.rs, src/gln/parse.rs
 - **Commit:** `bb11923dc33dc6dea032f88ad61680accc97be68e7166e20bdfb2126ef8cbb4a`
+
+## T-003 (sprint 0)
+- **Description:** Implement symbol table enforcing closed-world existence, identity uniqueness, and stratification
+- **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
+- **Completed:** 2026-12-31T04:26:24Z
+- **Files modified:** src/validate/mod.rs, src/validate/symbols.rs, src/validate/rules.rs, src/lib.rs, src/gln/ast.rs
+- **Commit:** PENDING

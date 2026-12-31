@@ -1,0 +1,64 @@
+# Completed Tasks Log (Append-Only)
+
+## T-001 (sprint 0)
+- **Description:** Author SPEC.md v0.1 defining GLN grammar, semantics, and rule-ID registry
+- **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
+- **Completed:** 2026-12-31T03:42:45Z
+- **Files modified:** SPEC.md
+- **Commit:** `df2a91f3f6d295d653eeb578b0ba5d2fc3cfafc7072bbaed4d3397fc876c51cd`
+
+## T-002 (sprint 0)
+- **Description:** Scaffold Cargo workspace and implement GLN parser producing ordered AST with spans
+- **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
+- **Completed:** 2026-12-31T04:23:51Z
+- **Files modified:** Cargo.toml, Cargo.lock, src/lib.rs, src/gln/mod.rs, src/gln/ast.rs, src/gln/parse.rs
+- **Commit:** `bb11923dc33dc6dea032f88ad61680accc97be68e7166e20bdfb2126ef8cbb4a`
+
+## T-003 (sprint 0)
+- **Description:** Implement symbol table enforcing closed-world existence, identity uniqueness, and stratification
+- **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
+- **Completed:** 2026-12-31T04:26:24Z
+- **Files modified:** src/validate/mod.rs, src/validate/symbols.rs, src/validate/rules.rs, src/lib.rs, src/gln/ast.rs
+- **Commit:** `a63772d471d7f3e7ac655835e9e1a79ee2d8c2a52f7548fa0b65a2fd92f0ca82`
+
+## T-004 (sprint 0)
+- **Description:** Implement nesting-rule and edge-topology validation
+- **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
+- **Completed:** 2026-12-31T04:27:24Z
+- **Files modified:** src/validate/nesting.rs, src/validate/edges.rs, src/validate/mod.rs
+- **Commit:** `2e1cc975d5a9e0d5b98c25c35e3c0085b7d97c4b68904216e29baba01cd5a65a`
+
+## T-005 (sprint 0)
+- **Description:** Add golden example examples/earth.glob (spherical integral nesting taxonomy)
+- **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
+- **Completed:** 2026-12-31T04:28:07Z
+- **Files modified:** examples/earth.glob, tests/golden_examples.rs
+- **Commit:** `3bbe67d49f2270e0c17067ec3a41ba4c275400f4cee205152ef77f53e89af4ae`
+
+## T-006 (sprint 0)
+- **Description:** Add golden example examples/dungeon.glob (room graph, typed edges, dynamics slots)
+- **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
+- **Completed:** 2026-12-31T04:28:50Z
+- **Files modified:** examples/dungeon.glob, tests/golden_examples.rs
+- **Commit:** `e6a55777a382d6270cb174194bffa9a35dfb1c6b509b185f4be5528f7abe6f05`
+
+## T-007 (sprint 0)
+- **Description:** Author seeded invalid-case fixture suite against the diagnostic contract
+- **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
+- **Completed:** 2026-12-31T04:29:32Z
+- **Files modified:** tests/fixtures/invalid/undeclared_ref.glob, tests/fixtures/invalid/duplicate_identity.glob, tests/fixtures/invalid/cyclic_nesting.glob, tests/fixtures/invalid/bad_edge_endpoint.glob, tests/fixtures/invalid/cross_ref_unresolved.glob, tests/fixture_suite.rs
+- **Commit:** `2346ff3d1cc3b5d860cdbeb2c38d198a3d165daebab2ff15b21dfef48dabb7fd`
+
+## T-008 (sprint 0)
+- **Description:** Wire CLI binary `globus validate <file>` with exit-code and stream contract
+- **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
+- **Completed:** 2026-12-31T04:30:23Z
+- **Files modified:** src/main.rs, tests/cli.rs
+- **Commit:** `5a363039b2f1c544f3f87294ff5ed6ffc09e2166475e7e3d0af5b23b9804d570`
+
+## T-009 (sprint 0)
+- **Description:** Establish host CI running fmt + clippy + test
+- **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
+- **Completed:** 2026-12-31T04:30:46Z
+- **Files modified:** .github/workflows/sprint-loops-ci.yml
+- **Commit:** `6c39a15ba54e76b0a2c536e9412c7b343f3661e8f83ecf0ce0755a1aa49c0ba1`

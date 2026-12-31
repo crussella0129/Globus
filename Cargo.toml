@@ -1,0 +1,15 @@
+[package]
+name = "globus"
+version = "0.1.0"
+edition = "2021"
+description = "Globus Notation (GLN) reference implementation: parser and closed-world validator for Globus file format v0.1 (see SPEC.md)"
+license = "Apache-2.0"
+publish = false
+
+# Independent workspace root: shields this package from stray parent-dir
+# manifests when built inside the user profile tree.
+[workspace]
+
+[dependencies]
+
+[dev-dependencies]

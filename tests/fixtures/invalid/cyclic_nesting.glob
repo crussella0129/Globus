@@ -1,0 +1,14 @@
+# Seeded invalid case: containment cycle (GLN-005).
+# The nesting rule legalises room-within-room, so legality stays silent;
+# the mutual parentage is rejected outright (SPEC.md §5).
+# Expected: exactly one diagnostic, rule GLN-005, naming the cycle members.
+
+globus seeded-cycle
+
+kind room
+
+nest rule room-in-room parent=room child=room
+
+locus alpha kind=room parent=beta
+
+locus beta kind=room parent=alpha

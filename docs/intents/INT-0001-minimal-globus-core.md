@@ -2,7 +2,7 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0001
-- **State:** planned
+- **State:** active
 - **Work evidence:** [T-001–T-009 Sprint 0 build plan](../sprints/s0/sprint-plans/build-plan.md)
 - **Completion evidence:** none
 - **Code evidence:** none
@@ -94,3 +94,4 @@ format documentation required by AC2.
 - 2026-12-30: created as `proposed`.
 - 2026-12-30: `proposed` → `planned`; Sprint 0 adopts the intent; work evidence attached to the Sprint 0 build plan (T-001–T-009).
 - 2026-12-30: revised Rationale and Alternatives (plan-phase critique C-004): recorded the stdlib-only GLN grammar decision and designated SPEC.md as the durable AC2 home; no state change.
+- 2026-12-30: `planned` → `active`; Sprint 0 Build Phase began executing T-001–T-009; Work evidence retained.

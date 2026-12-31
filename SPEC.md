@@ -650,3 +650,83 @@ GLN-001 (§6) unless a more specific v0.2 rule applies (GLN-013–GLN-019).
 - **Sources:** `duality-survey.md` D7; README ("reference spaces to other
   Globus Files (via a definite locus contained within a higher order
   Globus)"); v0.1 §9 (reserved slot).
+
+## 18. Determinism and generation semantics
+
+Determinism in v0.2 is a **metaproperty**, not a feature list: it must hold for
+whatever evolution space a world declares — zero, one, or many parameters — and
+it is secured by four pieces: canonical form, content identity, deterministic
+resolution/composition/diagnostics, and a stated generation denotation.
+
+### 18.1 Canonical form
+
+A v0.2 file's *meaning* is independent of presentation: declaration order,
+comments, and formatting never affect semantics. For identity purposes a
+**canonical form** is defined:
+
+- declarations are ordered by (sort, name) using the sort order of §14.1;
+- each declaration's fields are ordered canonically;
+- comments are removed, whitespace is single-spaced, and line endings are
+  normalized to `\n`;
+- descriptor payloads (`integral=`, `id=`, paths) are preserved verbatim as raw
+  text.
+
+Canonical form is a normalization of the parsed declaration tree — not a
+reformatting pass over the source — so two files carrying the same declarations
+in different orders normalize to identical bytes.
+
+### 18.2 Content identity
+
+The **content identity** of a v0.2 file is the SHA-256 digest (FIPS 180-4) of
+its canonical form encoded as UTF-8, written:
+
+    sha256:<lowercase-hex>
+
+Content identity is the format's naming mechanism: references may pin it
+(`host path=… id=sha256:…`, §17.1), and a pinned reference whose target does
+not match is GLN-018. Pinning composes merkle-style: a world that pins all its
+hosts has a composite identity covering the composition; unpinned hosts leave
+identity file-local. Identities are stable under renaming, reordering, and
+reformatting — names are labels; identity is content.
+
+### 18.3 Deterministic resolution, composition, diagnostics
+
+- **Resolution is total:** every reference resolves or is a reported violation;
+  ambiguity is never resolved silently (§6 specificity order applies to v0.2
+  rule IDs unchanged).
+- **Composition is deterministic:** combining loci under a kind's combination
+  law (§15) yields a unique result; commutative laws are order-independent by
+  §15.3.
+- **Diagnostics are stable:** emitted in declaration source order first and
+  graph-level checks after — extending v0.1 §3.7 to compositions, where files
+  are processed in a canonical order (the glob first, then its hosts in
+  canonical host order), so the same world always yields the same diagnostics
+  in the same order.
+
+### 18.4 Generation semantics
+
+Every valid v0.2 world denotes a **deterministic generator**: for every
+assignment of its declared evolution parameters (§16), the world's declared
+content — regions, relations, dynamics — is a pure function of the world
+itself. The same world and the same parameter assignment produce the same
+result under replay; no wall-clock, entropy, or environment input may
+influence it. This holds for every evolution space a world declares, including
+none (a static world is the trivial generator).
+
+v0.2 specifies this denotation; it does not execute it. Evaluation, simulation,
+and replay tooling are deferred (INT-0003); v0.2 tooling validates the
+declarations that make the denotation well-defined (§21).
+
+### Design notes
+- **Rationale:** determinism as a metaproperty is the owner's reframing
+  generalized: declared parameters choose the evolution space; determinism is
+  what survives every choice. Canonical form + content identity make names
+  labels (Unison); total resolution and stable diagnostics extend v0.1's proven
+  pattern; generation purity is lockstep discipline stated declaratively.
+- **Alternatives:** order-sensitive identity (rejected — identical declarations
+  must be identical); non-cryptographic hashing (rejected — collision
+  resistance is cheap and tamper-evidence is wanted for pinning); external
+  crypto crates (rejected — stdlib-only project; SHA-256 is implementable in
+  pure Rust, per the research report).
+- **Sources:** `duality-survey.md` §§9, D8–D9; Unison (content-addressed
+  identity); deterministic lockstep practice; v0.1 §3.7 (diagnostic order).

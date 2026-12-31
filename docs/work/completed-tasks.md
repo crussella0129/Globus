@@ -97,3 +97,10 @@
 - **Completed:** 2026-12-31T21:28:03Z
 - **Files modified:** SPEC.md
 - **Commit:** `ce05bdb382e94fc7e7b47aa2a201caf1a203070115fd51fd84ec27b121f369b6`
+
+## T-107 (sprint 1)
+- **Description:** §18 determinism and generation semantics (canonical form; SHA-256 identity GLN-018; stable diagnostics; generator denotation)
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:28:22Z
+- **Files modified:** SPEC.md
+- **Commit:** PENDING

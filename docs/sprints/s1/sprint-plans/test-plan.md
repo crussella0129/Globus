@@ -10,7 +10,7 @@ recorded in `sprint-tests/` at verification time; nothing in this plan modifies 
 
 | Intent | Acceptance criterion | Build task / EARS clause | Verification |
 |--------|----------------------|--------------------------|--------------|
-| [INT-0002](../../../intents/INT-0002-globus-type-system-v0-2.md) | AC1 — Part II chapters exist (duality, strata, combination laws, evolution, composition, determinism, versioning) | T-102 §13; T-103 §14; T-104 §15; T-105 §16; T-106 §17; T-107 §18; T-108 §19 | `chk_part2_structure`, `chk_status_header`, `chk_two_file_kinds`, `chk_strata`, `chk_combination_laws`, `chk_evolution_params`, `chk_composition`, `chk_determinism` |
+| [INT-0002](../../../intents/INT-0002-globus-type-system-v0-2.md) | AC1 — Part II chapters exist (duality, strata, combination laws, evolution, composition, determinism, versioning) | T-102 §13; T-103 §14; T-104 §15; T-105 §16; T-106 §17; T-107 §18; T-108 §19 | `chk_part2_structure`, `chk_status_header`, `chk_two_file_kinds`, `chk_duality_clause`, `chk_strata`, `chk_combination_laws`, `chk_evolution_params`, `chk_composition`, `chk_determinism` |
 | [INT-0002](../../../intents/INT-0002-globus-type-system-v0-2.md) | AC2 — every normative decision carries Design notes (rationale, alternatives, sources) | T-102–T-112 Design-notes clauses; T-112 consistency clauses | `chk_design_notes`, `chk_cross_refs` |
 | [INT-0002](../../../intents/INT-0002-globus-type-system-v0-2.md) | AC3 — Earth + dungeon re-expressed as glob + atomic locus; ≥1 multi-parameter example | T-109 examples clauses | `chk_examples`, `chk_examples_multi_parameter` |
 | [INT-0002](../../../intents/INT-0002-globus-type-system-v0-2.md) | AC4 — extension prior art + naming decision recorded | T-111 appendix clauses | `chk_prior_art` |
@@ -21,21 +21,25 @@ recorded in `sprint-tests/` at verification time; nothing in this plan modifies 
 
 ## Unit Tests (structural checks over SPEC.md)
 
+### Cross-cutting structural checks
+- `chk_part2_structure`: SPEC.md contains the ordered Part II headings §13–§22 (file kinds/duality → type strata → atomic loci/combination laws → evolution parameters → composition/crossref → determinism/generation → versioning/registry → worked examples → conformance checklist → prior-art appendix), with the intended titles.
+- `chk_v01_pin`: `cargo test --test spec_conformance` is green at the tested head — the v0.1 conformance pin survives the revision intact.
+
 ### T-102 unit checks
 - **Intent:** [INT-0002](../../../intents/INT-0002-globus-type-system-v0-2.md)
-- `chk_status_header`: header contains "GLN v0.2", "INT-0002", "durable home", and a Part I = realized v0.1 profile statement.
+- `chk_status_header`: the title line and status block contain "GLN v0.2", "INT-0002", "durable home", and a Part I = realized v0.1 profile statement.
 - `chk_two_file_kinds`: §13 names exactly the two file kinds `.glob`/`.loc`, states what each may declare, and states the hosting relation ("valid only under exactly one globus").
 - `chk_duality_clause`: §13 contains the satisfaction-vs-reconstruction wording, including "indefinite ranges or discontinuities".
 - Stubs: none (static document checks).
 
 ### T-103 unit checks
-- `chk_strata`: §14 defines sorts → kinds → aspects in order, restates "type of type, then aspect", and cites GLN-019 for placement violations.
+- `chk_strata`: §14 defines sorts → kinds → aspects in order, restates "type of type, then aspect", asserts the per-stratum rules (every locus classified under exactly one declared kind; aspects declared and optional; sort names reserved and non-redeclarable), and cites GLN-019 for placement violations.
 
 ### T-104 unit checks
 - `chk_combination_laws`: §15 defines atomic loci; requires a combination law; names the closed set (`disjoint-union`, `additive-measure`, `topological-join`, `sequence`); cites GLN-015 for conflicts; states commutativity/order-independence for commutative laws.
 
 ### T-105 unit checks
-- `chk_evolution_params`: §16 defines evolution parameters as declared types, zero-to-many; states `proper-time` as a conventional (non-reserved) name; cites GLN-016; defines conjunctive guards over the parameter tuple.
+- `chk_evolution_params`: §16 defines evolution parameters as declared types, zero-to-many; states `proper-time` as a conventional (non-reserved) name; cites GLN-016; defines conjunctive guards over the parameter tuple; and marks evaluation as deferred (behavior specified, execution out of scope).
 
 ### T-106 unit checks
 - `chk_composition`: §17 defines binding to exactly one globus (GLN-013), cross-file duplicates (GLN-014), crossref anchor requirement (GLN-017), self-reference ban, acyclicity; defers loading to INT-0003.
@@ -45,11 +49,11 @@ recorded in `sprint-tests/` at verification time; nothing in this plan modifies 
 
 ### T-108 unit checks
 - `chk_versioning`: §19 defines the identity-line version field (`version=0.2`), absence ⇒ v0.1, GLN-012 for invalid/conflicting values, and the compatibility statement (v0.1 files remain valid; version-gated features; no silent v0.1 semantics on v0.2 files).
-- `chk_registry`: GLN-012..GLN-019 each appear exactly once in the Part II registry with a one-line meaning; GLN-001..GLN-011 remain present and unchanged in Part I.
+- `chk_registry`: GLN-012..GLN-019 each appear exactly once in the Part II registry with a one-line meaning (017 registered as crossref structure — anchor, self-reference, acyclicity); GLN-001..GLN-011 remain present and unchanged in Part I.
 
 ### T-109 unit checks
-- `chk_examples`: §20 contains Earth and dungeon sketches using only constructs defined in §§13–19 (same spellings), each showing glob/loc separation.
-- `chk_examples_multi_parameter`: at least one example declares ≥ 2 evolution parameters and guards dynamics over the tuple; demonstrates a combination-law declaration; states `examples/` remain v0.1 pending INT-0003.
+- `chk_examples`: §20 contains Earth and dungeon sketches using only constructs defined in §§13–19 (same spellings), each showing glob/loc separation; the section is self-contained (sketches inline) and states that the repository's `examples/` remain v0.1 files pending INT-0003.
+- `chk_examples_multi_parameter`: at least one example declares ≥ 2 evolution parameters and guards dynamics over the tuple; demonstrates a combination-law declaration; uses `proper-time` as a conventional parameter name.
 
 ### T-110 unit checks
 - `chk_conformance_checklist`: §21 enumerates ≥ 7 items covering version declaration, file-kind placement, binding, combination laws, evolution parameters, content identity, crossref structure — each traced to a section + rule ID and an expected accept/reject outcome.
@@ -60,7 +64,7 @@ recorded in `sprint-tests/` at verification time; nothing in this plan modifies 
 ### T-112 unit checks
 - `chk_design_notes`: every chapter §13–§22 carries exactly one `Design notes` block with the labels Rationale, Alternatives, Sources.
 - `chk_cross_refs`: every section reference and GLN ID cited in Part II resolves within the document (scripted approximate check + human inspection of the report).
-- `chk_part1_frozen`: `git diff f665e62..<head> -- SPEC.md` shows Part I content unchanged except the Part II boundary insertion; the pinned strings of `tests/spec_conformance.rs` survive verbatim (proved independently by `chk_v01_pin`).
+- `chk_part1_frozen`: `git diff f665e62..<head> -- SPEC.md` shows hunks only at (a) the title line, (b) the status block, and (c) the Part II insertion opening after §12; the §1–§12 body is byte-identical; pinned strings survive verbatim (also proved independently by `chk_v01_pin`).
 
 ## Integration Tests
 

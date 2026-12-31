@@ -38,7 +38,7 @@ defines v0.2. v0.2 rule IDs GLN-012..GLN-019 extend the registry without renumbe
 - **Depends on:** (none)
 - **Acceptance criterion:** AC1 (chapters exist) and AC2 (Design notes); starts AC5's compatibility framing.
 - **Success criterion (EARS):**
-  - **WHEN** a reader opens SPEC.md, **THEN** the status header **SHALL** identify GLN v0.2 (INT-0002), preserve the document's "durable home" designation and its INT-0001 anchor, and declare Part I (§1–§12) as the realized v0.1 profile, preserved.
+  - **WHEN** a reader opens SPEC.md, **THEN** the title line and status block **SHALL** identify GLN v0.2 (INT-0002), preserve the document's "durable home" designation and its INT-0001 anchor, and declare Part I (§1–§12) as the realized v0.1 profile, preserved; the title line and status block are the **only** permitted edits to existing text outside Part II — Part I's §1–§12 body stays byte-identical, with a boundary marker after §12 opening Part II.
   - **WHEN** §13 is read, **THEN** it **SHALL** define exactly two v0.2 file kinds — `.glob` (identity, type space, rules, hosting) and `.loc` (atomic places) — state which declarations each kind may carry, and define the hosting relation (a `.loc` is valid only under exactly one globus).
   - **WHEN** the duality's asymmetry is stated, **THEN** §13 **SHALL** contain the satisfaction-vs-reconstruction clause: the sum of all loci is equivalent to the globus when presented with it, yet a globus is not derivable from its loci alone — naming indefinite ranges/discontinuities as the reason.
   - **WHEN** §13 closes, **THEN** it **SHALL** carry exactly one `Design notes` block (Rationale / Alternatives / Sources citing `duality-survey.md` D1–D2).
@@ -88,7 +88,7 @@ defines v0.2. v0.2 rule IDs GLN-012..GLN-019 extend the registry without renumbe
 - **Acceptance criterion:** AC1 (composition + cross-Globus chapter).
 - **Success criterion (EARS):**
   - **WHEN** §17 is read, **THEN** it **SHALL** define hosting/binding: a `.glob` hosts loci (inline or via `.loc` binding); a `.loc` binds to exactly one globus by identity; unknown or ambiguous bindings are GLN-013, and duplicate entity identity across composed files is GLN-014.
-  - **WHEN** `crossref` is used, **THEN** §17 **SHALL** require a definite anchor locus declared in the referring globus (missing/invalid anchor is GLN-017), forbid self-reference, and require the globus-reference graph to be acyclic.
+  - **WHEN** `crossref` is used, **THEN** §17 **SHALL** require a definite anchor locus declared in the referring globus, forbid self-reference, and require the globus-reference graph to be acyclic — all three structural violations named by GLN-017 (registered in T-108).
   - **WHEN** resolution and loading are discussed, **THEN** §17 **SHALL** state that v0.2 specifies structure and validation only; loading/resolution of referenced globi is deferred to INT-0003.
 - **Notes:** Promotes v0.1 §9's reserved-and-rejected slot (GLN-010) to reserve-and-structure for v0.2 files; Part I's GLN-010 stays as the v0.1 profile's behavior. Adapts duality-survey D7.
 
@@ -112,7 +112,7 @@ defines v0.2. v0.2 rule IDs GLN-012..GLN-019 extend the registry without renumbe
 - **Acceptance criterion:** AC5 (rule-ID registry extended; v0.1 compatibility explicit).
 - **Success criterion (EARS):**
   - **WHEN** a GLN file's version is determined, **THEN** §19 **SHALL** define the version declaration as an optional field on the identity declaration (`globus <name> version=0.2`), with absence meaning v0.1; invalid or conflicting values are GLN-012.
-  - **WHEN** the rule registry is read, **THEN** Part II **SHALL** register GLN-012..GLN-019 exactly once each with one-line meanings (012 version declaration; 013 binding; 014 cross-file duplicate identity; 015 combination law; 016 evolution parameter; 017 crossref anchor; 018 content identity; 019 file-kind placement), and GLN-001..GLN-011 **SHALL** remain unchanged as the v0.1 profile registry.
+  - **WHEN** the rule registry is read, **THEN** Part II **SHALL** register GLN-012..GLN-019 exactly once each with one-line meanings (012 version declaration; 013 binding; 014 cross-file duplicate identity; 015 combination law; 016 evolution parameter; 017 crossref structure — anchor presence, self-reference, acyclicity; 018 content identity; 019 file-kind placement), and GLN-001..GLN-011 **SHALL** remain unchanged as the v0.1 profile registry.
   - **WHEN** compatibility is stated, **THEN** §19 **SHALL** state: v0.1 files remain valid unchanged; v0.2 features are version-gated; tooling that does not implement v0.2 reports the version rather than silently applying v0.1 semantics.
 - **Notes:** v0.1 §12 anticipated exactly this ("the identity line will gain an optional version field in a later revision") — cite it. `version=0.2` parses under v0.1 lexical rules (NUMBER).
 
@@ -160,5 +160,5 @@ defines v0.2. v0.2 rule IDs GLN-012..GLN-019 extend the registry without renumbe
 - **Success criterion (EARS):**
   - **WHEN** Part II is reviewed end-to-end, **THEN** every chapter §13–§22 **SHALL** carry exactly one `Design notes` block containing Rationale, Alternatives, and Sources (artifact references or recorded arguments).
   - **WHEN** internal cross-references and rule IDs are checked, **THEN** every cited section number and GLN-ID **SHALL** resolve within the document (no dangling references; registry IDs unique).
-  - **WHEN** Part I is diffed against its pre-sprint state, **THEN** the only changes **SHALL** be the Part II boundary insertion — all pinned v0.1 strings survive verbatim.
+  - **WHEN** SPEC.md is diffed against `f665e62`, **THEN** every hunk outside Part II **SHALL** lie in the title line or the status block (both reworked per T-102), the §1–§12 body **SHALL** be byte-identical, and every pinned v0.1 string **SHALL** survive verbatim (proved by `chk_v01_pin`).
 - **Notes:** Final editorial pass; the Test phase re-verifies all three clauses with scripted checks (see test plan).

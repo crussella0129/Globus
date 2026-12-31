@@ -145,4 +145,4 @@
 - **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md), [INT-0005](../intents/INT-0005-unix-compatibility.md)
 - **Completed:** 2026-12-31T23:44:21Z
 - **Files modified:** lean/lean-toolchain, lean/lakefile.toml, lean/lake-manifest.json, lean/Globus.lean, lean/Globus/Types.lean, .gitignore, .gitattributes, tests/lean_package_layout.rs
-- **Commit:** PENDING
+- **Commit:** `276c59edadc6c3eb20696479665162c15a7666a8815ad0a1ed9c20c515296637`

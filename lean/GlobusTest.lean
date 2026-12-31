@@ -11,14 +11,12 @@ namespace GlobusTest
 
 open Globus
 
-/-- Pure failure-filter helper: returns labels of failing assertions. -/
 def failuresOf (checks : List (String × Bool)) : List String :=
   match checks with
   | [] => []
   | (label, ok) :: rest =>
     if ok then failuresOf rest else label :: failuresOf rest
 
-/-- Prefix sub-assertion labels with their `test*` function name. -/
 def tag (fnName : String) (cs : List (String × Bool)) : List (String × Bool) :=
   cs.map (fun (l, b) => (fnName ++ "/" ++ l, b))
 
@@ -73,16 +71,111 @@ def testDefaultLawResolution : List (String × Bool) :=
     ("rule-gln009-reserved", RuleId.gln009.reserved && !RuleId.gln001.reserved)
   ]
 
-/-- Suite 1 (T-203): combination laws. Returns named checks for `main` harness. -/
 def combineLawChecks : List (String × Bool) :=
   tag "testCombineLegalityAcceptReject" testCombineLegalityAcceptReject ++
   tag "testDefaultLawResolution" testDefaultLawResolution
+
+/-! ### T-204 canonical tests (`runCanonicalTests`) -/
+
+def sampleDeclsA : List Decl :=
+  [
+    .identity "earth" (some "0.2"),
+    .kind "nation" Law.default,
+    .kind "ocean" .additiveMeasure,
+    .host "loci/eurasia.loc" none,
+    .host "loci/pacific.loc" (some "sha256:deadbeef"),
+    .edge "door" "a" "b",
+    .edge "door" "b" "a",
+    .locus "eurasia" (some "nation") (some "sovereignty") none none (some "patch(lat=1)") [
+      { action := "change", args := ["z=2", "a=1"] },
+      { action := "appears", args := ["at=proper-time"] }
+    ]
+  ]
+
+def testCanonicalPermutationExamples : List (String × Bool) :=
+  let ds := sampleDeclsA
+  let rev := ds.reverse
+  let ha : Decl := .host "a.loc" none
+  let hb : Decl := .host "b.loc" none
+  let locD : Decl := Decl.locus "x" (some "room") none none none (some "hall(w=40ft)") []
+  let expectedLocLine := ("frame earth\n" ++ locD.canonLine).toUTF8
+  [
+    ("reverse-identical-bytes", canonicalFileBytes ds == canonicalFileBytes rev),
+    ("two-hosts-order-invariant", canonicalFileBytes [ha, hb] == canonicalFileBytes [hb, ha]),
+    ("two-edges-order-invariant", canonicalFileBytes [Decl.edge "door" "x" "y", Decl.edge "door" "y" "z"] == canonicalFileBytes [Decl.edge "door" "y" "z", Decl.edge "door" "x" "y"]),
+    ("default-combine-materialized", (Decl.kind "nation" Law.default).canonLine == (Decl.kind "nation" .disjointUnion).canonLine && (Decl.kind "nation" .disjointUnion).canonLine == "kind nation combine=disjoint-union"),
+    ("loc-fixed-frame-first-line", canonicalLocBytes "earth" locD == expectedLocLine),
+    ("locus-dynamics-canonicalized-stable", (Decl.locus "x" (some "room") none none none none [
+        { action := "change", args := ["z=2", "a=1"] },
+        { action := "appears", args := ["at=p"] }
+      ]).canonLine == (Decl.locus "x" (some "room") none none none none [
+        { action := "appears", args := ["at=p"] },
+        { action := "change", args := ["a=1", "z=2"] }
+      ]).canonLine)
+  ]
+
+def testEolNormalizeCrlfRoundtrip : List (String × Bool) :=
+  let cases : List (List UInt8) :=
+    [[], [65, 66, 10, 67], "globus earth\nkind room\nlocus a kind=room\n".toUTF8.data.toList]
+  let oks := cases.map (fun bs =>
+    (bs.all (fun b => b != 13)) && (eolNormalize (toCRLF bs) == bs))
+  cases.zip oks |>.map (fun (bs, ok) => ("eol-roundtrip-len-" ++ toString bs.length, ok))
+
+def testNaiveAndRenamingCounterexamples : List (String × Bool) :=
+  let n1 := naiveCanon [.host "a.loc" none, .host "b.loc" none]
+  let n2 := naiveCanon [.host "b.loc" none, .host "a.loc" none]
+  let r1 := canonicalLines [.kind "alpha" .disjointUnion]
+  let r2 := canonicalLines [.kind "beta" .disjointUnion]
+  [
+    ("naive-sort-differs-at-runtime", n1 != n2),
+    ("renaming-changes-canonical-at-runtime", r1 != r2)
+  ]
+
+def canonicalChecks : List (String × Bool) :=
+  tag "testCanonicalPermutationExamples" testCanonicalPermutationExamples ++
+  tag "testEolNormalizeCrlfRoundtrip" testEolNormalizeCrlfRoundtrip ++
+  tag "testNaiveAndRenamingCounterexamples" testNaiveAndRenamingCounterexamples
+
+/-! ### T-204 SHA-256 tests (`runSha256Tests`) -/
+
+def repeatA (n : Nat) : String :=
+  (List.replicate n 'a').foldl (fun s ch => s.push ch) ""
+
+def testSha256FipsVectors : List (String × Bool) :=
+  [
+    ("five-vectors-pass", sha256FipsVectorsOk),
+    ("vector-0-empty", sha256Hex "" == "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"),
+    ("vector-1-abc", sha256Hex "abc" == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"),
+    ("vector-2-fips56", sha256Hex "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq" == "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"),
+    ("vector-3-a56", sha256Hex (repeatA 56) == "b35439a4ac6f0948b6d6f9e3c6af0f5f590ce20f1bde7090ef7970686ec6738a"),
+    ("vector-4-a64", sha256Hex (repeatA 64) == "ffe054fe7ae0cb6dc65c3af9b61d5209f439851db43d0ba5997337df154668eb")
+  ]
+
+def testContentIdentityFormat : List (String × Bool) :=
+  let ds := sampleDeclsA
+  let cid := contentIdentity ds
+  let bodyChars := cid.toList.drop 7
+  let hexSetOk := bodyChars.all (fun c => c ∈ "0123456789abcdef".toList)
+  [
+    ("prefix-sha256", cid.startsWith "sha256:"),
+    ("length-71", cid.length == 71),
+    ("lowercase-hex-chars", hexSetOk),
+    ("permutation-invariant-id", contentIdentity ds == contentIdentity ds.reverse)
+  ]
+
+def sha256Checks : List (String × Bool) :=
+  tag "testSha256FipsVectors" testSha256FipsVectors ++
+  tag "testContentIdentityFormat" testContentIdentityFormat
 
 end GlobusTest
 
 def main : IO Unit := do
   let suites : List (String × List (String × Bool)) :=
-    [("runCombineLawTests", GlobusTest.combineLawChecks)]
+    [
+      ("runCombineLawTests", GlobusTest.combineLawChecks),
+      ("runCanonicalTests", GlobusTest.canonicalChecks),
+      ("runSha256Tests", GlobusTest.sha256Checks)
+    ]
   let mut totalFailed : List String := []
   for (sname, checks) in suites do
     let failed := GlobusTest.failuresOf checks

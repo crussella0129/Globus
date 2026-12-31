@@ -1,6 +1,5 @@
 # Agent Tasks (Persistent Backlog)
 
-- [ ] T-204 (sprint 2) [intent: INT-0004, INT-0005]: Formalize canonical form, pure SHA-256 identity, and invariance/counterexample proofs — touches: lean/Globus/Sort.lean, lean/Globus/Sha256.lean, lean/Globus/Canonical.lean, lean/Globus.lean, lean/GlobusTest.lean
 - [ ] T-205 (sprint 2) [intent: INT-0004]: Formalize validation, acyclicity, parameter/guard, and Tarski non-uniqueness checks with soundness proofs — touches: lean/Globus/Checks.lean, lean/Globus.lean, lean/GlobusTest.lean
 - [ ] T-206 (sprint 2) [intent: INT-0004]: Build Lean `.glob` parser, `globus-lean` CLI, and axiom audit executables (with parser-linked EOL theorem) — touches: lean/Globus/Parse.lean, lean/Globus/Checks.lean, lean/GlobusCli.lean, lean/GlobusAudit.lean, lean/lakefile.toml, lean/Globus.lean, lean/GlobusTest.lean
 - [ ] T-207 (sprint 2) [intent: INT-0004, INT-0005]: Add Lean↔Rust conformance harness on shared `.glob` fixtures and LF/CRLF identity check — touches: tests/lean_conformance.rs, tests/fixtures/lean/ (11 new fixtures)

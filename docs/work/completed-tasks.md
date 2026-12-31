@@ -160,3 +160,10 @@
 - **Completed:** 2026-12-31T23:46:26Z
 - **Files modified:** lean/Globus/Combine.lean, lean/GlobusTest.lean, lean/Globus.lean, lean/lakefile.toml
 - **Commit:** `9bd331d788e3145288583a9d48a31d4df0297e696cc30037154d8b8ff01857c5`
+
+## T-204 (sprint 2)
+- **Description:** Formalize canonical form total key, pure SHA-256 content identity, permutation/presentation/EOL invariance proofs, naive-sort and renaming counterexamples, Sort and SHA-256 suites
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md), [INT-0005](../intents/INT-0005-unix-compatibility.md)
+- **Completed:** 2026-12-31T23:48:03Z
+- **Files modified:** lean/Globus/Sort.lean, lean/Globus/Sha256.lean, lean/Globus/Canonical.lean, lean/Globus.lean, lean/GlobusTest.lean
+- **Commit:** PENDING

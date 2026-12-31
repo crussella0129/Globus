@@ -47,4 +47,4 @@
 - **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
 - **Completed:** 2026-12-31T04:29:32Z
 - **Files modified:** tests/fixtures/invalid/undeclared_ref.glob, tests/fixtures/invalid/duplicate_identity.glob, tests/fixtures/invalid/cyclic_nesting.glob, tests/fixtures/invalid/bad_edge_endpoint.glob, tests/fixtures/invalid/cross_ref_unresolved.glob, tests/fixture_suite.rs
-- **Commit:** PENDING
+- **Commit:** `2346ff3d1cc3b5d860cdbeb2c38d198a3d165daebab2ff15b21dfef48dabb7fd`

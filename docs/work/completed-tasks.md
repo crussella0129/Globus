@@ -118,3 +118,10 @@
 - **Completed:** 2026-12-31T21:29:08Z
 - **Files modified:** SPEC.md
 - **Commit:** `11a004095b35ffd8ef127317d4f44a9d7bae10bf83a07a58892ccba49eda482a`
+
+## T-110 (sprint 1)
+- **Description:** §21 conformance checklist (C1–C9, each traced to section + rule ID; INT-0003 test oracle)
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:29:26Z
+- **Files modified:** SPEC.md
+- **Commit:** PENDING

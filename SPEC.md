@@ -916,3 +916,34 @@ readability; a pinned world is replay-stable by identity (§18.2).
   composition-flavored case).
 - **Sources:** README worked scenarios (Earth, DnD); `duality-survey.md` §8;
   Sprint 1 build plan T-109.
+
+## 21. Conformance checklist
+
+A v0.2 tool is **conformant** when it exhibits all of the following observable
+behaviors. This checklist is the test inventory for the INT-0003 implementation:
+each item names its normative source and its observable outcome.
+
+| # | Behavior (accept / reject) | Rule(s) | Source |
+|---|---------------------------|---------|--------|
+| C1 | **Versioning.** Accept `version=0.2` files as v0.2 and unversioned files as v0.1; reject malformed, repeated, or misplaced version fields. | GLN-012 | §19.1 |
+| C2 | **File-kind placement.** Accept type-space declarations only in `.glob`; accept `frame` plus exactly one locus in `.loc`; reject misplaced declarations. | GLN-019 | §14.4.4 |
+| C3 | **Binding.** Accept a `.loc` whose `frame` matches its hosting globus and resolve names across the composition; reject missing, unknown, or mismatched frames, and duplicate names across composed files. | GLN-013, GLN-014 | §17.1 |
+| C4 | **Combination laws.** Accept the closed law set and the `disjoint-union` default; reject law violations (overlap under `disjoint-union`; missing measure under `additive-measure`). | GLN-015 | §15.2–15.3 |
+| C5 | **Evolution parameters.** Accept declared parameters plus the conventional `proper-time`, with conjunctive guards; reject unresolved `@`-references. | GLN-016 | §16.1–16.2 |
+| C6 | **Crossref structure.** Accept a crossref with a valid anchor and an acyclic reference graph; reject missing/invalid anchors, self-reference, and cycles. | GLN-017 | §17.2 |
+| C7 | **Content identity.** Compute canonical form and its SHA-256 identity; identical declarations in different orders yield identical identities; reject a pinned `id=` mismatch. | GLN-018 | §18.1–18.2 |
+| C8 | **Determinism.** Emit diagnostics in the stable order of §18.3 and resolve totally — no silent ambiguity resolution. | (resolution discipline) | §18.3 |
+| C9 | **v0.1 preserved.** Files without a version declaration validate exactly as under Part I — the Sprint 0 suite stays green. | GLN-001…GLN-011 | §19.2 |
+
+### Design notes
+- **Rationale:** the checklist turns the definition into an implementation
+  oracle: every row is observable as accept/reject with a citable rule ID, so
+  INT-0003's test plan can consume it directly and no v0.2 claim stays
+  unfalsifiable once implementation begins.
+- **Alternatives:** a prose list without rule IDs (rejected — not traceable or
+  testable); folding the items into their chapters (rejected — one checklist is
+  easier to consume and audit); executable checks now (out of scope — spec-only
+  sprint; INT-0003 owns execution).
+- **Sources:** Sprint 1 build plan T-110;
+  [INT-0003](../../intents/INT-0003-gln-v0-2-implementation.md); §19.3
+  registry.

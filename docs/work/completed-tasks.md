@@ -153,3 +153,10 @@
 - **Completed:** 2026-12-31T23:45:09Z
 - **Files modified:** SPEC.md, README.md, tests/spec_v02_canonical.rs
 - **Commit:** `16fc5bcb14e97f67b5d6c178dea95f40481f4751c8873450843047bcc510ed95`
+
+## T-203 (sprint 2)
+- **Description:** Formalize combination laws with commutativity, legality (GLN-015), closed law set/default, and sequence non-commutativity proofs; add GlobusTest harness and combination suite
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md)
+- **Completed:** 2026-12-31T23:46:26Z
+- **Files modified:** lean/Globus/Combine.lean, lean/GlobusTest.lean, lean/Globus.lean, lean/lakefile.toml
+- **Commit:** PENDING

@@ -1,6 +1,10 @@
 name = "globus-lean"
-defaultTargets = ["Globus"]
+defaultTargets = ["Globus", "globus-lean-tests"]
 
 [[lean_lib]]
 name = "Globus"
 globs = ["Globus", "Globus.*"]
+
+[[lean_exe]]
+name = "globus-lean-tests"
+root = "GlobusTest"

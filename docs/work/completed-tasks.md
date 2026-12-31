@@ -12,4 +12,4 @@
 - **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
 - **Completed:** 2026-12-31T04:23:51Z
 - **Files modified:** Cargo.toml, Cargo.lock, src/lib.rs, src/gln/mod.rs, src/gln/ast.rs, src/gln/parse.rs
-- **Commit:** PENDING
+- **Commit:** `bb11923dc33dc6dea032f88ad61680accc97be68e7166e20bdfb2126ef8cbb4a`

@@ -26,4 +26,4 @@
 - **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
 - **Completed:** 2026-12-31T04:27:24Z
 - **Files modified:** src/validate/nesting.rs, src/validate/edges.rs, src/validate/mod.rs
-- **Commit:** PENDING
+- **Commit:** `2e1cc975d5a9e0d5b98c25c35e3c0085b7d97c4b68904216e29baba01cd5a65a`

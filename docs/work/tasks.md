@@ -1,6 +1,5 @@
 # Agent Tasks (Persistent Backlog)
 
-- [ ] T-201 (sprint 2) [intent: INT-0004, INT-0005]: Scaffold `lean/` Lake package, pinned toolchain, LF `.gitattributes`, `.gitignore`, and layout tests — touches: lean/lean-toolchain, lean/lakefile.toml, lean/Globus.lean, lean/Globus/Types.lean, .gitignore, .gitattributes, tests/lean_package_layout.rs
 - [ ] T-202 (sprint 2) [intent: INT-0004, INT-0005]: Correct SPEC canonical sort/identity/path rules and README renaming claim to match provable semantics — touches: SPEC.md, README.md, tests/spec_v02_canonical.rs
 - [ ] T-203 (sprint 2) [intent: INT-0004]: Formalize combination laws and prove commutativity, legality, default, and `sequence` counterexample — touches: lean/Globus/Combine.lean, lean/GlobusTest.lean, lean/Globus.lean, lean/lakefile.toml
 - [ ] T-204 (sprint 2) [intent: INT-0004, INT-0005]: Formalize canonical form, pure SHA-256 identity, and invariance/counterexample proofs — touches: lean/Globus/Sort.lean, lean/Globus/Sha256.lean, lean/Globus/Canonical.lean, lean/Globus.lean, lean/GlobusTest.lean

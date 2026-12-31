@@ -139,3 +139,10 @@
 - **Completed:** 2026-12-31T21:30:33Z
 - **Files modified:** SPEC.md (verified unchanged by this pass)
 - **Commit:** `c180649a657e41a0ad5c01c39b2b0e19a32409b5f75c52d7c78e5ba25f97a18c`
+
+## T-201 (sprint 2)
+- **Description:** Scaffold lean/ Lake package, pinned v4.37.1 toolchain, LF .gitattributes, .gitignore, Types module, layout tests (plus generated lake-manifest.json)
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md), [INT-0005](../intents/INT-0005-unix-compatibility.md)
+- **Completed:** 2026-12-31T23:44:21Z
+- **Files modified:** lean/lean-toolchain, lean/lakefile.toml, lean/lake-manifest.json, lean/Globus.lean, lean/Globus/Types.lean, .gitignore, .gitattributes, tests/lean_package_layout.rs
+- **Commit:** PENDING

@@ -1,0 +1,6 @@
+name = "globus-lean"
+defaultTargets = ["Globus"]
+
+[[lean_lib]]
+name = "Globus"
+globs = ["Globus", "Globus.*"]

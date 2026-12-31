@@ -187,4 +187,4 @@
 - **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md), [INT-0005](../intents/INT-0005-unix-compatibility.md)
 - **Completed:** 2026-12-31T23:57:45Z
 - **Files modified:** tests/lean_conformance.rs, tests/fixtures/lean/valid-full.glob, tests/fixtures/lean/gln001-parent-nonlocus.glob, tests/fixtures/lean/gln001-boundary-nonvoid.glob, tests/fixtures/lean/gln001-nestrule-kind.glob, tests/fixtures/lean/gln002-no-identity.glob, tests/fixtures/lean/gln003-missing-kind.glob, tests/fixtures/lean/gln004-nesting-pair.glob, tests/fixtures/lean/gln005-self-parent.glob, tests/fixtures/lean/gln007-undeclared-edge-kind.glob, tests/fixtures/lean/gln008-undeclared-aspect.glob, tests/fixtures/lean/gln011-duplicate-name.glob, lean/GlobusAudit.lean
-- **Commit:** PENDING
+- **Commit:** `f7f952173f1e5dd9b49dc61f80fe24b2c755935118032da01faa5a1d58645385`

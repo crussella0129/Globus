@@ -138,4 +138,4 @@
 - **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
 - **Completed:** 2026-12-31T21:30:33Z
 - **Files modified:** SPEC.md (verified unchanged by this pass)
-- **Commit:** PENDING
+- **Commit:** `c180649a657e41a0ad5c01c39b2b0e19a32409b5f75c52d7c78e5ba25f97a18c`

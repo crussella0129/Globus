@@ -2,12 +2,12 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0001
-- **State:** active
+- **State:** realized
 - **Work evidence:** [T-001–T-009 Sprint 0 build plan](../sprints/s0/sprint-plans/build-plan.md)
-- **Completion evidence:** none
-- **Code evidence:** none
+- **Completion evidence:** [T-001–T-009 completion log](../work/completed-tasks.md)
+- **Code evidence:** [GLN reference implementation](../../src/lib.rs)
 - **Test evidence:** [Sprint 0 test report](../sprints/s0/sprint-tests/test-report.md) — 41/41 green at head 7fada32; hosted-CI caveat recorded therein
-- **Documentation evidence:** none
+- **Documentation evidence:** [SPEC.md v0.1](../../SPEC.md) — grammar, semantics, rule registry, format rationale
 
 ## Intent
 
@@ -95,3 +95,4 @@ format documentation required by AC2.
 - 2026-12-30: `proposed` → `planned`; Sprint 0 adopts the intent; work evidence attached to the Sprint 0 build plan (T-001–T-009).
 - 2026-12-30: revised Rationale and Alternatives (plan-phase critique C-004): recorded the stdlib-only GLN grammar decision and designated SPEC.md as the durable AC2 home; no state change.
 - 2026-12-30: `planned` → `active`; Sprint 0 Build Phase began executing T-001–T-009; Work evidence retained.
+- 2026-12-31: `active` → `realized`; all five acceptance criteria verified by the Sprint 0 test report (41/41 green at head 7fada324b6740e3a6f227388e601a1166fa65e4a0110ee2594a5161d8796e82e, two-round critique ending `clean`); completion, code, and documentation evidence attached. Hosted-CI execution remains pending the Loop-phase checkpoint PR (human-approve boundary).

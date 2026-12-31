@@ -947,3 +947,39 @@ each item names its normative source and its observable outcome.
 - **Sources:** Sprint 1 build plan T-110;
   [INT-0003](../../intents/INT-0003-gln-v0-2-implementation.md); §19.3
   registry.
+
+## 22. Appendix: extension prior art
+
+Context for the file extensions, condensed from the Sprint 1 artifact
+`extension-prior-art.md` (full survey and links there).
+
+**`.glob` incumbents.** Coq emits machine-generated *globalization data*
+(`.glob`) alongside compiled modules — proof-toolchain metadata, never
+hand-authored. Urbit distributes client bundles (HTML/JS/CSS) as a single
+`.glob` archive. "Glob" is also general programming vocabulary for wildcard
+pattern matching. Neither incumbent is a hand-authored text format in this
+problem domain.
+
+**`.loc` incumbents.** GPS tooling uses `.loc` for waypoint data (TopoGrafix
+lineage; superseded by GPX) — a friendly association for a format about
+places. Several game engines and toolsets use `.loc` for localization string
+tables. Neither conflicts semantically.
+
+**Decision.** Keep `.glob` and `.loc` (Sprint 1 decision D10): no dominant
+consumer format is displaced, the incumbents live in unrelated domains, and
+both names carry the right semantics (global object; place). Globus files are
+self-describing from their first line. Rejected alternatives:
+
+- `.globus` / `.loci` — unambiguous but longer; kept as a fallback should a
+  future namespace conflict ever matter;
+- `.glb` — collides worse (glTF Binary, a widely used 3D asset format);
+- `.gln` — conflates the format with the notation's own name.
+
+### Design notes
+- **Rationale:** the owner asked for a collision check before the names
+  harden; recording the survey in the spec makes the choice auditable and
+  revisitable.
+- **Alternatives:** renaming now (rejected — no advantage found); deferring the
+  survey (rejected — the names already appear throughout Part II).
+- **Sources:** `docs/sprints/s1/sprint-research/extension-prior-art.md`;
+  Sprint 1 research report §3.

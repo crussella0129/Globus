@@ -1,0 +1,5 @@
+globus g
+kind globe
+kind city
+locus e kind=globe
+locus c kind=city parent=e

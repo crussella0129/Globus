@@ -181,3 +181,10 @@
 - **Completed:** 2026-12-31T23:54:53Z
 - **Files modified:** lean/Globus/Parse.lean, lean/Globus/Checks.lean, lean/GlobusCli.lean, lean/GlobusAudit.lean, lean/lakefile.toml, lean/Globus.lean, lean/GlobusTest.lean
 - **Commit:** `36dbda9b21e33c1f7a6a931b71707073e1cd75816d7dd26a9ace2df09ea4dab0`
+
+## T-207 (sprint 2)
+- **Description:** Add Lean-Rust conformance harness tests/lean_conformance.rs (single withBinaryGate gate, 18-file corpus rule-set parity, exact expected rule sets incl GLN-007, LF/CRLF identity equality, gate unit tests) + 11 new fixtures + robust resolveSysroot fallback
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md), [INT-0005](../intents/INT-0005-unix-compatibility.md)
+- **Completed:** 2026-12-31T23:57:45Z
+- **Files modified:** tests/lean_conformance.rs, tests/fixtures/lean/valid-full.glob, tests/fixtures/lean/gln001-parent-nonlocus.glob, tests/fixtures/lean/gln001-boundary-nonvoid.glob, tests/fixtures/lean/gln001-nestrule-kind.glob, tests/fixtures/lean/gln002-no-identity.glob, tests/fixtures/lean/gln003-missing-kind.glob, tests/fixtures/lean/gln004-nesting-pair.glob, tests/fixtures/lean/gln005-self-parent.glob, tests/fixtures/lean/gln007-undeclared-edge-kind.glob, tests/fixtures/lean/gln008-undeclared-aspect.glob, tests/fixtures/lean/gln011-duplicate-name.glob, lean/GlobusAudit.lean
+- **Commit:** PENDING

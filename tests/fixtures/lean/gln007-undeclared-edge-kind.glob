@@ -1,0 +1,4 @@
+globus g
+kind room
+locus a kind=room
+edge door from=a to=a

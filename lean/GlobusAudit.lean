@@ -23,6 +23,35 @@ def axiomsOf (env : Lean.Environment) (n : Lean.Name) : IO (Array Lean.Name) := 
   let (axs, _) ← StateT.run (Lean.collectAxioms n) env
   return axs
 
+def sysrootValid (p : System.FilePath) : IO Bool :=
+  (p / "lib" / "lean").isDir
+
+/-- Resolve Lean toolchain sysroot robustly whether invoked via `lake env`, `lake exe`,
+    or directly via `Command` without `lean` on `PATH`. -/
+def resolveSysroot : IO System.FilePath := do
+  if let some root ← IO.getEnv "LEAN_SYSROOT" then
+    if (← sysrootValid root) then return root
+  let tried : Option System.FilePath ← try
+    pure (some (← Lean.findSysroot))
+  catch _ =>
+    pure none
+  match tried with
+  | some p =>
+    if (← sysrootValid p) then return p
+  | none => pure ()
+  let mut homes : Array String := #[]
+  if let some h ← IO.getEnv "HOME" then homes := homes.push h
+  if let some h ← IO.getEnv "USERPROFILE" then homes := homes.push h
+  for home in homes do
+    let tdir := System.FilePath.mk home / ".elan" / "toolchains"
+    if (← tdir.isDir) then
+      let exact := tdir / "leanprover--lean4---v4.37.1"
+      if (← sysrootValid exact) then return exact
+      let entries ← tdir.readDir
+      for entry in entries do
+        if (← sysrootValid entry.path) then return entry.path
+  throw (IO.userError "could not locate Lean toolchain sysroot (set LEAN_SYSROOT or put lean on PATH)")
+
 def requiredTheorems : Array Lean.Name := #[
   ``Globus.disjoint_comm,
   ``Globus.du_region_comm,
@@ -55,7 +84,7 @@ def requiredTheorems : Array Lean.Name := #[
 end GlobusAuditTool
 
 def main (args : List String) : IO Unit := do
-  Lean.initSearchPath (← Lean.findSysroot) [(← IO.appDir).parent.get! / "lib" / "lean"]
+  Lean.initSearchPath (← GlobusAuditTool.resolveSysroot) [(← IO.appDir).parent.get! / "lib" / "lean"]
   if args.contains "--self-test" then
     let env ← Lean.importModules #[{ module := `Init }] {}
     let axSorry ← GlobusAuditTool.axiomsOf env ``sorryAx

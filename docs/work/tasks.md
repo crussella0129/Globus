@@ -1,6 +1,5 @@
 # Agent Tasks (Persistent Backlog)
 
-- [ ] T-004 (sprint 0) [intent: INT-0001]: Implement nesting-rule and edge-topology validation — touches: src/validate/nesting.rs, src/validate/edges.rs
 - [ ] T-005 (sprint 0) [intent: INT-0001]: Add golden example examples/earth.glob (spherical integral nesting taxonomy) — touches: examples/earth.glob
 - [ ] T-006 (sprint 0) [intent: INT-0001]: Add golden example examples/dungeon.glob (room graph, typed edges, dynamics slots) — touches: examples/dungeon.glob
 - [ ] T-007 (sprint 0) [intent: INT-0001]: Author seeded invalid-case fixture suite against the diagnostic contract — touches: tests/fixtures/invalid/undeclared_ref.glob, tests/fixtures/invalid/duplicate_identity.glob, tests/fixtures/invalid/cyclic_nesting.glob, tests/fixtures/invalid/bad_edge_endpoint.glob, tests/fixtures/invalid/cross_ref_unresolved.glob

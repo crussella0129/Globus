@@ -1,12 +1,14 @@
 //! Closed-world validation layer (SPEC.md §4–§10).
 //!
 //! Phase 1 (this module): symbol collection plus per-declaration reference
-//! checks — GLN-001/002/003/008/010/011 (T-003). Phase 2 (added by T-004 via
-//! the `nesting` and `edges` submodules): containment-graph and
-//! edge-topology rules — GLN-004/005/006/007. Diagnostics are emitted in a
-//! deterministic order: declaration source order first, graph-level checks
-//! after (SPEC.md §3.7).
+//! checks — GLN-001/002/003/008/010/011 (T-003). Phase 2 (`nesting` and
+//! `edges` submodules): containment-graph and edge-topology rules —
+//! GLN-004/005/006/007 (T-004). Diagnostics are emitted in a deterministic
+//! order: declaration source order first, graph-level checks after
+//! (SPEC.md §3.7).
 
+pub mod edges;
+pub mod nesting;
 pub mod rules;
 pub mod symbols;
 
@@ -131,8 +133,12 @@ pub fn validate(file: &GlobusFile) -> Vec<Diagnostic> {
         }
     }
 
-    // ---- Phase 2 (nesting legality GLN-004, cycles GLN-005, edge rules
-    // GLN-006/007) lands with T-004 in nesting.rs / edges.rs. ----
+    // ---- Phase 2: containment graph + edge topology (deterministic
+    // ordering: legality, then cycles/self-parentage, then edges). ----
+    let links = nesting::collect_links(file, &table);
+    diags.extend(nesting::check_legality(&links, &table));
+    diags.extend(nesting::check_containment(file, &links));
+    diags.extend(edges::check_edges(file, &table));
 
     diags
 }
@@ -206,14 +212,21 @@ mod tests {
             kind("room"),
             aspect("play"),
             void_decl("threshold"),
+            // Containment requires a matching nesting rule (SPEC.md §5);
+            // this minimal world authorises room-within-room.
+            Decl::NestRule {
+                name: "room-in-room".into(),
+                parent_kind: "room".into(),
+                child_kind: "room".into(),
+                span: span(2),
+            },
             locus("hall", Some("room"), None, None),
             locus("crypt", Some("room"), Some("hall"), Some("threshold")),
         ]);
         let diags = validate(&f);
-        assert_eq!(
-            diags,
-            Vec::<Diagnostic>::new(),
-            "valid file must pass clean"
+        assert!(
+            diags.is_empty(),
+            "valid file must pass clean, got {diags:?}"
         );
     }
 
@@ -367,5 +380,61 @@ mod tests {
         let diags = validate(&f);
         assert_eq!(rules_of(&diags), vec!["GLN-001"]);
         assert!(diags[0].message.contains("phantom"));
+    }
+
+    #[test]
+    fn test_full_pipeline_valid_world_has_no_diagnostics() {
+        // Phase 1 + phase 2 composed on a small but complete world:
+        // taxonomy chain (globe ⊃ region), void boundary, and a typed edge.
+        let f = file(vec![
+            ident("pipeline-demo"),
+            kind("globe"),
+            kind("region"),
+            kind("room"),
+            aspect("play"),
+            void_decl("threshold"),
+            Decl::NestRule {
+                name: "globe-holds-region".into(),
+                parent_kind: "globe".into(),
+                child_kind: "region".into(),
+                span: span(6),
+            },
+            Decl::Locus {
+                name: "earth".into(),
+                kind: Some("globe".into()),
+                aspect: Some("play".into()),
+                parent: None,
+                boundary: None,
+                integral: Some("sphere(r=6371)".into()),
+                dynamics: vec![],
+                span: span(7),
+            },
+            Decl::Locus {
+                name: "europe".into(),
+                kind: Some("region".into()),
+                aspect: None,
+                parent: Some("earth".into()),
+                boundary: None,
+                integral: None,
+                dynamics: vec![],
+                span: span(8),
+            },
+            locus("hall", Some("room"), None, Some("threshold")),
+            Decl::EdgeKind {
+                name: "door".into(),
+                span: span(9),
+            },
+            Decl::Edge {
+                kind: "door".into(),
+                from: "hall".into(),
+                to: "hall".into(),
+                span: span(10),
+            },
+        ]);
+        let diags = validate(&f);
+        assert!(
+            diags.is_empty(),
+            "valid world must pass clean, got {diags:?}"
+        );
     }
 }

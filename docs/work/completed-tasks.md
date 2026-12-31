@@ -132,3 +132,10 @@
 - **Completed:** 2026-12-31T21:29:43Z
 - **Files modified:** SPEC.md
 - **Commit:** `293fee7d9b663f0c52914a2cd2cfdf8967b9de2839bd993d29268c5b87931afe`
+
+## T-112 (sprint 1)
+- **Description:** Cross-reference and traceability consistency pass over Part II (design-notes coverage 10/10; all section/GLN refs resolve; Part I frozen — verification passed, no changes required)
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:30:33Z
+- **Files modified:** SPEC.md (verified unchanged by this pass)
+- **Commit:** PENDING

@@ -1,0 +1,12 @@
+# Seeded invalid case: undeclared reference (GLN-001).
+# Syntactically valid GLN; 'crypt' names a parent that no declaration defines.
+# Expected: exactly one diagnostic, rule GLN-001, span on the crypt line.
+
+globus seeded-undeclared
+
+kind room
+aspect play
+
+locus hall kind=room aspect=play
+
+locus crypt kind=room parent=nowhere-ghost

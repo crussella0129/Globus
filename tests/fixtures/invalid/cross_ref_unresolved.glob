@@ -1,0 +1,12 @@
+# Seeded invalid case: reserved cross-Globus slot (GLN-010).
+# Everything else is valid; the reserved crossref syntax is rejected rather
+# than silently accepted because resolution is out of scope for v0.1
+# (SPEC.md §9). Expected: exactly one diagnostic, rule GLN-010.
+
+globus seeded-crossref
+
+kind room
+
+locus hall kind=room
+
+crossref higher-order-globus via=hall

@@ -1,0 +1,14 @@
+# Seeded invalid case: bad edge endpoint (GLN-006).
+# 'door' is a declared topology kind and 'hall' is a real locus, but
+# 'phantom-room' resolves to nothing (SPEC.md §3.6).
+# Expected: exactly one diagnostic, rule GLN-006, naming the phantom endpoint.
+
+globus seeded-endpoint
+
+kind room
+
+edgekind door
+
+locus hall kind=room
+
+edge door from=hall to=phantom-room

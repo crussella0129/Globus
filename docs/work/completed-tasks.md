@@ -41,3 +41,10 @@
 - **Completed:** 2026-12-31T04:28:50Z
 - **Files modified:** examples/dungeon.glob, tests/golden_examples.rs
 - **Commit:** `e6a55777a382d6270cb174194bffa9a35dfb1c6b509b185f4be5528f7abe6f05`
+
+## T-007 (sprint 0)
+- **Description:** Author seeded invalid-case fixture suite against the diagnostic contract
+- **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
+- **Completed:** 2026-12-31T04:29:32Z
+- **Files modified:** tests/fixtures/invalid/undeclared_ref.glob, tests/fixtures/invalid/duplicate_identity.glob, tests/fixtures/invalid/cyclic_nesting.glob, tests/fixtures/invalid/bad_edge_endpoint.glob, tests/fixtures/invalid/cross_ref_unresolved.glob, tests/fixture_suite.rs
+- **Commit:** PENDING

@@ -1,0 +1,11 @@
+# Seeded invalid case: duplicate Globus identity (GLN-002).
+# Two identity declarations violate the "exactly one" rule (SPEC.md §3.1).
+# Expected: exactly one diagnostic, rule GLN-002, span on the second identity.
+
+globus seeded-first
+
+kind room
+
+globus seeded-second
+
+locus hall kind=room

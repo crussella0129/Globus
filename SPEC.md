@@ -172,9 +172,11 @@ A locus MAY declare deterministic change behaviour:
     dynamics appears(at=<value>) disappears(at=<value>) change(<field>=<value>) ...
 
 Actions are restricted to `appears`, `disappears`, `change` (any other action
-word is a parse error). Arguments are `key=value` pairs whose values are
-NUMBER, NAME, or the reserved parameter `proper-time`. The reserved parameter
-name `proper-time` denotes the Globus proper-time parameter governing change;
+word is a parse error). These action declarations appear **only as the trailing
+`dynamics` field of a locus declaration** (§3.3); there is no free-standing
+`dynamics` line. Arguments are `key=value` pairs whose values are NUMBER,
+NAME, or the reserved parameter `proper-time`. The reserved parameter name
+`proper-time` denotes the Globus proper-time parameter governing change;
 v0.1 stores dynamics verbatim and **never evaluates them** — deterministic
 appearance/disappearance/change is declarable now, computable later (INT-0001
 boundaries). Borders that "rise and fall" over proper time are therefore
@@ -229,10 +231,9 @@ CLI: `globus validate <file>`
     aspect play
     void threshold
     locus hall kind=room aspect=play integral=box(w=4, d=6, h=3)
-    locus crypt kind=room boundary=threshold
+    locus crypt kind=room boundary=threshold dynamics appears(at=proper-time) change(sealed=true)
     edgekind door
     edge door from=hall to=crypt
-    dynamics crypt appears(at=proper-time) change(sealed=true)
 
 ## 12. Versioning
 

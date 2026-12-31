@@ -5,3 +5,7 @@
 - [Completed tasks](work/completed-tasks.md)
 - [Sprint 0](sprints/s0/sprint-meta.md)
 - [INT-0001 Minimal Globus File core](intents/INT-0001-minimal-globus-core.md)
+- [Sprint 1](sprints/s1/sprint-meta.md)
+- [INT-0002 Globus type system v0.2](intents/INT-0002-globus-type-system-v0-2.md)
+- [INT-0003 GLN v0.2 implementation](intents/INT-0003-gln-v0-2-implementation.md)
+- [INT-0004 Lean proof essential](intents/INT-0004-lean-proof-essential.md)

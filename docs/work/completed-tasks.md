@@ -62,3 +62,80 @@
 - **Completed:** 2026-12-31T04:30:46Z
 - **Files modified:** .github/workflows/sprint-loops-ci.yml
 - **Commit:** `6c39a15ba54e76b0a2c536e9412c7b343f3661e8f83ecf0ce0755a1aa49c0ba1`
+
+## T-102 (sprint 1)
+- **Description:** SPEC v0.2 — status header rework + Part II preamble + §13 file kinds and the Globus/Locus duality
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:25:58Z
+- **Files modified:** SPEC.md
+- **Commit:** `105f854ebdf08bd1aacedff1252ae030664a675371fdd84de6d91032a09c459b`
+
+## T-103 (sprint 1)
+- **Description:** §14 type strata (sorts → kinds → aspects; classification and disjointness rules; strict refinement)
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:26:27Z
+- **Files modified:** SPEC.md
+- **Commit:** `3bf414b7f056f03fdb059fad6e2bf57d08bdd9cd291486cfc871c2236734410a`
+
+## T-104 (sprint 1)
+- **Description:** §15 atomic loci and combination laws (closed law set; composition determinism; GLN-015 conflicts)
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:27:00Z
+- **Files modified:** SPEC.md
+- **Commit:** `738d925d1e4da63edd4f2fab095243fef1857d7e6b47d0021d2d8bbc1f3360bd`
+
+## T-105 (sprint 1)
+- **Description:** §16 evolution parameters (declared dimensions; @-marked references + GLN-016; conjunctive guards; evaluation deferred)
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:27:43Z
+- **Files modified:** SPEC.md
+- **Commit:** `9c4a1dc1801beea02262308912870392d58c9ae1d97620605f376c7e2502b9f2`
+
+## T-106 (sprint 1)
+- **Description:** §17 composition and cross-Globus references (hosting/binding GLN-013/014; crossref structure GLN-017; resolution deferred)
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:28:03Z
+- **Files modified:** SPEC.md
+- **Commit:** `ce05bdb382e94fc7e7b47aa2a201caf1a203070115fd51fd84ec27b121f369b6`
+
+## T-107 (sprint 1)
+- **Description:** §18 determinism and generation semantics (canonical form; SHA-256 identity GLN-018; stable diagnostics; generator denotation)
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:28:22Z
+- **Files modified:** SPEC.md
+- **Commit:** `096d5e6ad726cd69afd806370a56f59cb8af021d4dacb6c421e276137159590e`
+
+## T-108 (sprint 1)
+- **Description:** §19 versioning, compatibility, and the v0.2 rule registry (version field GLN-012; GLN-012–GLN-019 registered; v0.1 compatibility statement)
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:28:40Z
+- **Files modified:** SPEC.md
+- **Commit:** `93aea3fe41577b7b22ed4d45135750a58353d1fb554b1de1a661dbcd2a1a1d63`
+
+## T-109 (sprint 1)
+- **Description:** §20 worked examples (Earth projection/binding; dungeon composition with multi-parameter evolution; notes)
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:29:08Z
+- **Files modified:** SPEC.md
+- **Commit:** `11a004095b35ffd8ef127317d4f44a9d7bae10bf83a07a58892ccba49eda482a`
+
+## T-110 (sprint 1)
+- **Description:** §21 conformance checklist (C1–C9, each traced to section + rule ID; INT-0003 test oracle)
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:29:26Z
+- **Files modified:** SPEC.md
+- **Commit:** `46c1770311ca74653c1fd62e8d0dd048a724c1c9daf34299c1ddcdd5c81959e5`
+
+## T-111 (sprint 1)
+- **Description:** §22 appendix — extension prior art (Coq/Urbit; GPS/localization; keep-names decision + rejected alternatives)
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:29:43Z
+- **Files modified:** SPEC.md
+- **Commit:** `293fee7d9b663f0c52914a2cd2cfdf8967b9de2839bd993d29268c5b87931afe`
+
+## T-112 (sprint 1)
+- **Description:** Cross-reference and traceability consistency pass over Part II (design-notes coverage 10/10; all section/GLN refs resolve; Part I frozen — verification passed, no changes required)
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:30:33Z
+- **Files modified:** SPEC.md (verified unchanged by this pass)
+- **Commit:** `c180649a657e41a0ad5c01c39b2b0e19a32409b5f75c52d7c78e5ba25f97a18c`

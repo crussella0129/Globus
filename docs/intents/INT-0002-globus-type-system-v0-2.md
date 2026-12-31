@@ -2,12 +2,12 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0002
-- **State:** active
+- **State:** realized
 - **Work evidence:** [T-102–T-112 Sprint 1 build plan](../sprints/s1/sprint-plans/build-plan.md)
-- **Completion evidence:** none
+- **Completion evidence:** [T-102–T-112 completion log](../work/completed-tasks.md)
 - **Code evidence:** none
 - **Test evidence:** [Sprint 1 test report](../sprints/s1/sprint-tests/test-report.md) — 20/20 structural checks + 41/41 suite at head `f6a06db`; two-round test critique clean
-- **Documentation evidence:** none
+- **Documentation evidence:** [SPEC.md — GLN v0.2 definition (Part II)](../../SPEC.md)
 
 ## Intent
 
@@ -123,3 +123,4 @@ INT-0003 implements once the definition is stable.
 - 2026-12-31: created as `proposed` (Sprint 1 research phase).
 - 2026-12-31: `proposed` → `planned`; Sprint 1 adopts the intent; work evidence attached (T-102–T-112 build plan).
 - 2026-12-31: `planned` → `active`; Sprint 1 Build phase began executing T-102–T-112; work evidence retained.
+- 2026-12-31: `active` → `realized`; all six acceptance criteria verified by the Sprint 1 test report (20/20 structural checks at head `f6a06db`; 41/41 suite; two-round test critique ending `clean`); completion, test, and documentation evidence attached.

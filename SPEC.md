@@ -496,3 +496,83 @@ execution (deferred; §18.4, INT-0003).
 - **Sources:** `duality-survey.md` §8, D4–D5; README ("loci, dimensions,
   parameters, fields ... mathematical rules and bounds"); owner decisions
   recorded in the Sprint 1 research report §5.
+
+## 16. Evolution parameters
+
+### 16.1 Declared dimensions
+
+An **evolution parameter** is a declared dimension of a globus along which its
+declarations may vary:
+
+    param <name>
+
+A globus declares zero, one, or many parameters. A world declaring none is
+static — nothing in it varies; a world declaring several varies jointly over
+their product. A parameter is characterized only by its declaration: apart from
+the convention below, no name is special and no parameter exists without being
+declared.
+
+The name `proper-time` is the notation's **conventional** name for a time-like
+parameter. It is a convention, not a reserved word: any declared name is an
+evolution parameter, and the conventional name is read as the conventional
+time-like parameter in every v0.2 file — with or without declaration (Part I
+§7 compatibility). A file MAY declare `param proper-time` explicitly (asserting
+the conventional reading); the convention applies whether or not it is
+declared.
+
+### 16.2 Parameter references in guards
+
+Dynamics declarations (§7 lineage) attach to a locus and describe deterministic
+change:
+
+    dynamics appears(at=<value>) disappears(at=<value>) change(<field>=<value>) ...
+
+In v0.2 files, a `<value>` may be a parameter reference, marked explicitly:
+
+    at=@proper-time          # reference: must resolve to a declared parameter
+    at=@climate-index        # (except the conventional name; §16.1)
+
+Every `@`-marked value MUST resolve to a declared evolution parameter of the
+locus's globus; an unresolved reference is GLN-016. The conventional name
+`proper-time` may also appear unmarked (Part I spelling) and keeps its
+conventional reading. Any other unmarked NAME value is a literal label, exactly
+as in Part I — no v0.1 declaration form changes meaning (§14.5). The action
+words remain `appears`, `disappears`, `change`.
+
+### 16.3 Multi-parameter guards
+
+A locus MAY carry guards over several parameters. Guard semantics are
+**conjunctive**: a declared change occurs exactly at the parameter assignments
+satisfying every condition of its declaration — e.g.
+
+    dynamics change(border=@climate-index) appears(at=@proper-time)
+
+denotes a change that applies when the climate index and the conventional time
+assignments satisfy the guard. The guard is a deterministic predicate over the
+declared parameter tuple (§18.4).
+
+### 16.4 Evaluation deferred
+
+v0.2 specifies *when* declared changes occur — as pure functions of the
+parameter tuple — but does not execute them: evaluation, simulation, and
+replay tooling are deferred (INT-0003). Declarations remain checkable in the
+meantime: parameter references, guard well-formedness, and the parameter tuple
+itself are validated (§21).
+
+### Design notes
+- **Rationale:** v0.1 fixed a single reserved `proper-time`; the owner's
+  reframing makes a time-like dimension one *option* among possible evolution
+  dimensions, with determinism as the system-level property that survives any
+  choice, and several dimensions composable. Temporal type theory (behavior
+  over a declared base dimension) grounds the reading; the `@` marker makes
+  references checkable without changing any v0.1 form's meaning.
+- **Alternatives:** keeping `proper-time` reserved (rejected — privileges one
+  dimension and contradicts declared-evolution); a fixed enumeration of
+  parameter kinds (rejected — declared names suffice at this scale; typing
+  parameters is a possible later refinement); implicit references without a
+  marker (rejected — uncheckable: labels and references would be
+  indistinguishable, so GLN-016 could never fire).
+- **Sources:** `duality-survey.md` §5, D6; Temporal Type Theory (Schultz &
+  Spivak); README ("all of which happen according to the parameter of
+  '(proper) time'"); owner reframing recorded in the Sprint 1 research report
+  §5.

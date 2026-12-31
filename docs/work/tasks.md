@@ -3,7 +3,6 @@
 (all sprint tasks consumed; see completed-tasks.md)
 
 - [ ] T-101 (backlog) [intent: INT-0001]: Tighten CLI negative-path coverage — exercise the unreadable-file exit-2 branch with a regression test — touches: tests/cli.rs
-- [ ] T-102 (sprint 1) [intent: INT-0002]: SPEC v0.2 — status header + Part II preamble + §13 file kinds and the Globus/Locus duality — touches: SPEC.md
 - [ ] T-103 (sprint 1) [intent: INT-0002]: §14 type strata (sorts, kinds, aspects; classification and disjointness rules) — touches: SPEC.md
 - [ ] T-104 (sprint 1) [intent: INT-0002]: §15 atomic loci and combination laws — touches: SPEC.md
 - [ ] T-105 (sprint 1) [intent: INT-0002]: §16 evolution parameters (declared types; zero-to-many; guards) — touches: SPEC.md

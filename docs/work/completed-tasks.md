@@ -62,3 +62,10 @@
 - **Completed:** 2026-12-31T04:30:46Z
 - **Files modified:** .github/workflows/sprint-loops-ci.yml
 - **Commit:** `6c39a15ba54e76b0a2c536e9412c7b343f3661e8f83ecf0ce0755a1aa49c0ba1`
+
+## T-102 (sprint 1)
+- **Description:** SPEC v0.2 — status header rework + Part II preamble + §13 file kinds and the Globus/Locus duality
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:25:58Z
+- **Files modified:** SPEC.md
+- **Commit:** PENDING

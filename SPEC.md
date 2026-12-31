@@ -1,8 +1,14 @@
-# Globus Notation (GLN) — Specification v0.1
+# Globus Notation (GLN) — Specification v0.2
 
-Status: normative for Sprint 0 realization (INT-0001). This document is the
-durable home of the Globus file format; the Rust reference validator in this
-repository implements exactly the semantics defined here.
+Status: GLN v0.2 definition (INT-0002). This document is the
+durable home of the Globus file format. **Part I (§1–§12) is the realized v0.1
+profile (INT-0001)** — normative for files that declare no version, and the
+semantics the Rust reference validator in this repository implements today.
+**Part II (§13–§22) defines v0.2**, an additive revision: version-gated file
+kinds (`.glob` / `.loc`), atomic loci with combination laws, evolution
+parameters as declared types, and deterministic generation semantics. v0.1 files
+remain valid unchanged; v0.2 features apply only to files that declare
+`version=0.2` (Part II §19).
 
 ## 1. Scope and format rationale (AC2)
 
@@ -242,3 +248,104 @@ new declaration kinds) or bump the major version on semantic change; the
 identity line will gain an optional version field in a later revision. Deleting
 generated substrate files remains the opt-out mechanism for tooling artifacts —
 unrelated to this format spec.
+
+---
+
+# Part II — GLN v0.2
+
+Part II is an **additive revision** of the notation, following §12's policy: it
+extends the notation and gates every new semantic behind an explicit version
+declaration. One compatibility rule governs the whole of Part II (stated
+normatively in §19): a file that declares `version=0.2` on its identity line is
+a **v0.2 file**, read under Part II; a file with no version declaration is a
+**v0.1 file**, read under Part I exactly as before. No Part I declaration form
+is invalidated (§14.5); Part I's rule registry (§10) remains normative for v0.1
+files, and Part II's registry (§19) is normative for v0.2 files.
+
+Part II chapters:
+
+- §13 — file kinds and the Globus/Locus duality
+- §14 — type strata
+- §15 — atomic loci and combination laws
+- §16 — evolution parameters
+- §17 — composition and cross-Globus references
+- §18 — determinism and generation semantics
+- §19 — versioning, compatibility, and the v0.2 rule registry
+- §20 — worked examples
+- §21 — conformance checklist
+- §22 — appendix: extension prior art
+
+v0.2 rule IDs are `GLN-012`…`GLN-019`, registered in §19. Every chapter closes
+with a *Design notes* block recording its rationale, the alternatives
+considered, and its sources.
+
+## 13. File kinds and the Globus/Locus duality
+
+### 13.1 Two file kinds
+
+GLN v0.2 separates two kinds of file:
+
+| File kind | Declares | Role |
+|-----------|----------|------|
+| `.glob` — a **Globus** | Identity; the type space (sorts, kinds, aspects); rules (nesting rules, edge kinds, combination laws); declared evolution parameters; the hosting of its loci | The world's frame: what can exist, and how it behaves |
+| `.loc` — a **Locus** | Exactly one atomic place (§15): a single integration declaration with its classification, relations, and dynamics | A playable map, or knowledge about one place |
+
+A `.glob` file MAY also carry locus declarations inline (the v0.1 form; see
+§19 for compatibility). A `.loc` file carries exactly one atomic locus and is
+valid **only under exactly one globus**: its declarations are meaningful only
+relative to the type space that globus declares. A `.loc` names its frame with a
+`frame <globus>` declaration; binding rules and their violations are §17.
+
+### 13.2 The duality
+
+Globus and Locus are distinct kinds of thing, related by a two-directional but
+asymmetric correspondence:
+
+- **Whole → parts (projection).** A globus's declared type space and rules
+  determine what its loci may be: classification, combination law, parameter
+  references, and edge kinds are all decided by the globus. This direction is
+  total and checkable: every locus is projected from its globus's declarations.
+- **Parts → whole (gluing).** A consistent set of loci, presented *with* their
+  globus, is equivalent to that globus. This equivalence is conditional and
+  non-invertible: it holds under the declared consistency conditions (nesting
+  rules, combination laws, binding; §17) and only when the frame is given.
+
+### 13.3 The asymmetry, stated normatively (Tarski compatibility)
+
+Even though the sum of all loci *is* a valid equivalency to the globus **when
+presented with it**, a globus is **not derivable** from its loci alone with
+certainty: the type space is a frame that the loci merely satisfy, and
+indefinite ranges or discontinuities of the world need not be found by the
+accessible network of loci. Concretely:
+
+- the same set of loci can satisfy different globi — the frame is not unique;
+- a world may contain declared structure — boundaries, ranges, parameters —
+  that no locus evidences;
+- therefore tooling MUST treat the globus file as the frame's source of truth,
+  and MUST NOT attempt to reconstruct the frame from loci alone.
+
+This is v0.2's restatement of the README's Tarski-compatibility remark (owner
+refinement, commit `f665e62`). It is a statement about *derivability*, not a
+completeness claim: it asserts nothing about the notation beyond the
+satisfaction/derivation asymmetry stated here.
+
+### 13.4 Closed world, per composition
+
+The closed-world rule of §6 applies per composition: for a v0.2 world, the
+declared universe is the globus's type space plus the union of its hosted loci
+(inline and `.loc`-bound). "If it is not declared, it does not exist" checks
+against that composition; each v0.2 rule states its own scope where it is
+defined.
+
+### Design notes
+- **Rationale:** the README's refined Locus paragraph (`f665e62`) states a
+  duality the v0.1 single-file model did not capture. Splitting file kinds makes
+  "the Globus describes the Locus type" a concrete, checkable interface
+  (duality-survey D1), and the asymmetry clause keeps the frame's authority
+  explicit while remaining a conservative restatement of the owner's prose (D2).
+- **Alternatives:** a single file kind with a mode flag (rejected: file kinds
+  are structural, not flags — a `.loc`'s declarations are a different class);
+  a separate normative document per kind (rejected: §12 designates one evolving
+  document).
+- **Sources:** `docs/sprints/s1/sprint-research/duality-survey.md` §§1, 4, 7,
+  D1–D2; README at `f665e62`.

@@ -1,0 +1,49 @@
+# Globus: underdark-demo — GLN v0.1 golden example.
+#
+# Mirrors the README's DnD scenario: a room-by-room play space where lowest
+# loci are mathematically described rooms, wikilinked by map-topology edges
+# (door, valley pass, descent…), and deterministic dynamics declare when
+# features appear, disappear, or change over proper time. v0.1 validates and
+# stores these declarations; it never traverses edges or evaluates dynamics
+# (SPEC.md §3.6, §7).
+
+globus underdark-demo
+
+# --- type-of-type stratum ---------------------------------------------------
+kind room
+kind shrine
+
+# --- descriptive aspects ------------------------------------------------------
+aspect play
+aspect hazard
+
+# --- boundary marker shared by sealed chambers --------------------------------
+void threshold
+
+# --- topology kinds carried by edges ------------------------------------------
+edgekind door
+edgekind valley-pass
+edgekind descent
+
+# --- the rooms (flat taxonomy; integrals declared as data, never solved) ------
+locus antechamber kind=room aspect=play integral=box(w=10ft, d=10ft, h=8ft)
+
+locus great-hall kind=room aspect=play integral=hall(vaulted=ceiling, w=40ft, d=60ft, h=20ft)
+
+locus riddle-chamber kind=room aspect=play boundary=threshold integral=box(w=20ft, d=20ft, h=15ft)
+
+locus flooded-gallery kind=room aspect=hazard boundary=threshold integral=gallery(length=120ft, water-depth=variable) dynamics change(water-level=proper-time)
+
+locus sunken-crypt kind=room aspect=hazard integral=crypt(depth=-40ft, slumped=true)
+
+locus hidden-shaft kind=room aspect=hazard integral=shaft(diameter=3ft) dynamics appears(at=proper-time)
+
+locus treasure-vault kind=room aspect=play boundary=threshold integral=vault(chest-count=13)
+
+locus moradin-shrine kind=shrine aspect=play integral=alcove(niche=statue) dynamics disappears(when=guardian-falls)
+
+# --- map-topology edges (directed as written; validated, not traversed) -------
+edge door from=antechamber to=great-hall
+edge door from=great-hall to=riddle-chamber
+edge valley-pass from=flooded-gallery to=sunken-crypt
+edge descent from=hidden-shaft to=treasure-vault

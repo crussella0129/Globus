@@ -94,3 +94,115 @@ fn test_golden_earth_structure_matches_readme_scenario() {
         "earth.glob must declare border change over proper-time (SPEC.md §7)"
     );
 }
+
+#[test]
+fn test_golden_dungeon_validates_clean() {
+    let file = parse_example("dungeon.glob");
+    let diags = validate(&file);
+    assert!(
+        diags.is_empty(),
+        "dungeon.glob must validate with zero diagnostics, got {diags:?}"
+    );
+}
+
+#[test]
+fn test_golden_dungeon_topology_uses_declared_kinds() {
+    let file = parse_example("dungeon.glob");
+
+    let locus_names: Vec<&str> = file
+        .decls
+        .iter()
+        .filter_map(|d| match d {
+            Decl::Locus { name, .. } => Some(name.as_str()),
+            _ => None,
+        })
+        .collect();
+    let declared_edge_kinds: Vec<&str> = file
+        .decls
+        .iter()
+        .filter_map(|d| match d {
+            Decl::EdgeKind { name, .. } => Some(name.as_str()),
+            _ => None,
+        })
+        .collect();
+
+    let mut edges: Vec<(&str, &str, &str)> = Vec::new();
+    for decl in &file.decls {
+        if let Decl::Edge { kind, from, to, .. } = decl {
+            edges.push((kind, from, to));
+        }
+    }
+    assert!(
+        !edges.is_empty(),
+        "dungeon.glob must connect rooms with edges"
+    );
+
+    // At least two distinct topology kinds, per the locked plan's AC3(b).
+    let mut distinct: Vec<&str> = edges.iter().map(|(k, _, _)| *k).collect();
+    distinct.sort_unstable();
+    distinct.dedup();
+    assert!(
+        distinct.len() >= 2,
+        "expected ≥ 2 distinct topology kinds, got {distinct:?}"
+    );
+    for required in ["door", "valley-pass", "descent"] {
+        assert!(
+            declared_edge_kinds.contains(&required),
+            "topology kind '{required}' must be declared"
+        );
+    }
+
+    // Every endpoint resolves to a declared locus (wikilink closure).
+    for (kind, from, to) in &edges {
+        assert!(
+            locus_names.contains(from),
+            "edge kind={kind} endpoint '{from}' is not a declared locus"
+        );
+        assert!(
+            locus_names.contains(to),
+            "edge kind={kind} endpoint '{to}' is not a declared locus"
+        );
+    }
+}
+
+#[test]
+fn test_dungeon_dynamics_slots_parse_unevaluated() {
+    let file = parse_example("dungeon.glob");
+
+    // All three deterministic declaration kinds (INT-0001 Intent; critique
+    // C-001): appears, disappears, and change must each be exercised.
+    fn find_args<'a>(file: &'a GlobusFile, locus_name: &str, action: &str) -> Option<Vec<&'a str>> {
+        file.decls.iter().find_map(|d| match d {
+            Decl::Locus { name, dynamics, .. } if name == locus_name => dynamics
+                .iter()
+                .find(|a| a.action == action)
+                .map(|a| a.args.iter().map(String::as_str).collect()),
+            _ => None,
+        })
+    }
+
+    assert_eq!(
+        find_args(&file, "hidden-shaft", "appears"),
+        Some(vec!["at=proper-time"]),
+        "appears slot must parse with verbatim args"
+    );
+    assert_eq!(
+        find_args(&file, "flooded-gallery", "change"),
+        Some(vec!["water-level=proper-time"]),
+        "change slot must parse with verbatim args"
+    );
+    assert_eq!(
+        find_args(&file, "moradin-shrine", "disappears"),
+        Some(vec!["when=guardian-falls"]),
+        "disappears slot must parse with verbatim args"
+    );
+
+    // Declaration-only semantics: validation emits nothing about dynamics
+    // (the zero-diagnostics guarantee is asserted in
+    // test_golden_dungeon_validates_clean).
+    let diags = validate(&file);
+    assert!(
+        diags.is_empty(),
+        "dynamics must pass through unevaluated, got {diags:?}"
+    );
+}

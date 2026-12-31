@@ -34,3 +34,10 @@
 - **Completed:** 2026-12-31T04:28:07Z
 - **Files modified:** examples/earth.glob, tests/golden_examples.rs
 - **Commit:** `3bbe67d49f2270e0c17067ec3a41ba4c275400f4cee205152ef77f53e89af4ae`
+
+## T-006 (sprint 0)
+- **Description:** Add golden example examples/dungeon.glob (room graph, typed edges, dynamics slots)
+- **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
+- **Completed:** 2026-12-31T04:28:50Z
+- **Files modified:** examples/dungeon.glob, tests/golden_examples.rs
+- **Commit:** PENDING

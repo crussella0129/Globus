@@ -54,4 +54,4 @@
 - **Intent:** [INT-0001](../intents/INT-0001-minimal-globus-core.md)
 - **Completed:** 2026-12-31T04:30:23Z
 - **Files modified:** src/main.rs, tests/cli.rs
-- **Commit:** PENDING
+- **Commit:** `5a363039b2f1c544f3f87294ff5ed6ffc09e2166475e7e3d0af5b23b9804d570`

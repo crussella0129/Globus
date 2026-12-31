@@ -82,14 +82,14 @@ it is backed today. "Implemented" refers to the executable validator in this rep
 2. **Specification** — [SPEC.md](SPEC.md): normative rules with registered identifiers.
 3. **Executable checks** — the Rust validator (`globus validate`), its test suite, and the
    v0.2 conformance checklist ([SPEC §21](SPEC.md)); host CI runs on every push.
-4. **Machine-checked proofs — open goal.** A **Lean 4** formalization of the core
-   (stratification, combination laws, nesting, canonical identity) so that key propositions
-   carry machine proofs — e.g., commutativity of the commutative laws, acyclicity
-   enforcement, canonical-form invariance. Planned as its own workstream.
+4. **Machine-checked proofs — essential** ([INT-0004](docs/intents/INT-0004-lean-proof-essential.md)).
+   A **Lean 4** formalization of the core (stratification, combination laws, nesting,
+   canonical identity), with the proof build wired into CI; every claims-register row must
+   map to a machine-checked artifact or an explicitly labeled open item.
 
 Current rungs: **v0.1 — rung 3** (implemented, tested, CI-green); **v0.2 — rung 2**
 (specified; its implementation is [INT-0003](docs/intents/INT-0003-gln-v0-2-implementation.md));
-**rung 4 — not started.**
+**rung 4 — committed, not started** ([INT-0004](docs/intents/INT-0004-lean-proof-essential.md)).
 
 ## Worked examples
 

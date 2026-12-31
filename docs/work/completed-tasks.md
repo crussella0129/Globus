@@ -167,3 +167,10 @@
 - **Completed:** 2026-12-31T23:48:03Z
 - **Files modified:** lean/Globus/Sort.lean, lean/Globus/Sha256.lean, lean/Globus/Canonical.lean, lean/Globus.lean, lean/GlobusTest.lean
 - **Commit:** `873e1f5be8887029f8ad9034f272ed0d240f7b9622e9a6d78b56847d007cc4f4`
+
+## T-205 (sprint 2)
+- **Description:** Formalize v0.1 checks with soundness proofs: closed-world/strat/param/guards, bounded-walk GLN-005 acyclicity (checkAllAcyclic_sound + validateV01_no_gln005_acyclic + kernel cycle counterexamples), Tarski frame non-uniqueness, runChecksTests suite
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md)
+- **Completed:** 2026-12-31T23:51:57Z
+- **Files modified:** lean/Globus/Checks.lean, lean/Globus.lean, lean/GlobusTest.lean
+- **Commit:** PENDING

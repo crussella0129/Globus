@@ -75,8 +75,6 @@ def combineLawChecks : List (String × Bool) :=
   tag "testCombineLegalityAcceptReject" testCombineLegalityAcceptReject ++
   tag "testDefaultLawResolution" testDefaultLawResolution
 
-/-! ### T-204 canonical tests (`runCanonicalTests`) -/
-
 def sampleDeclsA : List Decl :=
   [
     .identity "earth" (some "0.2"),
@@ -136,8 +134,6 @@ def canonicalChecks : List (String × Bool) :=
   tag "testEolNormalizeCrlfRoundtrip" testEolNormalizeCrlfRoundtrip ++
   tag "testNaiveAndRenamingCounterexamples" testNaiveAndRenamingCounterexamples
 
-/-! ### T-204 SHA-256 tests (`runSha256Tests`) -/
-
 def repeatA (n : Nat) : String :=
   (List.replicate n 'a').foldl (fun s ch => s.push ch) ""
 
@@ -167,6 +163,90 @@ def sha256Checks : List (String × Bool) :=
   tag "testSha256FipsVectors" testSha256FipsVectors ++
   tag "testContentIdentityFormat" testContentIdentityFormat
 
+/-! ### T-205 checks tests (`runChecksTests`) -/
+
+def legalChainDecls : List Decl :=
+  [
+    Decl.identity "g" none,
+    Decl.kind "room" .disjointUnion,
+    Decl.nestRule "r1" "room" "room",
+    Decl.locus "a" (some "room") none none none none [],
+    Decl.locus "b" (some "room") none (some "a") none none [],
+    Decl.locus "c" (some "room") none (some "b") none none []
+  ]
+
+def threeCycleDecls : List Decl :=
+  [
+    Decl.identity "g" none,
+    Decl.kind "room" .disjointUnion,
+    Decl.nestRule "r1" "room" "room",
+    Decl.locus "a" (some "room") none (some "b") none none [],
+    Decl.locus "b" (some "room") none (some "c") none none [],
+    Decl.locus "c" (some "room") none (some "a") none none []
+  ]
+
+def testCycleWitnessesRejected : List (String × Bool) :=
+  let Stwo := locusNamesOf twoCycleDecls
+  [
+    ("self-loop-validateV01-gln005", selfLoopDecls |> validateV01 |> (·.contains RuleId.gln005)),
+    ("two-cycle-validateV01-gln005", twoCycleDecls |> validateV01 |> (·.contains RuleId.gln005)),
+    ("three-cycle-validateV01-gln005", threeCycleDecls |> validateV01 |> (·.contains RuleId.gln005)),
+    ("checkAllAcyclic-false-on-2cycle", !(checkAllAcyclic (parentFnOf Stwo twoCycleDecls) Stwo)),
+    ("self-loop-selfParentB-true-and-gln005Triggered", selfParentB selfLoopDecls && gln005Triggered selfLoopDecls),
+    ("legal-chain-no-gln005", !(legalChainDecls |> validateV01 |> (·.contains RuleId.gln005))),
+    ("legal-chain-checkAllAcyclic-true", checkAllAcyclic (parentFnOf (locusNamesOf legalChainDecls) legalChainDecls) (locusNamesOf legalChainDecls))
+  ]
+
+def testTarskiFrameNonUnique : List (String × Bool) :=
+  [
+    ("frames-differ", tarskiF1 != tarskiF2),
+    ("both-satisfy-loci", satisfiesB tarskiF1 tarskiLoci && satisfiesB tarskiF2 tarskiLoci)
+  ]
+
+def testClosedWorldAndStratificationRuntime : List (String × Bool) :=
+  let wizardLocus : List Decl :=
+    [Decl.identity "g" none, Decl.kind "room" .disjointUnion, Decl.locus "h" (some "wizard") none none none none []]
+  let noKindLocus : List Decl :=
+    [Decl.identity "g" none, Decl.locus "h" none none none none none []]
+  let aspLocus : List Decl :=
+    [Decl.identity "g" none, Decl.kind "room" .disjointUnion, Decl.locus "h" (some "room") (some "ghost-asp") none none none []]
+  let parentLocus : List Decl :=
+    [Decl.identity "g" none, Decl.kind "room" .disjointUnion, Decl.locus "h" (some "room") none (some "ghost-p") none none []]
+  let nestLocus : List Decl :=
+    [Decl.identity "g" none, Decl.kind "room" .disjointUnion, Decl.nestRule "r1" "room" "ghost-k"]
+  [
+    ("closed-world-ok-true", closedWorldOk ["a", "b"] ["a"]),
+    ("closed-world-ok-false", !closedWorldOk ["a"] ["ghost"]),
+    ("stratification-ok-true", stratificationOk ["room"] [("h", some "room")]),
+    ("stratification-ok-false-none", !stratificationOk ["room"] [("h", none)]),
+    ("stratification-ok-false-kind", !stratificationOk ["room"] [("h", some "wizard")]),
+    ("validate-undeclared-kind-gln003-no-gln001", validateV01 wizardLocus |> fun ds => ds.contains RuleId.gln003 && !(ds.contains RuleId.gln001)),
+    ("validate-missing-kind-gln003", validateV01 noKindLocus |> (·.contains RuleId.gln003)),
+    ("validate-aspect-gln008", validateV01 aspLocus |> (·.contains RuleId.gln008)),
+    ("validate-parent-gln001", validateV01 parentLocus |> (·.contains RuleId.gln001)),
+    ("validate-nest-kind-gln001", validateV01 nestLocus |> (·.contains RuleId.gln001))
+  ]
+
+def testParamAndGuardRuntime : List (String × Bool) :=
+  let env : GuardEnv := fun n => if n == "x" then 1 else 0
+  let g1 : GuardEnv → Bool := fun e => e "x" == 1
+  let g2 : GuardEnv → Bool := fun e => decide (e "x" > 0)
+  let gBad : GuardEnv → Bool := fun e => decide (e "x" > 5)
+  [
+    ("literal-always-ok", paramRefsOk [] [.literal "t"]),
+    ("proper-time-convention-ok-undeclared", paramRefsOk [] [.paramRef "proper-time"]),
+    ("declared-param-ok", paramRefsOk ["torch-fuel"] [.paramRef "torch-fuel"]),
+    ("undeclared-param-rejected", !paramRefsOk [] [.paramRef "undeclared-p"]),
+    ("guards-all-pass", allGuards [g1, g2] env),
+    ("guards-conjunction-fails-if-one-fails", !allGuards [g1, gBad] env)
+  ]
+
+def checksChecks : List (String × Bool) :=
+  tag "testCycleWitnessesRejected" testCycleWitnessesRejected ++
+  tag "testTarskiFrameNonUnique" testTarskiFrameNonUnique ++
+  tag "testClosedWorldAndStratificationRuntime" testClosedWorldAndStratificationRuntime ++
+  tag "testParamAndGuardRuntime" testParamAndGuardRuntime
+
 end GlobusTest
 
 def main : IO Unit := do
@@ -174,7 +254,8 @@ def main : IO Unit := do
     [
       ("runCombineLawTests", GlobusTest.combineLawChecks),
       ("runCanonicalTests", GlobusTest.canonicalChecks),
-      ("runSha256Tests", GlobusTest.sha256Checks)
+      ("runSha256Tests", GlobusTest.sha256Checks),
+      ("runChecksTests", GlobusTest.checksChecks)
     ]
   let mut totalFailed : List String := []
   for (sname, checks) in suites do

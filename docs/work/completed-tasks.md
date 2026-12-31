@@ -76,3 +76,10 @@
 - **Completed:** 2026-12-31T21:26:27Z
 - **Files modified:** SPEC.md
 - **Commit:** `3bf414b7f056f03fdb059fad6e2bf57d08bdd9cd291486cfc871c2236734410a`
+
+## T-104 (sprint 1)
+- **Description:** §15 atomic loci and combination laws (closed law set; composition determinism; GLN-015 conflicts)
+- **Intent:** [INT-0002](../intents/INT-0002-globus-type-system-v0-2.md)
+- **Completed:** 2026-12-31T21:27:00Z
+- **Files modified:** SPEC.md
+- **Commit:** PENDING

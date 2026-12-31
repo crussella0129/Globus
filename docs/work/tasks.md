@@ -3,7 +3,6 @@
 (all sprint tasks consumed; see completed-tasks.md)
 
 - [ ] T-101 (backlog) [intent: INT-0001]: Tighten CLI negative-path coverage — exercise the unreadable-file exit-2 branch with a regression test — touches: tests/cli.rs
-- [ ] T-104 (sprint 1) [intent: INT-0002]: §15 atomic loci and combination laws — touches: SPEC.md
 - [ ] T-105 (sprint 1) [intent: INT-0002]: §16 evolution parameters (declared types; zero-to-many; guards) — touches: SPEC.md
 - [ ] T-106 (sprint 1) [intent: INT-0002]: §17 composition and cross-Globus references — touches: SPEC.md
 - [ ] T-107 (sprint 1) [intent: INT-0002]: §18 determinism and generation semantics — touches: SPEC.md

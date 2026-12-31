@@ -427,3 +427,72 @@ by Part I (§19).
   dependent-type universes; context-indexed part-of relations); README
   ("defined first by their type of type, and then by what aspect of the Globus
   they describe").
+
+## 15. Atomic loci and combination laws
+
+### 15.1 Atomic loci
+
+A **locus** is a single integration declaration (§3.3 lineage): exactly one
+`integral=<descriptor>` describing the place, together with its classification
+(kind, optional aspect; §14), its relations (`parent=`, `boundary=`, edges),
+and its dynamics guards (§16). A locus is **atomic**: no declaration nests
+inside another — structure is carried by relations, not by file nesting or
+sub-declarations. A `.loc` file carries exactly one atomic locus (§13.1); a
+`.glob` may carry any number inline.
+
+A locus denotes a **region**: the integration its integral descriptor
+describes, over the frame its globus declares. Containment (`parent=`, §5),
+boundary (`boundary=`), and connection (edges, §3.6) are *relations between*
+loci. They are not composition; composition is the operation the locus's kind
+declares.
+
+### 15.2 Combination laws
+
+Every kind has a **combination law** stating how loci of that kind combine into
+a combined region:
+
+    kind <name> combine=<law>
+
+The law is declared explicitly, or defaults to `disjoint-union` when the field
+is omitted — the default keeps every v0.1 declaration form valid (§14.5). The
+closed set of laws is:
+
+| Law | Combining operands *a*, *b* | Legality condition |
+|-----|------------------------------|--------------------|
+| `disjoint-union` | region = *a* ∪ *b* | *a* and *b* are disjoint; overlap is GLN-015 |
+| `additive-measure` | region = *a* ∪ *b*; the kind's measure is the sum of the operands' measures | operands carry the kind's measure field; a missing field is GLN-015 |
+| `topological-join` | region = *a* ∪ *b*; edges and boundary links of both operands apply to the combined region | — |
+| `sequence` | ordered concatenation *a* ⧺ *b* joined at a declared boundary | operands are ordered; non-commutative |
+
+### 15.3 Composition
+
+Composition applies wherever a set of same-kind loci is assembled as one
+region — hosting (§17) is its surface in files; the law gives the operation its
+meaning. Composition is:
+
+- **deterministic** — the result is a function of the operands (§18);
+- **order-independent** for the commutative laws (`disjoint-union`,
+  `additive-measure`, `topological-join`); `sequence` is order-sensitive by
+  definition;
+- **checked** — a combination that violates its law's legality condition is
+  GLN-015.
+
+### 15.4 Not in scope
+
+Combination does not evaluate integrals into geometry, does not render, and
+does not resolve bounds. v0.2 defines the *algebra* of composition, not its
+execution (deferred; §18.4, INT-0003).
+
+### Design notes
+- **Rationale:** atomic loci plus per-kind laws make "combine two places" a
+  defined, checkable operation and give content to the owner's "vec and add":
+  the law *is* the kind's algebra. Flat atomic granularity loses no semantics
+  (duality-survey §8): structure lives in relations, and names are labels.
+- **Alternatives:** implicit addition for every kind (rejected — undefined for
+  non-measure kinds); composition carried by hierarchical files (rejected —
+  relations preserve meaning and enable content-addressed dedup); an open law
+  set (rejected — a closed set keeps conformance and determinism checkable;
+  extension is a versioned change).
+- **Sources:** `duality-survey.md` §8, D4–D5; README ("loci, dimensions,
+  parameters, fields ... mathematical rules and bounds"); owner decisions
+  recorded in the Sprint 1 research report §5.

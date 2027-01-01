@@ -598,6 +598,14 @@ A `.glob` **hosts** its loci — inline (the Part I form) or by referencing
 - `id=` is optional; when present, the hosted file's content identity (§18.2)
   MUST match — a mismatch is GLN-018.
 
+**Cross-platform path rules (normative).** `path=` values use `/` path
+separators (never `\` backslash separators), are relative POSIX-style paths
+with no `..` parent traversal segments, and must not collide with another
+`host` path in the same globus up to ASCII case: case-colliding host paths are
+GLN-014 duplicate/colliding binding violations. Repository fixture paths
+(`examples/`, `tests/fixtures/`) avoid Windows-reserved device names (`CON`,
+`PRN`, `AUX`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9`).
+
 A `.loc` declares its frame on its first line:
 
     frame <globus-name>
@@ -609,7 +617,8 @@ globus whose identity matches its `frame` declaration. Violations:
   globus in the composition, or does not match the hosting globus's identity
   (a `.loc` validated without a resolvable hosting globus is this same rule).
 - **GLN-014** — duplicate entity identity across composed files: a name declared
-  more than once across the globus and its hosted loci.
+  more than once across the globus and its hosted loci, or two `host` paths in
+  the same globus differing only by ASCII case (cross-platform path rules above).
 
 ### 17.2 Cross-Globus references
 
@@ -666,17 +675,50 @@ resolution/composition/diagnostics, and a stated generation denotation.
 
 ### 18.1 Canonical form
 
-A v0.2 file's *meaning* is independent of presentation: declaration order,
-comments, and formatting never affect semantics. For identity purposes a
-**canonical form** is defined:
+A v0.2 file's *meaning* is independent of presentation: canonical identity is
+invariant under declaration order, comments, formatting, and CRLF/LF line-ending normalization.
+For identity purposes a **canonical form** is defined:
 
-- declarations are ordered by (sort, name) using the sort order of §14.1;
-- each declaration's fields are ordered canonically;
-- comments are removed, whitespace is single-spaced, and line endings are
-  normalized to `\n`;
-- descriptor payloads (`integral=`, `id=`, paths) are preserved verbatim as raw
-  text — with one defined exception: the `measure=` key (§15.2) is the single
-  payload spelling tools read.
+- **Sort label.** Each declaration has a sort label `sortLabel`: `name` for
+  `globus` (`identity`), `kind`, `aspect`, `param`, `void`, `nest rule` (`nestRule`),
+  `edgekind` (`edgeKind`), and `locus`; edge kind `<kind>` for `edge`; `path=`
+  value for `host`; and target globus name for `crossref`.
+- **Sort order.** In a `.glob`, declarations are ordered by the tuple
+  `(sort rank per §14.1, sortLabel UTF-8 bytes, full canonical declaration line UTF-8 bytes)`
+  compared lexicographically with byte-lexicographic comparison on each byte
+  component. Because the full canonical line is the final component, no two
+  distinct canonical declaration lines tie on the full sort key, so sorting is
+  a total order on canonical lines and is permutation-invariant.
+- **`.loc` placement of `frame`.** A `.loc` canonical form consists of its
+  `frame <globus>` line as fixed first line followed by its single `locus`
+  canonical line (`frame` is not assigned a §14.1 sort-table position). A `.glob`
+  canonical form is its declarations sorted by the tuple above.
+- **Canonical field order and defaults.** Each declaration renders one line in
+  fixed canonical field order per form, omitting absent optional fields except
+  where a default is materialized:
+  - `globus`: `globus <name>` followed by ` version=<v>` when present;
+  - `kind`: `kind <name> combine=<law>` — `combine=` is always rendered
+    explicitly, with omitted `combine=` materialized as `combine=disjoint-union`
+    (the §15.2 default);
+  - `aspect`, `param`, `void`, `edgekind`: `<keyword> <name>`;
+  - `nest rule`: `nest rule <name> parent=<pk> child=<ck>`;
+  - `edge`: `edge <kind> from=<from> to=<to>`;
+  - `locus`: `locus <name>` followed by present fields in order `kind=`,
+    `aspect=`, `parent=`, `boundary=`, `integral=` omitting absent options, then
+    `dynamics` when non-empty;
+  - `host`: `host path=<path>` followed by optional ` id=<pin>`;
+  - `crossref`: `crossref <target> via=<via>`;
+  - `frame` (in `.loc`): `frame <globus>` on the fixed first line.
+- **Dynamics canonicalization.** Within each `dynamics` action, `key=value`
+  argument items are sorted by UTF-8 byte order and joined with `,`; action
+  items are rendered in parenthesized form `action(arg1,arg2)` (or `action()`
+  when empty) and sorted by their canonical action rendering UTF-8 byte order,
+  joined with a single space, preceded by ` dynamics `.
+- **Bytes and line endings.** Canonical bytes are UTF-8 without BOM, whitespace
+  is single-spaced, lines are joined by `\n` (`0x0A`, no extra trailing newline),
+  and comments are removed. Descriptor payloads (`integral=`, `id=`, paths) are
+  preserved verbatim as raw text — with one defined exception: the `measure=`
+  key (§15.2) is the single payload spelling tools read.
 
 Canonical form is a normalization of the parsed declaration tree — not a
 reformatting pass over the source — so two files carrying the same declarations
@@ -693,8 +735,12 @@ Content identity is the format's naming mechanism: references may pin it
 (`host path=… id=sha256:…`, §17.1), and a pinned reference whose target does
 not match is GLN-018. Pinning composes merkle-style: a world that pins all its
 hosts has a composite identity covering the composition; unpinned hosts leave
-identity file-local. Identities are stable under renaming, reordering, and
-reformatting — names are labels; identity is content.
+identity file-local. Content identity is invariant under declaration order, comments, formatting, and CRLF/LF line-ending normalization.
+Changing declaration content bytes — including renaming a declared name —
+changes canonical bytes and therefore changes content identity; identities
+are not renaming-invariant. Content-addressed `id=` pins bind content bytes
+rather than host file paths ("names are labels" describes external pins, not
+immunity of content bytes to name edits).
 
 ### 18.3 Deterministic resolution, composition, diagnostics
 

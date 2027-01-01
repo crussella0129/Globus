@@ -1,0 +1,13 @@
+uname=Linux 6.6.114.1-microsoft-standard-WSL2 x86_64 GNU/Linux
+lean=Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+lake=Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+=== CoreProbe.lean (WSL lean) ===
+coreprobe_exit=0
+=== ShaProbe.lean (WSL lean) ===
+"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+"248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
+true
+'ShaProbe.sha256Hex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShaProbe.sha256Bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+shaprobe_exit=0

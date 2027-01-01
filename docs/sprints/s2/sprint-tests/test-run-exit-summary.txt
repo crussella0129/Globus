@@ -1,0 +1,14 @@
+Tested implementation+test-code head SHA: 995a98d9b608ee291e41a1a483dd586468d6eb06994eb877db1febbdf73c21da
+Observed command exit codes (all runs executed locally on this machine at that head):
+
+1. bash scripts/verify-cross-os.sh (full default dual-OS mode)          -> exit 0 (WINDOWS phase then WSL phase both succeeded)
+2. bash scripts/verify-cross-os.sh --windows-only                       -> exit 0 (canonical log: windows-verification.log, WINDOWS_OK)
+3. inner --inside-wsl run (log written inside WSL bash, copied via cp)  -> exit 0 (canonical log: wsl-verification.log, WSL_OK)
+4. Independent bash 18-file CLI cross-check (Windows native binaries)  -> count=18 matches=18 mismatches=0 (cli-crosscheck-windows.md)
+5. check_t206_cli_smoke (4 CLI smoke checks, Windows native .exe paths) -> smoke1 exit=0 ok; smoke2 exit=1 GLN-003; smoke3 lean=2 rust=2; smoke4 exit 0/0 equal=true (cli-smoke-windows.log)
+6. Clean Linux `lean` CI job step simulation (isolated workspace steps) -> exit 0 (CI_SIM_ALL_STEPS_OK in ci-sim-linux.log)
+7. Clean Linux `rust` CI job simulation (no lean/.lake, no strict env)  -> exit 0 (RUST_ONLY_CI_SIM_OK in rust-only-ci-sim.log)
+
+Provenance note: every committed verification log above was written by a native OS bash shell to a single file
+description (WSL logs written inside Linux bash then copied via `wsl.exe -e cp`), avoiding `wsl.exe` Windows
+stdout/stderr pipe-multiplexing offset interleaving. Supplementary transcripts are committed files (not prose-only claims).

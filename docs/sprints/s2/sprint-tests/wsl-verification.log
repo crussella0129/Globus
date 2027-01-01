@@ -1,0 +1,176 @@
+== WSL filesystem ==
+Filesystem     Type  1K-blocks     Used Available Use% Mounted on
+/dev/sdd       ext4 1055762868 46445452 955613944   5% /
+== WSL Lean build, tests, axiom audit, leanchecker ==
+Build completed successfully (42 jobs).
+suite runCombineLawTests: passed
+suite runCanonicalTests: passed
+suite runSha256Tests: passed
+suite runChecksTests: passed
+all tests passed
+audited 913 Globus declarations: all axiom-clean (26 required theorems present)
+audit self-test passed
+== WSL direct audit without LEAN_PATH / elan on PATH ==
+audited 913 Globus declarations: all axiom-clean (26 required theorems present)
+audit self-test passed
+== WSL Rust tests + enforced Lean conformance ==
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running unittests src/lib.rs (target/debug/deps/globus-d5f2de7d1b523386)
+
+running 27 tests
+test gln::ast::tests::test_declared_name_covers_every_entity_form ... ok
+test gln::parse::tests::test_duplicate_locus_field_rejected ... ok
+test gln::parse::tests::test_parse_locus_full_fields_and_dynamics ... ok
+test gln::parse::tests::test_parse_malformed_returns_spanned_error ... ok
+test gln::parse::tests::test_parse_identity_block_minimal ... ok
+test gln::parse::tests::test_parse_preserves_declaration_order ... ok
+test gln::parse::tests::test_parse_trailing_comments_and_crlf ... ok
+test validate::edges::tests::test_bad_endpoint_rejected_gln006 ... ok
+test validate::edges::tests::test_both_from_and_to_violations_reported ... ok
+test validate::edges::tests::test_unknown_edge_kind_rejected_gln007 ... ok
+test validate::nesting::tests::test_cycle_rejected_gln005 ... ok
+test validate::edges::tests::test_valid_edge_set_passes ... ok
+test validate::nesting::tests::test_legal_nesting_pair_passes ... ok
+test validate::nesting::tests::test_nesting_violation_rejected_gln004 ... ok
+test validate::nesting::tests::test_self_parent_rejected_gln005 ... ok
+test validate::nesting::tests::test_undeclared_kind_pair_skipped_not_double_reported ... ok
+test validate::rules::tests::diagnostic_display_matches_spec_format ... ok
+test validate::rules::tests::registry_is_unique_and_complete ... ok
+test validate::tests::test_aspect_violation_rejected_gln008 ... ok
+test validate::tests::test_cross_globus_slot_rejected_gln010 ... ok
+test validate::tests::test_duplicate_entity_rejected_gln011 ... ok
+test validate::tests::test_duplicate_identity_rejected_gln002 ... ok
+test validate::tests::test_full_pipeline_valid_world_has_no_diagnostics ... ok
+test validate::tests::test_nest_rule_undeclared_kind_rejected_gln001 ... ok
+test validate::tests::test_undeclared_reference_rejected_gln001 ... ok
+test validate::tests::test_valid_minimal_file_has_no_diagnostics ... ok
+test validate::tests::test_unknown_type_of_type_rejected_gln003 ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/globus-aa3dfb66f30197fb)
+
+running 1 test
+test tests::usage_text_documents_exit_codes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/ci_workflow.rs (target/debug/deps/ci_workflow-1bef8cc518b02093)
+
+running 5 tests
+test test_ci_workflow_matrix_os_coverage ... ok
+test test_ci_workflow_origin_header ... ok
+test test_ci_workflow_manual_checkout_every_job ... ok
+test test_ci_workflow_runs_cargo_test ... ok
+test test_ci_workflow_lean_steps ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/deps/cli-62502ab4bc5baedf)
+
+running 2 tests
+test test_cli_reports_every_diagnostic_not_just_the_first ... ok
+test test_cli_validate_examples_and_fixtures ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/cross_platform_paths.rs (target/debug/deps/cross_platform_paths-4e1d8d05b45f13b5)
+
+running 3 tests
+test test_fixture_paths_no_case_collision_or_reserved_names ... ok
+test test_verify_script_lf_only ... ok
+test test_unix_gate_policy_recorded_in_book_readme ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fixture_suite.rs (target/debug/deps/fixture_suite-21b22db33bb5075c)
+
+running 2 tests
+test test_every_on_disk_fixture_is_mapped_by_the_suite ... ok
+test test_fixture_suite_all_rejected_with_rule_ids ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/golden_examples.rs (target/debug/deps/golden_examples-d8b4a33b3d970069)
+
+running 5 tests
+test test_golden_dungeon_topology_uses_declared_kinds ... ok
+test test_dungeon_dynamics_slots_parse_unevaluated ... ok
+test test_golden_earth_structure_matches_readme_scenario ... ok
+test test_golden_dungeon_validates_clean ... ok
+test test_golden_earth_validates_clean ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/lean_conformance.rs (target/debug/deps/lean_conformance-3cda62853421cbe7)
+
+running 6 tests
+test test_conformance_requires_lean_binary_when_env_set ... ok
+test test_conformance_expected_rule_sets ... ok
+test test_lean_cli_exit_and_output_contract ... ok
+test test_conformance_lf_crlf_content_identity_equal ... ok
+test test_conformance_corpus ... ok
+test test_lean_audit_cli_and_self_test ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.11s
+
+     Running tests/lean_package_layout.rs (target/debug/deps/lean_package_layout-fd9ee2eff8c9fdf0)
+
+running 3 tests
+test test_gitattributes_enforces_lf_for_scripts_and_lean ... ok
+test test_gitignore_ignores_lake_dir ... ok
+test test_lean_toolchain_pinned_lf ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/lean_traceability.rs (target/debug/deps/lean_traceability-e64d84768db1548f)
+
+running 4 tests
+test test_readme_rung4_column_and_ladder_text ... ok
+test test_traceability_covers_all_claims_and_rule_ids_once ... ok
+test test_readme_rung4_matches_traceability ... ok
+test test_traceability_cited_theorems_exist_in_lean_sources ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/spec_conformance.rs (target/debug/deps/spec_conformance-7aaa0e7f2cc598fa)
+
+running 2 tests
+test test_spec_records_format_rationale ... ok
+test test_spec_defines_required_primitives ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/spec_v02_canonical.rs (target/debug/deps/spec_v02_canonical-15ea76358c582274)
+
+running 5 tests
+test test_spec_host_path_cross_platform_rules ... ok
+test test_spec_canonical_total_tiebreak_and_labels ... ok
+test test_spec_canonical_frame_placement_rule ... ok
+test test_spec_v01_strings_still_intact ... ok
+test test_spec_identity_no_renaming_claim ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests globus
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running tests/lean_conformance.rs (target/debug/deps/lean_conformance-3cda62853421cbe7)
+
+running 6 tests
+test test_conformance_requires_lean_binary_when_env_set ... ok
+test test_conformance_expected_rule_sets ... ok
+test test_lean_cli_exit_and_output_contract ... ok
+test test_conformance_lf_crlf_content_identity_equal ... ok
+test test_conformance_corpus ... ok
+test test_lean_audit_cli_and_self_test ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.97s
+
+== WSL case-sensitivity probe on native filesystem ==
+case-sensitivity probe passed (case-distinct paths behave as Unix case-sensitive)
+WSL_OK

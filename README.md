@@ -17,9 +17,7 @@ goal) rather than implied.
   frame** — but the frame is **not derivable** from the loci alone, because indefinite
   ranges or discontinuities need not be found by the accessible network of loci. Truth is
   relative to a declared frame; derivation does not recover it. ([SPEC §13.3](SPEC.md))
-- **Gödelian — numbering.** Every world is assigned a number: its **content identity**, the
-  SHA-256 digest of its canonical form, invariant under renaming, reordering, and
-  reformatting. ([SPEC §18.2](SPEC.md)) Extending this numbering into full self-reference —
+- **Gödelian — numbering.** Every world is assigned a number: its **content identity**, the SHA-256 digest of its canonical form, invariant under declaration order, comments, formatting, and CRLF/LF line-ending normalization (changing declaration content bytes, including a declared name, changes identity). ([SPEC §18.2](SPEC.md)) Extending this numbering into full self-reference —
   worlds that quantify over their own declarations, and the self-knowledge questions that
   follow — is an **open goal**, not a current claim.
 
@@ -60,19 +58,21 @@ profile), extended by GLN-012…GLN-019 in v0.2 ([SPEC §10, §19](SPEC.md)):
 
 Each claim below is phrased so that it could be formalized; the status says exactly how far
 it is backed today. "Implemented" refers to the executable validator in this repository
-(the v0.1 profile).
+(the v0.1 profile). The rung-4 (Lean) column maps each row to machine-checked Lean
+artifacts or explicitly labeled open items, cross-indexed in the [Lean traceability
+map](docs/lean-traceability.md) and tracked by [INT-0004](docs/intents/INT-0004-lean-proof-essential.md).
 
-| # | Claim (formal shape) | Status |
-|---|----------------------|--------|
-| 1 | Stratification: classification is total, and kind- and aspect-references are declared. | Rule; **implemented** (GLN-003, GLN-008); v0.2 placement rule (GLN-019) **specified**. |
-| 2 | Closed world: the validator rejects every reference to an undeclared name. | Axiom of validation; **implemented** (GLN-001). |
-| 3 | Nesting legality is rule-gated; the containment relation is acyclic. | **Implemented** (GLN-004, GLN-005). |
-| 4 | Combination laws: `disjoint-union`, `additive-measure`, `topological-join` are commutative; `sequence` is not; a conflict (e.g., overlap under `disjoint-union`) is rejected. | **Specified** (GLN-015); commutativity holds by the set-union semantics; implementation pending. |
-| 5 | Evolution: guards are conjunctive, deterministic predicates over declared parameters; no implicit evaluation. | **Specified** (GLN-016); evaluation itself is deferred. |
-| 6 | Identity invariance: the canonical form is invariant under declaration order, formatting, and comments; identity = SHA-256 of the canonical form. | **Specified** (GLN-018); invariance is definitional; collision resistance is a standard cryptographic assumption. |
-| 7 | Determinism: every valid world denotes a deterministic generator over its declared evolution space. | **Specified as the v0.2 metaproperty**; execution pending ([INT-0003](docs/intents/INT-0003-gln-v0-2-implementation.md)). |
-| 8 | Satisfaction ≠ reconstruction: a world's frame is not derivable from its loci alone. | **Design statement** ([SPEC §13.3](SPEC.md)); formalization open. |
-| 9 | "Produces a logically and mathematically complete description of a world." | **Aspiration, not a claim.** No completeness theorem is asserted or proven; the near-term commitment is the verification ladder below. |
+| # | Claim (formal shape) | Status | Rung 4 (Lean) |
+|---|----------------------|--------|---------------|
+| 1 | Stratification: classification is total, and kind- and aspect-references are declared. | Rule; **implemented** (GLN-003, GLN-008); v0.2 placement rule (GLN-019) **specified**. | Theorems: [stratificationOk_sound, stratificationOk] — model kind-check soundness proved; Lean executable checker cross-checked against Rust v0.1 in conformance harness; v0.2 Rust placement check open under implementation intent. |
+| 2 | Closed world: the validator rejects every reference to an undeclared name. | Axiom of validation; **implemented** (GLN-001). | Theorems: [closedWorldOk_sound] — closed-world check soundness machine-proved in Lean model; Rust v0.1 implemented and conformance-verified; v0.2 cross-composition Rust check open. |
+| 3 | Nesting legality is rule-gated; the containment relation is acyclic. | **Implemented** (GLN-004, GLN-005). | Theorems: [checkAllAcyclic_sound, validateV01_no_gln005_acyclic] — acyclicity soundness machine-proved and tied to the Lean executable validator's cycle check; nesting legality modeled and conformance-checked; v0.2 Rust legality open. |
+| 4 | Combination laws: `disjoint-union`, `additive-measure`, `topological-join` are commutative; `sequence` is not; a conflict (e.g., overlap under `disjoint-union`) is rejected. | **Specified** (GLN-015); commutativity holds by the set-union semantics; implementation pending. | Theorems: [du_region_comm, am_comm, tj_region_comm, tj_links_comm, sequence_not_comm] — all three commutative laws and sequence non-commutativity machine-proved on the Lean model (plus legality lemmas); Rust v0.2 checker open under implementation intent. |
+| 5 | Evolution: guards are conjunctive, deterministic predicates over declared parameters; no implicit evaluation. | **Specified** (GLN-016); evaluation itself is deferred. | Theorems: [allGuards_conj, allGuards_order_invariant, paramRefsOk_sound] — guard conjunction, guard order invariance, and parameter reference soundness machine-proved; guard evaluation deferred (open). |
+| 6 | Identity invariance: the canonical form is invariant under declaration order, formatting, and comments; identity = SHA-256 of the canonical form. | **Specified** (GLN-018); invariance is definitional; collision resistance is a standard cryptographic assumption. | Theorems: [canonical_perm_invariant, contentIdentity_perm_invariant, parseAndCanonicalId_crlf_eq_lf] — order/presentation/CRLF-LF invariance and content identity invariance machine-proved; SHA-256 collision resistance remains a cryptographic assumption, not a theorem. |
+| 7 | Determinism: every valid world denotes a deterministic generator over its declared evolution space. | **Specified as the v0.2 metaproperty**; execution pending ([INT-0003](docs/intents/INT-0003-gln-v0-2-implementation.md)). | Theorems: [contentIdentity_perm_invariant] — canonical identity determinism proved and Lean checks are pure functions; full generator execution/replay over evolution tuples remains open (deferred under implementation intent). |
+| 8 | Satisfaction ≠ reconstruction: a world's frame is not derivable from its loci alone. | **Design statement** ([SPEC §13.3](SPEC.md)); formalization open. | Theorems: [tarski_frame_not_unique] — partial: frame non-uniqueness given identical loci (SPEC §13.3 non-uniqueness bullet) machine-proved; the general non-derivability phrasing remains a design statement. |
+| 9 | "Produces a logically and mathematically complete description of a world." | **Aspiration, not a claim.** No completeness theorem is asserted or proven; the near-term commitment is the verification ladder below. | Theorems: [] — open: no machine-checked completeness theorem exists or is claimed; completeness remains an explicit aspiration. |
 
 ## Verification ladder
 
@@ -83,13 +83,23 @@ it is backed today. "Implemented" refers to the executable validator in this rep
 3. **Executable checks** — the Rust validator (`globus validate`), its test suite, and the
    v0.2 conformance checklist ([SPEC §21](SPEC.md)); host CI runs on every push.
 4. **Machine-checked proofs — essential** ([INT-0004](docs/intents/INT-0004-lean-proof-essential.md)).
-   A **Lean 4** formalization of the core (stratification, combination laws, nesting,
-   canonical identity), with the proof build wired into CI; every claims-register row must
-   map to a machine-checked artifact or an explicitly labeled open item.
+   A **Lean 4** formalization (`lean/`, toolchain `v4.37.1`, pure core `Init`/`Std` without
+   Mathlib) of strata, declarations, combination laws, containment acyclicity, canonical
+   form, and SHA-256 content identity — with machine-checked theorem shortlist, pure SHA-256
+   verified against FIPS 180-4 vectors at runtime, executable axiom audit and `leanchecker`
+   kernel re-checks in CI, and a Lean↔Rust conformance harness on shared `.glob` fixtures
+   executed by CI and locally. Per-item rung-4 status is stated per row in the claims register
+   above and cross-indexed in [docs/lean-traceability.md](docs/lean-traceability.md).
 
-Current rungs: **v0.1 — rung 3** (implemented, tested, CI-green); **v0.2 — rung 2**
-(specified; its implementation is [INT-0003](docs/intents/INT-0003-gln-v0-2-implementation.md));
-**rung 4 — committed, not started** ([INT-0004](docs/intents/INT-0004-lean-proof-essential.md)).
+Current rungs: **v0.1 — rung 3** (implemented in Rust, tested, CI-green); **v0.2 — rung 2**
+(specified; its Rust implementation is pending [INT-0003](docs/intents/INT-0003-gln-v0-2-implementation.md));
+**rung 4 — core algebraic, canonical-identity, acyclicity, and closed-world/stratification
+proofs machine-checked on `v4.37.1`** (axiom-clean under `propext, Classical.choice, Quot.sound`,
+with per-claim open remainders explicitly labeled above and in `docs/lean-traceability.md`),
+**CI rung-4 build and proof tests wired for `ubuntu-latest` and `macos-latest`**, and **local
+verification on `Windows` native and `WSL2` Ubuntu ext4**; other Unix platforms (including
+BSD systems) are not CI-tested; v0.2 Rust validator realization remains pending INT-0003;
+row 9 completeness remains an unproven aspiration.
 
 ## Worked examples
 

@@ -139,3 +139,80 @@
 - **Completed:** 2026-12-31T21:30:33Z
 - **Files modified:** SPEC.md (verified unchanged by this pass)
 - **Commit:** `c180649a657e41a0ad5c01c39b2b0e19a32409b5f75c52d7c78e5ba25f97a18c`
+
+## T-201 (sprint 2)
+- **Description:** Scaffold lean/ Lake package, pinned v4.37.1 toolchain, LF .gitattributes, .gitignore, Types module, layout tests (plus generated lake-manifest.json)
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md), [INT-0005](../intents/INT-0005-unix-compatibility.md)
+- **Completed:** 2026-12-31T23:44:21Z
+- **Files modified:** lean/lean-toolchain, lean/lakefile.toml, lean/lake-manifest.json, lean/Globus.lean, lean/Globus/Types.lean, .gitignore, .gitattributes, tests/lean_package_layout.rs
+- **Commit:** `276c59edadc6c3eb20696479665162c15a7666a8815ad0a1ed9c20c515296637`
+
+## T-202 (sprint 2)
+- **Description:** Correct SPEC 17.1/18.1/18.2 canonical sort total tie-break, .loc frame placement, field/dynamics order, drop renaming invariance; align README bullet; add spec_v02_canonical tests
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md), [INT-0005](../intents/INT-0005-unix-compatibility.md)
+- **Completed:** 2026-12-31T23:45:09Z
+- **Files modified:** SPEC.md, README.md, tests/spec_v02_canonical.rs
+- **Commit:** `16fc5bcb14e97f67b5d6c178dea95f40481f4751c8873450843047bcc510ed95`
+
+## T-203 (sprint 2)
+- **Description:** Formalize combination laws with commutativity, legality (GLN-015), closed law set/default, and sequence non-commutativity proofs; add GlobusTest harness and combination suite
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md)
+- **Completed:** 2026-12-31T23:46:26Z
+- **Files modified:** lean/Globus/Combine.lean, lean/GlobusTest.lean, lean/Globus.lean, lean/lakefile.toml
+- **Commit:** `9bd331d788e3145288583a9d48a31d4df0297e696cc30037154d8b8ff01857c5`
+
+## T-204 (sprint 2)
+- **Description:** Formalize canonical form total key, pure SHA-256 content identity, permutation/presentation/EOL invariance proofs, naive-sort and renaming counterexamples, Sort and SHA-256 suites
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md), [INT-0005](../intents/INT-0005-unix-compatibility.md)
+- **Completed:** 2026-12-31T23:48:03Z
+- **Files modified:** lean/Globus/Sort.lean, lean/Globus/Sha256.lean, lean/Globus/Canonical.lean, lean/Globus.lean, lean/GlobusTest.lean
+- **Commit:** `873e1f5be8887029f8ad9034f272ed0d240f7b9622e9a6d78b56847d007cc4f4`
+
+## T-205 (sprint 2)
+- **Description:** Formalize v0.1 checks with soundness proofs: closed-world/strat/param/guards, bounded-walk GLN-005 acyclicity (checkAllAcyclic_sound + validateV01_no_gln005_acyclic + kernel cycle counterexamples), Tarski frame non-uniqueness, runChecksTests suite
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md)
+- **Completed:** 2026-12-31T23:51:57Z
+- **Files modified:** lean/Globus/Checks.lean, lean/Globus.lean, lean/GlobusTest.lean
+- **Commit:** `3cd8fa48bc6f224ad5d61af70185cac3d9f13ebda32ad8020d9e6c0f7688c910`
+
+## T-206 (sprint 2)
+- **Description:** Add v0.1 GLN byte parser with eolNormalize + parseAndCanonicalId_crlf_eq_lf theorem, globus-lean CLI (--identity supported), globus-lean-audit executable with initSearchPath and self-test, all 3 exes in defaultTargets, harness self-tests
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md)
+- **Completed:** 2026-12-31T23:54:53Z
+- **Files modified:** lean/Globus/Parse.lean, lean/Globus/Checks.lean, lean/GlobusCli.lean, lean/GlobusAudit.lean, lean/lakefile.toml, lean/Globus.lean, lean/GlobusTest.lean
+- **Commit:** `36dbda9b21e33c1f7a6a931b71707073e1cd75816d7dd26a9ace2df09ea4dab0`
+
+## T-207 (sprint 2)
+- **Description:** Add Lean-Rust conformance harness tests/lean_conformance.rs (single withBinaryGate gate, 18-file corpus rule-set parity, exact expected rule sets incl GLN-007, LF/CRLF identity equality, gate unit tests) + 11 new fixtures + robust resolveSysroot fallback
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md), [INT-0005](../intents/INT-0005-unix-compatibility.md)
+- **Completed:** 2026-12-31T23:57:45Z
+- **Files modified:** tests/lean_conformance.rs, tests/fixtures/lean/valid-full.glob, tests/fixtures/lean/gln001-parent-nonlocus.glob, tests/fixtures/lean/gln001-boundary-nonvoid.glob, tests/fixtures/lean/gln001-nestrule-kind.glob, tests/fixtures/lean/gln002-no-identity.glob, tests/fixtures/lean/gln003-missing-kind.glob, tests/fixtures/lean/gln004-nesting-pair.glob, tests/fixtures/lean/gln005-self-parent.glob, tests/fixtures/lean/gln007-undeclared-edge-kind.glob, tests/fixtures/lean/gln008-undeclared-aspect.glob, tests/fixtures/lean/gln011-duplicate-name.glob, lean/GlobusAudit.lean
+- **Commit:** `f7f952173f1e5dd9b49dc61f80fe24b2c755935118032da01faa5a1d58645385`
+
+## T-208 (sprint 2)
+- **Description:** Add docs/lean-traceability.md mapping all 9 README claim rows and GLN-001..019 to Lean theorems or labeled open items, SUMMARY nav link, and tests/lean_traceability.rs completeness/source checks
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md)
+- **Completed:** 2026-12-31T23:59:08Z
+- **Files modified:** docs/lean-traceability.md, docs/SUMMARY.md, tests/lean_traceability.rs
+- **Commit:** `87259c7c669665ebff704e72e6f640917afddfcd8aa552018fae31dbf0452c9f`
+
+## T-209 (sprint 2)
+- **Description:** Update README claims register with per-item Rung 4 (Lean) Theorems lists + traceability/INT-0004 links and verification ladder exact tested platforms (not CI-tested for BSD/other Unix); add T-209 tests (plus cargo fmt on traceability test file)
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md)
+- **Completed:** 2027-01-01T00:00:45Z
+- **Files modified:** README.md, tests/lean_traceability.rs
+- **Commit:** `7def222247f02f59bd1306d3945d334892a218fc13e81e2d0229e5e943ca2832`
+
+## T-210 (sprint 2)
+- **Description:** Add scripts/verify-cross-os.sh (native Windows + WSL native-ext4 rsync inner builds, audits, leanchecker, enforced conformance, case-sensitivity probe, LF-only, clean verify-cross-os run verified exit 0 on both OSes), cross_platform_paths tests, docs/README standing Unix gate
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md), [INT-0005](../intents/INT-0005-unix-compatibility.md)
+- **Completed:** 2027-01-01T00:03:12Z
+- **Files modified:** scripts/verify-cross-os.sh, tests/cross_platform_paths.rs, docs/README.md
+- **Commit:** `0c7b39067640adf5f79cfb0cd992753fa9f33d78346f52f04f829b766a9d57a1`
+
+## T-211 (sprint 2)
+- **Description:** Extend host CI with ubuntu-latest + macos-latest matrices for rust and lean jobs (manual SHA-256 checkout in every job, pinned arch-aware verified .zip toolchain via Python zipfile, leanchecker explicit modules, axiom audit + self-test, enforced GLOBUS_REQUIRE_LEAN=1 conformance); add CI guard tests
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md), [INT-0005](../intents/INT-0005-unix-compatibility.md)
+- **Completed:** 2027-01-01T00:10:44Z
+- **Files modified:** .github/workflows/sprint-loops-ci.yml, tests/ci_workflow.rs
+- **Commit:** `ad2d5c4d35e31e6070fff6336a10784fe849f4f8a3bb24d83abbb252982a282d`

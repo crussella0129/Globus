@@ -1,0 +1,9 @@
+globus valid-full
+kind room
+aspect play
+void threshold
+edgekind door
+nest rule room-in-room parent=room child=room
+locus hall kind=room aspect=play boundary=threshold integral=box(w=10ft)
+locus crypt kind=room aspect=play parent=hall boundary=threshold
+edge door from=hall to=crypt

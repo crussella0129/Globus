@@ -36,11 +36,12 @@ on:
 
 jobs:
   rust:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
-      # Manual checkout: actions/checkout@v4 cannot negotiate this repo's
-      # SHA-256 object format (see amendment notes above). Full clone +
-      # force-checkout of the event SHA is the proven-working shape.
       - name: Checkout (manual git, SHA-256 object DB workaround)
         env:
           TOKEN: ${{ github.token }}
@@ -54,6 +55,90 @@ jobs:
             sleep 10
           done
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || { echo "::error::could not check out $GITHUB_SHA"; exit 1; }
-      - run: cargo fmt --check
-      - run: cargo clippy --all-targets -- -D warnings
-      - run: cargo test --all
+      - run: "cargo fmt --check"
+      - run: "cargo clippy --all-targets -- -D warnings"
+      - run: "cargo test --all"
+
+  lean:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout (manual git, SHA-256 object DB workaround)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone -q "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" .
+          for attempt in 1 2 3 4 5; do
+            if git fetch -q origin "$GITHUB_SHA" && git checkout -q --force "$GITHUB_SHA"; then
+              break
+            fi
+            echo "::warning::checkout attempt $attempt failed (post-push replication lag?); retrying in 10s"
+            sleep 10
+          done
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || { echo "::error::could not check out $GITHUB_SHA"; exit 1; }
+
+      - name: Install pinned Lean 4.37.1 (SHA-256 verified official archive, arch-aware)
+        run: |
+          set -euo pipefail
+          SYS=$(uname -s)
+          ARCH=$(uname -m)
+          echo "Installing Lean for platform $SYS/$ARCH"
+          case "$SYS/$ARCH" in
+            Linux/x86_64)
+              asset="lean-4.37.1-linux.zip"
+              sha="989267d989e6fa830df3106dc5fccddc97abf63e3ad9e19e697f47df62e5094c"
+              ;;
+            Darwin/arm64|Darwin/aarch64)
+              asset="lean-4.37.1-darwin_aarch64.zip"
+              sha="9a8b6e4ada5a92736a48dbb841fe7ce8a87a716adaa1b55cf84734e6c73f409d"
+              ;;
+            Darwin/x86_64)
+              asset="lean-4.37.1-darwin.zip"
+              sha="eca187bcedcdd372d6c675cda394c6005b36194c7bcc3e4ecd5799b308e7f156"
+              ;;
+            *)
+              echo "Unsupported platform: $SYS/$ARCH" >&2
+              exit 1
+              ;;
+          esac
+          archive="$RUNNER_TEMP/$asset"
+          curl -sSfL "https://github.com/leanprover/lean4/releases/download/v4.37.1/$asset" -o "$archive"
+          PY=$(command -v python3 || command -v python)
+          "$PY" - "$archive" "$sha" "$RUNNER_TEMP/lean-tc" <<'PYEOF'
+          import hashlib, os, sys, zipfile
+          archive_path, want_sha, out_dir = sys.argv[1], sys.argv[2], sys.argv[3]
+          with open(archive_path, "rb") as f:
+              data = f.read()
+          got = hashlib.sha256(data).hexdigest()
+          if got != want_sha:
+              raise SystemExit(f"SHA-256 mismatch for {archive_path}: got {got}, expected {want_sha}")
+          os.makedirs(out_dir, exist_ok=True)
+          with zipfile.ZipFile(archive_path) as zf:
+              zf.extractall(out_dir)
+              for info in zf.infolist():
+                  mode = (info.external_attr >> 16) & 0o777
+                  target = os.path.join(out_dir, info.filename)
+                  if mode and os.path.exists(target):
+                      os.chmod(target, mode)
+          PYEOF
+          TC_DIR=""
+          for d in "$RUNNER_TEMP/lean-tc"/*; do
+            if [ -d "$d" ]; then TC_DIR="$d"; break; fi
+          done
+          test -n "$TC_DIR" || { echo "no toolchain directory extracted" >&2; exit 1; }
+          chmod +x "$TC_DIR/bin/"* 2>/dev/null || true
+          export PATH="$TC_DIR/bin:$PATH"
+          lean --version
+          lake --version
+          echo "$TC_DIR/bin" >> "$GITHUB_PATH"
+
+      - run: "cd lean && lake build"
+      - run: "cd lean && lake exe globus-lean-tests"
+      - run: "cd lean && lake exe globus-lean-audit"
+      - run: "cd lean && lake exe globus-lean-audit --self-test"
+      - run: "cd lean && lake env leanchecker Globus Globus.Types Globus.Combine Globus.Sort Globus.Sha256 Globus.Canonical Globus.Checks Globus.Parse"
+      - run: "cargo build"
+      - run: "GLOBUS_REQUIRE_LEAN=1 cargo test --test lean_conformance --test lean_traceability"

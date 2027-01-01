@@ -6,3 +6,6 @@
 *.tmp
 /guards-report.ndjson
 # <<< sprint-loops <<<
+
+# Lake build artifacts for the Lean formalization
+lean/.lake/

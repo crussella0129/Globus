@@ -3,7 +3,7 @@
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0005
 - **State:** active
-- **Work evidence:** [Sprint 2 build plan (T-201, T-202, T-204, T-207, T-210, T-211)](../sprints/s2/sprint-plans/build-plan.md)
+- **Work evidence:** [Sprint 2 build plan (T-201, T-202, T-204, T-207, T-210, T-211)](../sprints/s2/sprint-plans/build-plan.md), [T-212 carry-forward backlog](../work/tasks.md)
 - **Completion evidence:** none
 - **Code evidence:** [verify-cross-os.sh](../../scripts/verify-cross-os.sh), [cross_platform_paths.rs](../../tests/cross_platform_paths.rs)
 - **Test evidence:** [Sprint 2 test report](../sprints/s2/sprint-tests/test-report.md)

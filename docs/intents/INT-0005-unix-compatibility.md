@@ -5,9 +5,9 @@
 - **State:** active
 - **Work evidence:** [Sprint 2 build plan (T-201, T-202, T-204, T-207, T-210, T-211)](../sprints/s2/sprint-plans/build-plan.md)
 - **Completion evidence:** none
-- **Code evidence:** none
-- **Test evidence:** none
-- **Documentation evidence:** none
+- **Code evidence:** [verify-cross-os.sh](../../scripts/verify-cross-os.sh), [cross_platform_paths.rs](../../tests/cross_platform_paths.rs)
+- **Test evidence:** [Sprint 2 test report](../sprints/s2/sprint-tests/test-report.md)
+- **Documentation evidence:** [Standing Unix gate in Book README](../README.md), [SPEC.md §17.1 path rules](../../SPEC.md)
 
 ## Intent
 

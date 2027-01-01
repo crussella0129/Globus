@@ -5,9 +5,9 @@
 - **State:** active
 - **Work evidence:** [Sprint 2 build plan (T-201–T-211)](../sprints/s2/sprint-plans/build-plan.md)
 - **Completion evidence:** none
-- **Code evidence:** none
-- **Test evidence:** none
-- **Documentation evidence:** none
+- **Code evidence:** [Globus/Combine.lean](../../lean/Globus/Combine.lean), [Globus/Canonical.lean](../../lean/Globus/Canonical.lean), [Globus/Checks.lean](../../lean/Globus/Checks.lean), [Globus/Parse.lean](../../lean/Globus/Parse.lean)
+- **Test evidence:** [Sprint 2 test report](../sprints/s2/sprint-tests/test-report.md)
+- **Documentation evidence:** [Lean traceability map](../lean-traceability.md), [SPEC.md §18 (corrected)](../../SPEC.md)
 
 ## Intent
 

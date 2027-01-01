@@ -208,4 +208,4 @@
 - **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md), [INT-0005](../intents/INT-0005-unix-compatibility.md)
 - **Completed:** 2027-01-01T00:03:12Z
 - **Files modified:** scripts/verify-cross-os.sh, tests/cross_platform_paths.rs, docs/README.md
-- **Commit:** PENDING
+- **Commit:** `0c7b39067640adf5f79cfb0cd992753fa9f33d78346f52f04f829b766a9d57a1`

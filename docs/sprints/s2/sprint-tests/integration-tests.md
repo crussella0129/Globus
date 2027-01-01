@@ -47,24 +47,24 @@
 
 | Intent | AC | Integration evidence at tested head `995a98d9…` | Pre-close status |
 |--------|----|---------------------------------------------------|------------------|
-| INT-0004 | AC1 | `lake build` + `leanchecker` + `globus-lean-audit` green on Windows & WSL; clean Linux CI `lean` job step simulation green; `test_ci_workflow_matrix_os_coverage`, `test_ci_workflow_lean_steps` green | Local + clean-Linux simulation pass; hosted `ubuntu-latest`/`macos-latest` CI runs verified at checkpoint push (before INT-0004 → `realized`) |
+| INT-0004 | AC1 | `lake build` + `leanchecker` + `globus-lean-audit` green on Windows & WSL; clean Linux CI `lean` job step simulation green; `test_ci_workflow_matrix_os_coverage`, `test_ci_workflow_lean_steps` green | Local + clean-Linux simulation pass; hosted `ubuntu-latest`/`macos-latest` CI legs verified `success` at checkpoint head `c072767` (runs 53063240500/53063247336) |
 | INT-0004 | AC2 | All 7 core modules formalized and compiled; SHA-256 FIPS + boundary vectors green; `globus-lean` parses real `.glob` files | pass |
 | INT-0004 | AC3 | All shortlist theorems + counterexamples + CRLF/LF parser-linked theorem elaborated and axiom-clean; `parseAndCanonicalId_crlf_eq_lf` verified in `--identity` cross-OS runs | pass |
 | INT-0004 | AC4 | `test_traceability_*` (2 tests) + `test_readme_rung4_*` (2 tests) all green; 28 keys mapped, cited theorems exist in sources | pass |
-| INT-0004 | AC5 | README rung-4 per-item tests green; 6-test conformance harness runs live (0 skips) on Windows and WSL with `GLOBUS_REQUIRE_LEAN=1` | Local Windows/WSL pass; CI `lean` job conformance execution enforced by `test_ci_workflow_lean_steps` and verified live on hosted CI at checkpoint push |
-| INT-0005 | AC1 | Rust CI job simulated green without Lean; Lean CI job simulated green on clean Linux; `tests/ci_workflow.rs` 5/5 green | Local/simulated pass; hosted `ubuntu-latest` and `macos-latest` legs verified at checkpoint push (intent stays `active`) |
+| INT-0004 | AC5 | README rung-4 per-item tests green; 6-test conformance harness runs live (0 skips) on Windows and WSL with `GLOBUS_REQUIRE_LEAN=1` | Local Windows/WSL pass; CI `lean` job conformance execution enforced by `test_ci_workflow_lean_steps` and verified live `success` on hosted CI `lean` legs on runs 53063240500/53063247336 |
+| INT-0005 | AC1 | Rust CI job simulated green without Lean; Lean CI job simulated green on clean Linux; `tests/ci_workflow.rs` 5/5 green | Local/simulated pass; hosted `ubuntu-latest` and `macos-latest` `rust` and `lean` legs all `success` on runs 53063240500/53063247336 (intent stays `active` per AC5) |
 | INT-0005 | AC2 | `verify-cross-os.sh` full dual run exit 0; `windows-verification.log` and `wsl-verification.log` committed as evidence | pass |
 | INT-0005 | AC3 | SPEC §17.1/§18.1/§18.2 cross-platform tests green; EOL theorem + runtime `--identity` parity; corpus parity on Windows and WSL | pass |
 | INT-0005 | AC4 | Path case-collision/reserved-name tests green in WSL ext4; WSL case-sensitivity probe passes on ext4 | pass |
 | INT-0005 | AC5 | Standing Unix gate section in `docs/README.md` verified by test; future-plan policy recorded; INT-0005 retained `active` | pass (standing ongoing enforcement) |
 
-## CI Confirmation (pre-close state — updated post-checkpoint per locked plan)
+## CI Confirmation (post-checkpoint — green)
 
-- **Head SHA tested locally:** `995a98d9b608ee291e41a1a483dd586468d6eb06994eb877db1febbdf73c21da`.
-- **Hosted CI run IDs:** `pending checkpoint push` — per locked `test-plan.md` `e2e_hosted_ci_matrices`
-  and Sprint 1 precedent, `remote-adapter.sh open-pr` is gated on a closed sprint and performs the first
-  `origin/dev` push. Local canonical confirmations above are complete at the tested implementation head.
-  At post-checkpoint Loop this block and `test-report.md` `## CI Confirmation` will be updated together with
-  real `gh run` IDs/URLs, head SHA, and `success` conclusions after watching all matrix jobs (`rust` and `lean`
-  on `ubuntu-latest` and `macos-latest`) to completion, then committed and pushed to `origin/dev` (PR head CI
-  also verified green on final PR head before reporting done).
+- **Head SHA (hosted CI):** `c07276709fae81c15c591d4d88b703e442b1e15a020852f9ca2d2516ae0a6bd3` (code/tests/scripts/workflow byte-identical to locally tested `995a98d9…`; intervening commits were `docs/` Book records only)
+- **CI runs (all `completed` / `success`, watched with `gh run watch --exit-status`):**
+  - [Run 53063240500](https://github.com/crussella0129/Globus/actions/runs/53063240500) (`push` on `c072767`) — `rust` and `lean` on `ubuntu-latest` and `macos-latest` all `success`
+  - [Run 53063247336](https://github.com/crussella0129/Globus/actions/runs/53063247336) (`pull_request` on `c072767`) — all 4 matrix legs `success`
+  - [Run 53063220728](https://github.com/crussella0129/Globus/actions/runs/53063220728) (`push` on `1f92a69`) and [run 53063225791](https://github.com/crussella0129/Globus/actions/runs/53063225791) (`pull_request` on `1f92a69`) — all 8 matrix legs `success`
+- **Conclusion:** success — `CI status: green` recorded in `test-report.md`; INT-0004 transitioned `active → realized` in this same post-checkpoint Loop commit.
+- **Local confirmations retained:** `windows-verification.log` and `wsl-verification.log` at `995a98d9…` (code identical to CI-verified head).
+

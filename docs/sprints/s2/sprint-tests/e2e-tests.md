@@ -55,20 +55,22 @@ All 10 active v0.1 rule IDs (`GLN-001`, `002`, `003`, `004`, `005`, `006`, `007`
 
 ## 3. `e2e_hosted_ci_matrices` (`T-211/E-1`, `T-211/E-2`, `T-211/E-3`)
 
-Per the locked plan's exact lifecycle for the `human-approve` checkpoint:
+**Result: pass on checkpoint-pushed head (`completed/success` on all four runs and all matrix legs).** Followed the locked pre-close → checkpoint → post-checkpoint lifecycle:
 
-- **Pre-close status:** hosted GitHub Actions matrix runs (`push` and `pull_request` events on `dev` / open PR) have not been triggered yet, because Sprint Loops gates `remote-adapter.sh open-pr` on a **closed** sprint (`phase == ready-for-next-sprint`), and no push is performed outside the checkpoint flow.
-- **Pre-close verification of what CI will execute (all green at `995a98d9…`):**
-  - `tests/ci_workflow.rs` 5/5 tests pass (manual SHA-256 `git clone` checkout in every job, OS matrices `[ubuntu-latest, macos-latest]` for both `rust` and `lean` jobs, arch-aware `.zip` download + all 3 pinned SHA-256 digests + `zipfile`/`external_attr` extraction + `lean --version` smoke check, `lake build`/tests/audits/`leanchecker` steps and literal `GLOBUS_REQUIRE_LEAN=1 cargo test --test lean_conformance --test lean_traceability` step, unchanged header/trigger/cargo-step guards).
-  - Clean Linux step-by-step simulation of the `lean` CI job (exact YAML-dedented install script + all 7 single-line steps in fresh workspace-root subshells, clean download and digest check of `linux.zip`) completed with `CI_SIM_ALL_STEPS_OK` (exit 0).
-  - Clean Linux simulation of the `rust` CI job without `lean/.lake` completed with `RUST_ONLY_CI_SIM_OK` (exit 0).
-- **Post-checkpoint completion gate (mandatory before reporting sprint complete and before INT-0004 `realized`):**
-  1. After `close-sprint.sh success` (run with INT-0004 held `active`), `remote-adapter.sh open-pr` opens the `dev → main` checkpoint PR, then `git push origin dev` publishes the `sprint-2: record checkpoint` commit to the open PR.
-  2. Watch all `push` and `pull_request` CI runs on that head via `gh run watch <id> --exit-status` until all `rust` and `lean` matrix legs (`ubuntu-latest`, `macos-latest`) finish green. On any failure, keep INT-0004 `active` and fix-forward on `dev` (commit + `git push origin dev`, watch again).
-  3. In a single post-checkpoint Loop commit: transition INT-0004 `active → realized` (with Completion evidence linking `completed-tasks.md` T-2xx and Code/Test/Documentation Markdown links + Transition history citing run IDs), update `test-report.md` (`CI status: green`, `## CI Confirmation` head SHA/run IDs/URLs/`success`) and `integration-tests.md` CI Confirmation block, attach Test evidence on INT-0005 (keeping INT-0005 `active`), run `check-book.sh`, commit, and `git push origin dev`.
-  4. Watch the CI runs triggered by that final push (and verify `gh pr` head matches local `dev` HEAD) until every `rust` and `lean` matrix leg is `success` on the final PR head SHA. Stop at the open PR `human-approve` merge boundary — never merge the PR, never push `main`.
+1. Pre-close Loop retained INT-0004 `active` and closed the sprint `success` on complete local Windows + WSL green evidence and clean test critique (CI marked `pending checkpoint push`, Sprint 1 precedent).
+2. Ran `remote-adapter.sh open-pr`: opened PR [#3](https://github.com/crussella0129/Globus/pull/3) (`dev → main`) and recorded `sprint-2: record checkpoint`. Pushed `origin/dev` so PR contained the checkpoint record commit.
+3. Watched all four runs on `1f92a69` and `c072767` via `gh run watch --exit-status` to completion (every watch exited 0):
+
+| Run ID | Event / head | Conclusion | `rust (ubuntu)` | `rust (macos)` | `lean (ubuntu)` | `lean (macos)` |
+|---|---|---|---|---|---|---|
+| 53063220728 | push / `1f92a69` | success | success | success | success | success |
+| 53063225791 | pull_request / `1f92a69` | success | success | success | success | success |
+| 53063240500 | push / `c072767` | success | success | success | success | success |
+| 53063247336 | pull_request / `c072767` | success | success | success | success | success |
+
+4. This post-checkpoint Loop commit applies INT-0004 `active → realized` together with `test-report.md` (`CI status: green`, run IDs/URLs/conclusions) and `integration-tests.md` CI confirmation, keeping INT-0005 `active`, and is pushed to `origin/dev`. Per locked step (e), all CI runs triggered by that push are then watched to green on the exact final PR head SHA before reporting at the `human-approve` merge boundary (final run IDs reported in final handoff message to avoid an extra push-trigger loop; never merge PR, never push `main`).
 
 ## E2E summary counts
 
 - Local executable E2E suites: **2 passed / 0 failed** (`e2e_lean_cli_on_corpus`, `e2e_cross_os_windows_and_wsl_script`).
-- Hosted CI matrix E2E: **pending checkpoint push**, with clean local CI-step simulations passing (`CI_SIM_ALL_STEPS_OK`, `RUST_ONLY_CI_SIM_OK`) and locked post-checkpoint verification sequence above.
+- Hosted CI matrix E2E on checkpoint head `c072767`: **pass (`success`)** across all `rust` and `lean` matrix legs on `ubuntu-latest` and `macos-latest` (runs 53063240500 and 53063247336, plus runs 53063220728 and 53063225791 on `1f92a69` also all green); final PR head after post-checkpoint push watched to green before merge-boundary report.

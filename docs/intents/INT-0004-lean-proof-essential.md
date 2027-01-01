@@ -2,9 +2,9 @@
 
 <!-- sprint-loop-intent-v2 -->
 - **Intent ID:** INT-0004
-- **State:** active
+- **State:** realized
 - **Work evidence:** [Sprint 2 build plan (T-201–T-211)](../sprints/s2/sprint-plans/build-plan.md)
-- **Completion evidence:** none
+- **Completion evidence:** [T-201 completion log](../work/completed-tasks.md#t-201-sprint-2)
 - **Code evidence:** [Globus/Combine.lean](../../lean/Globus/Combine.lean), [Globus/Canonical.lean](../../lean/Globus/Canonical.lean), [Globus/Checks.lean](../../lean/Globus/Checks.lean), [Globus/Parse.lean](../../lean/Globus/Parse.lean)
 - **Test evidence:** [Sprint 2 test report](../sprints/s2/sprint-tests/test-report.md)
 - **Documentation evidence:** [Lean traceability map](../lean-traceability.md), [SPEC.md §18 (corrected)](../../SPEC.md)
@@ -150,3 +150,15 @@ an aspiration to mention, but a committed rung the repository's lifecycle must r
   `Lean.collectAxioms` are module-private, so audit executable uses public
   `Lean.collectAxioms` in `StateT Lean.Environment IO` (verified on 4.37.1). Also verified on a compiled `lean_exe` in WSL: `main` must call `Lean.initSearchPath (← Lean.findSysroot) [(← IO.appDir).parent.get! / "lib" / "lean"]` first (compiled executables do not initialize search paths like `lean_main` does, and deriving package `lib/lean` from `IO.appDir` makes direct non-`lake` invocation work without `LEAN_PATH`), and `importModules` uses default `loadExts := false` (see `docs/sprints/s2/sprint-research/compiled-audit-recipe.md`).
 - 2026-12-31: `planned` → `active`; Sprint 2 Build phase began executing T-201–T-211; Work evidence retained.
+- 2026-12-31: `active` → `realized` (post-checkpoint Loop): all five acceptance criteria (AC1–AC5)
+  verified on the locked criterion of AC4 (every README claim row and GLN-001…019 mapped to a
+  machine-checked Lean artifact/theorem or explicitly labeled open item; row 9 remains labeled
+  aspiration) and AC5 (per-item README rung 4 + Lean↔Rust conformance harness executed in CI and
+  locally). Local Windows native and WSL2 ext4 suites green at `995a98d` (65 Rust tests per `cargo
+  test --all` + 6 strict conformance per OS, 0 skips; 913-decl axiom audit clean; `leanchecker` green).
+  Hosted CI green at checkpoint head `c07276709f` (code/tests/workflow identical to `995a98d`):
+  runs [53063240500](https://github.com/crussella0129/Globus/actions/runs/53063240500) (push) and
+  [53063247336](https://github.com/crussella0129/Globus/actions/runs/53063247336) (pull_request) — all
+  `rust` and `lean` jobs on `ubuntu-latest` and `macos-latest` `success` (also runs 53063220728 and
+  53063225791 on `1f92a69` all `success`). INT-0005 remains `active` separately per its AC5.
+

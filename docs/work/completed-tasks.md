@@ -209,3 +209,10 @@
 - **Completed:** 2027-01-01T00:03:12Z
 - **Files modified:** scripts/verify-cross-os.sh, tests/cross_platform_paths.rs, docs/README.md
 - **Commit:** `0c7b39067640adf5f79cfb0cd992753fa9f33d78346f52f04f829b766a9d57a1`
+
+## T-211 (sprint 2)
+- **Description:** Extend host CI with ubuntu-latest + macos-latest matrices for rust and lean jobs (manual SHA-256 checkout in every job, pinned arch-aware verified .zip toolchain via Python zipfile, leanchecker explicit modules, axiom audit + self-test, enforced GLOBUS_REQUIRE_LEAN=1 conformance); add CI guard tests
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md), [INT-0005](../intents/INT-0005-unix-compatibility.md)
+- **Completed:** 2027-01-01T00:10:44Z
+- **Files modified:** .github/workflows/sprint-loops-ci.yml, tests/ci_workflow.rs
+- **Commit:** PENDING

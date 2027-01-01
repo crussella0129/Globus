@@ -79,3 +79,159 @@ fn test_ci_workflow_origin_header() {
         "workflow header must document the delete-is-permanent opt-out semantics"
     );
 }
+
+/// Split `jobs:` body into `(job_id, body_text)` pairs at two-space-indent job-ID keys (`  rust:`, `  lean:`).
+fn job_bodies(wf: &str) -> Vec<(String, String)> {
+    let jobs_idx = wf.find("\njobs:\n").expect("workflow has jobs: block") + 1;
+    let jobs_text = &wf[jobs_idx..];
+    let mut headers: Vec<(usize, String)> = Vec::new();
+    let mut offset = 0usize;
+    for line in jobs_text.split_inclusive('\n') {
+        let trimmed_end = line.trim_end_matches(['\r', '\n']);
+        if trimmed_end.starts_with("  ")
+            && !trimmed_end.starts_with("   ")
+            && trimmed_end.ends_with(':')
+            && !trimmed_end.trim_start().starts_with('#')
+        {
+            let name = trimmed_end[2..trimmed_end.len() - 1].trim().to_string();
+            if !name.is_empty() && name != "jobs" {
+                headers.push((offset, name));
+            }
+        }
+        offset += line.len();
+    }
+    let mut out = Vec::new();
+    for i in 0..headers.len() {
+        let start = headers[i].0;
+        let end = if i + 1 < headers.len() {
+            headers[i + 1].0
+        } else {
+            jobs_text.len()
+        };
+        out.push((headers[i].1.clone(), jobs_text[start..end].to_string()));
+    }
+    out
+}
+
+fn run_step_lines(body: &str) -> Vec<String> {
+    body.lines()
+        .map(str::trim_start)
+        .filter(|l| l.starts_with("- run:"))
+        .map(str::to_string)
+        .collect()
+}
+
+#[test]
+fn test_ci_workflow_matrix_os_coverage() {
+    let wf = workflow_text();
+    let bodies = job_bodies(&wf);
+    for job in ["rust", "lean"] {
+        let found: Vec<&String> = bodies
+            .iter()
+            .filter(|(name, _)| name == job)
+            .map(|(_, body)| body)
+            .collect();
+        assert_eq!(found.len(), 1, "expected exactly one `{job}` job block");
+        let body = found[0];
+        for needle in [
+            "matrix:",
+            "ubuntu-latest",
+            "macos-latest",
+            "os: [ubuntu-latest, macos-latest]",
+        ] {
+            assert!(
+                body.contains(needle),
+                "`{job}` job missing matrix element {needle:?}"
+            );
+        }
+    }
+}
+
+#[test]
+fn test_ci_workflow_lean_steps() {
+    let wf = workflow_text();
+    let bodies = job_bodies(&wf);
+    let lean_body = &bodies
+        .iter()
+        .find(|(name, _)| name == "lean")
+        .expect("lean job must exist")
+        .1;
+
+    assert!(
+        lean_body.contains("git clone -q"),
+        "lean job uses manual git clone"
+    );
+    assert!(
+        !lean_body.contains("uses: actions/checkout"),
+        "lean job must not use actions/checkout action (SHA-256 object DB)"
+    );
+    assert!(
+        !lean_body.contains("leanprover/lean-action"),
+        "lean job must not depend on lean-action toolchain install path"
+    );
+
+    for needle in [
+        "lean-4.37.1-",
+        ".zip",
+        "lean-4.37.1-linux.zip",
+        "lean-4.37.1-darwin_aarch64.zip",
+        "lean-4.37.1-darwin.zip",
+        "uname -m",
+        "zipfile",
+        "external_attr",
+        "989267d989e6fa830df3106dc5fccddc97abf63e3ad9e19e697f47df62e5094c",
+        "9a8b6e4ada5a92736a48dbb841fe7ce8a87a716adaa1b55cf84734e6c73f409d",
+        "eca187bcedcdd372d6c675cda394c6005b36194c7bcc3e4ecd5799b308e7f156",
+        "lean --version",
+        "lake --version",
+    ] {
+        assert!(lean_body.contains(needle), "lean job missing {needle:?}");
+    }
+
+    let runs = run_step_lines(lean_body);
+    for required in [
+        "lake build",
+        "globus-lean-tests",
+        "globus-lean-audit",
+        "leanchecker",
+        "GLOBUS_REQUIRE_LEAN=1 cargo test --test lean_conformance --test lean_traceability",
+    ] {
+        assert!(
+            runs.iter().any(|step| step.contains(required)),
+            "lean job must have a `- run:` step containing {required:?}; got {runs:?}"
+        );
+    }
+    // Ensure leanchecker invocation names the explicit `Globus` module (no-arg leanchecker is broken).
+    assert!(
+        runs.iter()
+            .any(|s| s.contains("leanchecker") && s.contains("Globus")),
+        "leanchecker must be invoked with explicit Globus module list"
+    );
+}
+
+#[test]
+fn test_ci_workflow_manual_checkout_every_job() {
+    let wf = workflow_text();
+    assert!(
+        !wf.contains("uses: actions/checkout") && !wf.contains("uses: actions/checkout@"),
+        "workflow must never use actions/checkout"
+    );
+    let bodies = job_bodies(&wf);
+    assert!(
+        bodies.len() >= 2,
+        "expected at least rust and lean jobs, got {}",
+        bodies.len()
+    );
+    for (name, body) in bodies {
+        for needle in [
+            "git clone -q",
+            "git checkout -q --force \"$GITHUB_SHA\"",
+            "test \"$(git rev-parse HEAD)\" = \"$GITHUB_SHA\"",
+        ] {
+            assert!(
+                body.contains(needle),
+                "job `{name}` missing required manual checkout step element {needle:?}"
+            );
+        }
+    }
+}

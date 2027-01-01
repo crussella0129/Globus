@@ -1,0 +1,5 @@
+check_t206_cli_smoke transcript at HEAD 995a98d9b608ee291e41a1a483dd586468d6eb06994eb877db1febbdf73c21da
+smoke1 earth: exit=0 out=ok
+smoke2 missing-kind: exit=1 stderr=GLN-003
+smoke3 syntax: lean-exit=2 rust-exit=2
+smoke4 EOL identity: lf-exit=0 crlf-exit=0 lf-id=sha256:8d30842dcf52499f9b40079fd791fbed1508756a44966e1b3def9dc54b8d70aa crlf-id=sha256:8d30842dcf52499f9b40079fd791fbed1508756a44966e1b3def9dc54b8d70aa equal=true

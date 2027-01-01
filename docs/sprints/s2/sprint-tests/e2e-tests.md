@@ -1,7 +1,7 @@
 # Sprint 2 End-to-End Test Results
 
 - **Status:** possible (implemented and run end-to-end locally on Windows and WSL ext4; hosted GitHub matrix E2E runs at the sprint checkpoint push and is verified post-checkpoint per locked plan).
-- **Tested implementation head SHA:** `647b7828ef0e0882b928b1102c62b8f84eb0808a8d545ed6f485fbf842e332d5`.
+- **Tested implementation head SHA:** `995a98d9b608ee291e41a1a483dd586468d6eb06994eb877db1febbdf73c21da`.
 
 ## 1. `e2e_lean_cli_on_corpus` (`T-206/E-4`, `T-207/E-1`)
 
@@ -14,7 +14,7 @@ Two independent end-to-end layers were executed, both real separate-process CLI 
 - Includes `test_conformance_corpus` (asserts 18 corpus files and compares per-file exit codes and rule-ID sets between `globus validate` and `globus-lean`), `test_lean_cli_exit_and_output_contract` (exit 0 `ok`, exit 1 `GLN-003`, exit 2 parse error), `test_conformance_lf_crlf_content_identity_equal` (equal `sha256:` outputs on LF vs CRLF files), and `test_lean_audit_cli_and_self_test` (compiled audit executable and `--self-test` exit 0).
 
 ### Layer B — Independent bash cross-check (no Rust test harness in the loop)
-Bash loop invoked `lean/.lake/build/bin/globus-lean.exe` and `target/debug/globus.exe validate` directly as subprocesses on all 18 corpus files on Windows, extracting `GLN-nnn` codes from stderr with `grep -oE`/`sort -u`. Result: **18 files checked, 18 matches (`count=18 matches=18`), 0 mismatches**.
+Bash loop invoked `lean/.lake/build/bin/globus-lean.exe` and `target/debug/globus.exe validate` directly as subprocesses on all 18 corpus files on Windows, extracting `GLN-nnn` codes from stderr with `grep -oE`/`sort -u`. Result: **18 files checked, 18 matches (`count=18 matches=18`), 0 mismatches** — **committed transcript `cli-crosscheck-windows.md`** (contains identical table and `Summary: count=18 matches=18 mismatches=0`).
 
 | # | Corpus file | Rust exit | Lean exit | Rule-ID set (shared) | Match |
 |---|-------------|-----------|-----------|----------------------|-------|
@@ -39,7 +39,7 @@ Bash loop invoked `lean/.lake/build/bin/globus-lean.exe` and `target/debug/globu
 
 All 10 active v0.1 rule IDs (`GLN-001`, `002`, `003`, `004`, `005`, `006`, `007`, `008`, `010`, `011`) appear in the corpus and agree exactly between the independent Lean parser/checker binary and the Rust validator.
 
-### Direct CLI smoke checks at T-206 (`check_t206_cli_smoke`, re-confirmed at tested head)
+### Direct CLI smoke checks at T-206 (`check_t206_cli_smoke`, committed transcript `cli-smoke-windows.log` at tested head)
 - `globus-lean examples/earth.glob` → exit 0, stdout `ok`.
 - Missing-kind file → exit 1, stderr `GLN-003`.
 - `globus BadName` → exit 2 on both `globus-lean` and `globus validate`.
@@ -58,7 +58,7 @@ All 10 active v0.1 rule IDs (`GLN-001`, `002`, `003`, `004`, `005`, `006`, `007`
 Per the locked plan's exact lifecycle for the `human-approve` checkpoint:
 
 - **Pre-close status:** hosted GitHub Actions matrix runs (`push` and `pull_request` events on `dev` / open PR) have not been triggered yet, because Sprint Loops gates `remote-adapter.sh open-pr` on a **closed** sprint (`phase == ready-for-next-sprint`), and no push is performed outside the checkpoint flow.
-- **Pre-close verification of what CI will execute (all green at `647b7828…`):**
+- **Pre-close verification of what CI will execute (all green at `995a98d9…`):**
   - `tests/ci_workflow.rs` 5/5 tests pass (manual SHA-256 `git clone` checkout in every job, OS matrices `[ubuntu-latest, macos-latest]` for both `rust` and `lean` jobs, arch-aware `.zip` download + all 3 pinned SHA-256 digests + `zipfile`/`external_attr` extraction + `lean --version` smoke check, `lake build`/tests/audits/`leanchecker` steps and literal `GLOBUS_REQUIRE_LEAN=1 cargo test --test lean_conformance --test lean_traceability` step, unchanged header/trigger/cargo-step guards).
   - Clean Linux step-by-step simulation of the `lean` CI job (exact YAML-dedented install script + all 7 single-line steps in fresh workspace-root subshells, clean download and digest check of `linux.zip`) completed with `CI_SIM_ALL_STEPS_OK` (exit 0).
   - Clean Linux simulation of the `rust` CI job without `lean/.lake` completed with `RUST_ONLY_CI_SIM_OK` (exit 0).

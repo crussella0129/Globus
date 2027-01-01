@@ -1,6 +1,6 @@
 == WSL filesystem ==
 Filesystem     Type  1K-blocks     Used Available Use% Mounted on
-/dev/sdd       ext4 1055762868 46441656 955617740   5% /
+/dev/sdd       ext4 1055762868 46445452 955613944   5% /
 == WSL Lean build, tests, axiom audit, leanchecker ==
 Build completed successfully (42 jobs).
 suite runCombineLawTests: passed
@@ -20,17 +20,17 @@ audit self-test passed
 running 27 tests
 test gln::ast::tests::test_declared_name_covers_every_entity_form ... ok
 test gln::parse::tests::test_duplicate_locus_field_rejected ... ok
-test gln::parse::tests::test_parse_identity_block_minimal ... ok
 test gln::parse::tests::test_parse_locus_full_fields_and_dynamics ... ok
 test gln::parse::tests::test_parse_malformed_returns_spanned_error ... ok
+test gln::parse::tests::test_parse_identity_block_minimal ... ok
 test gln::parse::tests::test_parse_preserves_declaration_order ... ok
 test gln::parse::tests::test_parse_trailing_comments_and_crlf ... ok
 test validate::edges::tests::test_bad_endpoint_rejected_gln006 ... ok
 test validate::edges::tests::test_both_from_and_to_violations_reported ... ok
 test validate::edges::tests::test_unknown_edge_kind_rejected_gln007 ... ok
+test validate::nesting::tests::test_cycle_rejected_gln005 ... ok
 test validate::edges::tests::test_valid_edge_set_passes ... ok
 test validate::nesting::tests::test_legal_nesting_pair_passes ... ok
-test validate::nesting::tests::test_cycle_rejected_gln005 ... ok
 test validate::nesting::tests::test_nesting_violation_rejected_gln004 ... ok
 test validate::nesting::tests::test_self_parent_rejected_gln005 ... ok
 test validate::nesting::tests::test_undeclared_kind_pair_skipped_not_double_reported ... ok
@@ -43,8 +43,8 @@ test validate::tests::test_duplicate_identity_rejected_gln002 ... ok
 test validate::tests::test_full_pipeline_valid_world_has_no_diagnostics ... ok
 test validate::tests::test_nest_rule_undeclared_kind_rejected_gln001 ... ok
 test validate::tests::test_undeclared_reference_rejected_gln001 ... ok
-test validate::tests::test_unknown_type_of_type_rejected_gln003 ... ok
 test validate::tests::test_valid_minimal_file_has_no_diagnostics ... ok
+test validate::tests::test_unknown_type_of_type_rejected_gln003 ... ok
 
 test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
@@ -58,8 +58,8 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests/ci_workflow.rs (target/debug/deps/ci_workflow-1bef8cc518b02093)
 
 running 5 tests
-test test_ci_workflow_origin_header ... ok
 test test_ci_workflow_matrix_os_coverage ... ok
+test test_ci_workflow_origin_header ... ok
 test test_ci_workflow_manual_checkout_every_job ... ok
 test test_ci_workflow_runs_cargo_test ... ok
 test test_ci_workflow_lean_steps ... ok
@@ -95,8 +95,8 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 running 5 tests
 test test_golden_dungeon_topology_uses_declared_kinds ... ok
-test test_golden_earth_structure_matches_readme_scenario ... ok
 test test_dungeon_dynamics_slots_parse_unevaluated ... ok
+test test_golden_earth_structure_matches_readme_scenario ... ok
 test test_golden_dungeon_validates_clean ... ok
 test test_golden_earth_validates_clean ... ok
 
@@ -112,13 +112,13 @@ test test_conformance_lf_crlf_content_identity_equal ... ok
 test test_conformance_corpus ... ok
 test test_lean_audit_cli_and_self_test ... ok
 
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.19s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.11s
 
      Running tests/lean_package_layout.rs (target/debug/deps/lean_package_layout-fd9ee2eff8c9fdf0)
 
 running 3 tests
-test test_gitignore_ignores_lake_dir ... ok
 test test_gitattributes_enforces_lf_for_scripts_and_lean ... ok
+test test_gitignore_ignores_lake_dir ... ok
 test test_lean_toolchain_pinned_lf ... ok
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -131,7 +131,7 @@ test test_traceability_covers_all_claims_and_rule_ids_once ... ok
 test test_readme_rung4_matches_traceability ... ok
 test test_traceability_cited_theorems_exist_in_lean_sources ... ok
 
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
      Running tests/spec_conformance.rs (target/debug/deps/spec_conformance-7aaa0e7f2cc598fa)
 
@@ -144,11 +144,11 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests/spec_v02_canonical.rs (target/debug/deps/spec_v02_canonical-15ea76358c582274)
 
 running 5 tests
-test test_spec_canonical_frame_placement_rule ... ok
-test test_spec_canonical_total_tiebreak_and_labels ... ok
 test test_spec_host_path_cross_platform_rules ... ok
-test test_spec_identity_no_renaming_claim ... ok
+test test_spec_canonical_total_tiebreak_and_labels ... ok
+test test_spec_canonical_frame_placement_rule ... ok
 test test_spec_v01_strings_still_intact ... ok
+test test_spec_identity_no_renaming_claim ... ok
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 

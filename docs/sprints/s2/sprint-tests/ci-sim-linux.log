@@ -1,0 +1,63 @@
+Installing Lean for platform Linux/x86_64
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+✔ [6/42] Built Globus.Sha256 (243ms)
+✔ [8/42] Built Globus.Types (458ms)
+✔ [10/42] Built Globus.Sha256:c.o (272ms)
+✔ [11/42] Built Globus.Sort (178ms)
+✔ [13/42] Built Globus.Combine (269ms)
+✔ [15/42] Built Globus.Sort:c.o (76ms)
+✔ [16/42] Built Globus.Combine:c.o (109ms)
+✔ [17/42] Built Globus.Canonical (314ms)
+✔ [19/42] Built Globus.Types:c.o (612ms)
+✔ [20/42] Built Globus.Canonical:c.o (179ms)
+✔ [21/42] Built Globus.Checks (866ms)
+✔ [23/42] Built Globus.Checks:c.o (438ms)
+✔ [24/42] Built Globus.Parse (764ms)
+✔ [26/42] Built Globus (458ms)
+✔ [29/42] Built Globus.Parse:c.o (491ms)
+✔ [30/42] Built Globus:c.o (55ms)
+✔ [31/42] Built GlobusCli (527ms)
+✔ [33/42] Built GlobusCli:c.o (122ms)
+✔ [34/42] Built GlobusTest (678ms)
+✔ [36/42] Built GlobusAudit (607ms)
+✔ [38/42] Built GlobusAudit:c.o (325ms)
+✔ [39/42] Built GlobusTest:c.o (597ms)
+✔ [40/42] Built «globus-lean»:exe (819ms)
+✔ [41/42] Built «globus-lean-audit»:exe (1.0s)
+✔ [42/42] Built «globus-lean-tests»:exe (1.0s)
+Build completed successfully (42 jobs).
+suite runCombineLawTests: passed
+suite runCanonicalTests: passed
+suite runSha256Tests: passed
+suite runChecksTests: passed
+all tests passed
+audited 913 Globus declarations: all axiom-clean (26 required theorems present)
+audit self-test passed
+   Compiling globus v0.1.0 (/home/charles/globus-ci-sim)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 59.12s
+   Compiling globus v0.1.0 (/home/charles/globus-ci-sim)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.42s
+     Running tests/lean_conformance.rs (target/debug/deps/lean_conformance-3cda62853421cbe7)
+
+running 6 tests
+test test_conformance_requires_lean_binary_when_env_set ... ok
+test test_conformance_expected_rule_sets ... ok
+test test_lean_cli_exit_and_output_contract ... ok
+test test_conformance_lf_crlf_content_identity_equal ... ok
+test test_conformance_corpus ... ok
+test test_lean_audit_cli_and_self_test ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.91s
+
+     Running tests/lean_traceability.rs (target/debug/deps/lean_traceability-e64d84768db1548f)
+
+running 4 tests
+test test_readme_rung4_column_and_ladder_text ... ok
+test test_traceability_covers_all_claims_and_rule_ids_once ... ok
+test test_readme_rung4_matches_traceability ... ok
+test test_traceability_cited_theorems_exist_in_lean_sources ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+CI_SIM_ALL_STEPS_OK

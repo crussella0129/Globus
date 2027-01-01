@@ -202,3 +202,10 @@
 - **Completed:** 2027-01-01T00:00:45Z
 - **Files modified:** README.md, tests/lean_traceability.rs
 - **Commit:** `7def222247f02f59bd1306d3945d334892a218fc13e81e2d0229e5e943ca2832`
+
+## T-210 (sprint 2)
+- **Description:** Add scripts/verify-cross-os.sh (native Windows + WSL native-ext4 rsync inner builds, audits, leanchecker, enforced conformance, case-sensitivity probe, LF-only, clean verify-cross-os run verified exit 0 on both OSes), cross_platform_paths tests, docs/README standing Unix gate
+- **Intent:** [INT-0004](../intents/INT-0004-lean-proof-essential.md), [INT-0005](../intents/INT-0005-unix-compatibility.md)
+- **Completed:** 2027-01-01T00:03:12Z
+- **Files modified:** scripts/verify-cross-os.sh, tests/cross_platform_paths.rs, docs/README.md
+- **Commit:** PENDING

@@ -98,18 +98,27 @@ fn all_lean_sources() -> String {
 }
 
 fn identifier_declared_in_sources(sources: &str, id: &str) -> bool {
-    for kw in ["theorem ", "def "] {
-        let needle = format!("{kw}{id}");
-        let mut start = 0;
-        while let Some(pos) = sources[start..].find(&needle) {
-            let abs = start + pos + needle.len();
-            let next = sources[abs..].chars().next();
-            let ok_after = matches!(next, Some(' ') | Some(':') | Some('\n') | Some('\r'));
-            if ok_after {
-                // Ensure char before needle is whitespace or start (avoid matching `theorem foo_bar` prefix issue covered by after-char check)
-                return true;
-            }
-            start = abs;
+    // Line-start declaration match with line comments stripped and exact first-token equality:
+    // rejects comment mentions, doc prose, and longer identifiers sharing `id` as a prefix.
+    for raw in sources.lines() {
+        let code = match raw.find("--") {
+            Some(p) => &raw[..p],
+            None => raw,
+        };
+        let t = code.trim_start();
+        let rest = if let Some(r) = t.strip_prefix("theorem ") {
+            r
+        } else if let Some(r) = t.strip_prefix("def ") {
+            r
+        } else {
+            continue;
+        };
+        let token = rest
+            .split(|c: char| c.is_whitespace() || c == '(' || c == '{' || c == ':')
+            .next()
+            .unwrap_or("");
+        if token == id {
+            return true;
         }
     }
     false

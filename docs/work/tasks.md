@@ -1,6 +1,5 @@
 # Agent Tasks (Persistent Backlog)
 
-- [ ] T-209 (sprint 2) [intent: INT-0004]: Update README verification ladder with per-item rung-4 status and exact tested platforms — touches: README.md, tests/lean_traceability.rs
 - [ ] T-210 (sprint 2) [intent: INT-0004, INT-0005]: Add dual-OS Windows+WSL verification script, cross-platform path checks, and standing Unix gate policy — touches: scripts/verify-cross-os.sh, tests/cross_platform_paths.rs, docs/README.md
 - [ ] T-211 (sprint 2) [intent: INT-0004, INT-0005]: Extend host CI with Linux/macOS matrices for Rust and Lean (arch-aware verified toolchain, `leanchecker`, axiom audit, conformance) — touches: .github/workflows/sprint-loops-ci.yml, tests/ci_workflow.rs
 - [ ] T-101 (backlog) [intent: INT-0001]: Tighten CLI negative-path coverage — exercise the unreadable-file exit-2 branch with a regression test — touches: tests/cli.rs

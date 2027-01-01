@@ -198,3 +198,131 @@ fn test_traceability_cited_theorems_exist_in_lean_sources() {
     }
 }
 
+fn slice_between<'a>(text: &'a str, start: &str, end: &str) -> &'a str {
+    let s = text.find(start).expect("start marker present") + start.len();
+    let e = s + text[s..].find(end).expect("end marker present after start");
+    &text[s..e]
+}
+
+#[test]
+fn test_readme_rung4_column_and_ladder_text() {
+    let readme = read_rel("README.md");
+    let claims_sec = slice_between(
+        &readme,
+        "## Claims and their exact status",
+        "## Verification ladder",
+    );
+    let lines: Vec<&str> = claims_sec
+        .lines()
+        .map(str::trim)
+        .filter(|l| l.starts_with('|'))
+        .collect();
+    // 1 header + 1 separator + 9 data rows = 11 pipe lines
+    assert_eq!(
+        lines.len(),
+        11,
+        "expected header + separator + 9 claim rows, got {lines:?}"
+    );
+    let header_cells = split_row_cells(lines[0]);
+    assert_eq!(
+        header_cells,
+        vec!["#", "Claim (formal shape)", "Status", "Rung 4 (Lean)"],
+        "claims register header must have exact 4 columns"
+    );
+    for (i, l) in lines.iter().enumerate() {
+        let cells = split_row_cells(l);
+        assert_eq!(
+            cells.len(),
+            4,
+            "claims table line {i} must have 4 cells: {cells:?}"
+        );
+        if i >= 2 {
+            assert!(
+                cells[3].starts_with("Theorems: ["),
+                "row {} rung-4 cell must start with `Theorems: [`: {}",
+                cells[0],
+                cells[3]
+            );
+            assert!(
+                !cells[3].contains('`'),
+                "row {} rung-4 cell must not contain backticked identifiers outside plain bracket list",
+                cells[0]
+            );
+        }
+    }
+    assert!(
+        lines[10].contains("Aspiration, not a claim"),
+        "row 9 keeps aspiration status"
+    );
+
+    assert!(
+        claims_sec.contains("docs/lean-traceability.md") && claims_sec.contains("INT-0004"),
+        "claims section must link traceability map and INT-0004"
+    );
+
+    let ladder = slice_between(&readme, "## Verification ladder", "## Worked examples");
+    for needle in [
+        "v4.37.1",
+        "ubuntu-latest",
+        "macos-latest",
+        "Windows",
+        "WSL2",
+        "INT-0003",
+        "not CI-tested",
+        "BSD",
+        "other Unix",
+    ] {
+        assert!(ladder.contains(needle), "ladder section missing {needle:?}");
+    }
+    assert!(
+        ladder.contains("pending") && ladder.contains("INT-0003"),
+        "ladder must state v0.2 Rust implementation pending INT-0003"
+    );
+}
+
+#[test]
+fn test_readme_rung4_matches_traceability() {
+    let readme = read_rel("README.md");
+    let doc = read_rel("docs/lean-traceability.md");
+    let trace_rows = parse_traceability_rows(&doc);
+    let sources = all_lean_sources();
+
+    let claims_sec = slice_between(
+        &readme,
+        "## Claims and their exact status",
+        "## Verification ladder",
+    );
+    let data_rows: Vec<&str> = claims_sec
+        .lines()
+        .map(str::trim)
+        .filter(|l| l.starts_with('|'))
+        .skip(2)
+        .collect();
+    assert_eq!(data_rows.len(), 9);
+
+    for (idx, line) in data_rows.iter().enumerate() {
+        let n = idx + 1;
+        let cells = split_row_cells(line);
+        assert_eq!(cells[0], n.to_string(), "row number matches CLAIM-{n}");
+        let cell = cells[3];
+        assert!(
+            cell.starts_with("Theorems: ["),
+            "row {n} must begin with `Theorems: [`"
+        );
+        let readme_thms = parse_theorem_brackets(cell);
+        let doc_thms = &trace_rows
+            .get(&format!("CLAIM-{n}"))
+            .unwrap_or_else(|| panic!("missing CLAIM-{n}"))
+            .theorems;
+        assert_eq!(
+            &readme_thms, doc_thms,
+            "row {n} README Theorems list must equal traceability doc Theorems list"
+        );
+        for thm in &readme_thms {
+            assert!(
+                identifier_declared_in_sources(&sources, thm),
+                "row {n} theorem {thm} not found in lean/Globus sources"
+            );
+        }
+    }
+}
